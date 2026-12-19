@@ -1,0 +1,74 @@
+# CLAUDE.md
+
+Guidance for Claude Code when working in this repository.
+
+## Project
+
+TrainWise is a mobile-first gym, body and food tracker in Flutter, for Android (APK, the owner's main app) and the web (GitHub Pages). It is the sibling of FinWise (`..\FinWise`, a read-only reference: never change it).
+
+**Local first:** everything is saved in a local database and shown from it. A Google Sheet in the user's Drive is the backup, synced in the background (from phase 2).
+
+When choices conflict: no logged data is ever lost, then speed during a workout, then ease of use, then looks, then number of features.
+
+Docs, kept up to date in the same commit as the change:
+
+- `docs/REQUIREMENTS.md`: product, decisions and phases
+- `docs/sheet-schema.md`: the spreadsheet (describes `sheet_schema.dart`)
+- `docs/template-changelog.md`: versions of the generated sheet
+- `docs/google-setup.md`: Google Cloud project, signing key, publishing
+- `DESIGN_SYSTEM.md`: colors, sizes, components
+
+**Status:** phase 1 (foundation). Build one phase at a time and stop after each, so the owner can try it on a phone. Tabs of later phases show "Coming in phase N".
+
+## Commands
+
+```bash
+flutter pub get
+flutter run -d chrome --web-port 8080     # port must match a Google origin
+flutter test
+flutter analyze                           # zero issues, keep it so
+dart format lib test tool
+flutter gen-l10n                          # after changing .arb files
+dart run build_runner build               # after changing lib/data/database.dart
+dart run tool/build_web.dart              # web build WITH offline support
+cd tool/e2e && npm ci && node offline_test.js   # after the web build
+powershell -ExecutionPolicy Bypass -File tool\deploy.ps1   # install on the phone over Wi-Fi
+```
+
+Never use plain `flutter build web` for a release: without `tool/build_web.dart` the service worker stays empty and the app doesn't open offline. Generated code (`*.g.dart`, `app_localizations*.dart`) is committed; CI checks it.
+
+CI (Flutter 3.47.1, same as FinWise) runs format, analyze, tests, the web build, the offline test in Chrome, an APK build and a secret scan.
+
+## Architecture
+
+```
+pages / widgets -> AppState (provider) -> TrainRepository -> TwDatabase (drift, SQLite)
+                        |
+                        +-> SheetSetupService -> SheetsGateway -> Google Sheets / Drive
+```
+
+- **UI rule:** pages read and write only through `TrainRepository` and `AppState`. Nothing in the UI waits for the network, except the first sign-in.
+- **Start:** `main.dart` opens the database and reads the session. With a session the app opens directly; Google is not contacted. On the web the sign-in plugin itself requests a Google script at start; offline that fails, so `ensureGoogleScript()` runs before every Google call.
+- **Database:** `lib/data/`. Android: SQLite file, WAL, `synchronous = FULL`. Web: SQLite on IndexedDB; drift completes a write only after IndexedDB did. A schema change raises `schemaVersion` with a migration; never drop or recreate a table with user data. If the database can't be opened or isn't lasting, the app stops with a message and deletes nothing.
+- **`web/sqlite3.wasm` and `web/drift_worker.js`** come from the drift release of the same version as in `pubspec.lock`. Update all three together.
+- **Service worker:** `web/sw.js`, completed by `tool/build_web.dart` with a file list and version. A new version takes over only after the app was closed. Flutter's own worker only unregisters itself and isn't shipped.
+- **First sign-in:** `SheetSetupService.ensureSpreadsheet()` searches Drive, and creates the sheet only after a search that succeeded and found nothing. The sheet is created in one request, so it is never half-made. The session is saved only after that.
+- **Sheet:** addressed only through named ranges from `SheetSchema`.
+
+## Rules
+
+- **Public repository.** Never commit `.xlsx` files, real training or body data, `android/key.properties`, keystores or client secrets. Tests use invented data.
+- **Shared origin:** FinWise and TrainWise both live on `velbl.github.io`. Every database and cache name starts with `trainwise`. Never clear all browser storage, and don't use localStorage.
+- **Never change** the application id `io.github.velbl.trainwise` or the signing key: Android would need an uninstall, which deletes the data.
+- Google scopes stay `email` and `drive.file`. Others need Google verification.
+- UI text goes in both `.arb` files. Serbian is Latin script. Exercises and foods have names in both languages.
+- Colors, font sizes and radii come from the theme and the `Tw*` tokens; a test enforces it for pages and widgets.
+- SnackBars only for errors and undo. Home tiles use `AppNav.goTo`; push pages only for details.
+- `debugPrint`, never `print`. Accept comma and dot in numbers. Days are local calendar dates.
+- Bump the build number in `pubspec.yaml` and `lib/app_version.dart` on every install.
+- Feature branches and pull requests; master deploys to Pages. Ask the owner before creating repositories, pushing or changing Google Cloud settings.
+- Releases are quarterly tags `vYYYY.Q`, as in FinWise.
+
+## Not covered by tests
+
+The real Google calls (`GoogleAuthService`, `GoogleSheetsGateway`) need a manual sign-in. Logic around them is tested with `FakeGateway`.

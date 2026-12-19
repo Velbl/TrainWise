@@ -1,0 +1,34 @@
+import 'package:flutter/material.dart';
+import 'package:intl/date_symbol_data_local.dart';
+
+import 'app.dart';
+import 'data/open_database.dart';
+import 'providers/app_state.dart';
+import 'services/google_auth_service.dart';
+import 'services/sheet_setup_service.dart';
+import 'services/sheets_gateway.dart';
+import 'services/train_repository.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await initializeDateFormatting();
+  try {
+    final (db, storage) = await openTwDatabase();
+    final auth = GoogleAuthService();
+    final state = AppState(
+      repository: TrainRepository(db),
+      storage: storage,
+      signInWithGoogle: auth.signIn,
+      signOutOfGoogle: auth.signOut,
+      setup: SheetSetupService(GoogleSheetsGateway(auth)),
+      deviceLanguage:
+          WidgetsBinding.instance.platformDispatcher.locale.languageCode,
+    );
+    // Only local data: nothing at start waits for Google or the network.
+    await state.load();
+    runApp(TrainWiseApp(state: state));
+  } catch (e, stack) {
+    debugPrint('Start failed: $e\n$stack');
+    runApp(StartFailedApp(error: e));
+  }
+}
