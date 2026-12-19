@@ -4,6 +4,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'app.dart';
 import 'data/open_database.dart';
 import 'providers/app_state.dart';
+import 'services/food_repository.dart';
 import 'services/google_auth_service.dart';
 import 'services/progress_repository.dart';
 import 'services/sheet_setup_service.dart';
@@ -29,6 +30,7 @@ Future<void> main() async {
       setup: setup,
       training: training,
       progress: ProgressRepository(db, training),
+      food: FoodRepository(db),
       sync: SyncService(db, gateway, setup),
       deviceLanguage:
           WidgetsBinding.instance.platformDispatcher.locale.languageCode,

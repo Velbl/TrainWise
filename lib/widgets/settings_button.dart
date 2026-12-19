@@ -49,6 +49,17 @@ class SettingsButton extends StatelessWidget {
         const PopupMenuDivider(),
         if (app.session != null)
           PopupMenuItem(
+            value: () => app.setMacros(!app.macros),
+            child: Row(
+              children: [
+                Expanded(child: Text(t.showMacros)),
+                if (app.macros)
+                  const Icon(Icons.check, color: TwColors.accent, size: 20),
+              ],
+            ),
+          ),
+        if (app.session != null)
+          PopupMenuItem(
             value: () => Navigator.of(context).push(
               MaterialPageRoute<void>(builder: (_) => const RepRangesPage()),
             ),

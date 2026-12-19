@@ -1,4 +1,5 @@
 import '../l10n/app_localizations.dart';
+import '../models/food.dart';
 import '../models/progress.dart';
 import '../models/training.dart';
 import '../utils/strength.dart';
@@ -48,6 +49,28 @@ extension Labels on AppLocalizations {
     if (text == '0') return text;
     return value > 0 ? '+$text' : '\u2212$text';
   }
+
+  String foodState(FoodState s) => switch (s) {
+    FoodState.raw => stateRaw,
+    FoodState.cooked => stateCooked,
+    FoodState.ready => stateReady,
+  };
+
+  /// Short, after a number.
+  String unit(FoodUnit u) => switch (u) {
+    FoodUnit.g => 'g',
+    FoodUnit.ml => 'ml',
+    FoodUnit.piece => pieceShort,
+  };
+
+  String unitName(FoodUnit u) => switch (u) {
+    FoodUnit.g => unitGrams,
+    FoodUnit.ml => unitMl,
+    FoodUnit.piece => unitPieces,
+  };
+
+  String amount(double value, FoodUnit? u) =>
+      '${number(value)} ${unit(u ?? FoodUnit.g)}';
 
   String metric(BodyMetric m) => switch (m) {
     BodyMetric.weight => bodyWeight,

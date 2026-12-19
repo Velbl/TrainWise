@@ -1,8 +1,9 @@
 import 'package:flutter/widgets.dart';
 
 import '../data/open_database.dart';
-import '../services/sheet_setup_service.dart';
+import '../services/food_repository.dart';
 import '../services/progress_repository.dart';
+import '../services/sheet_setup_service.dart';
 import '../services/sync_service.dart';
 import '../services/train_repository.dart';
 import '../services/training_repository.dart';
@@ -21,6 +22,7 @@ class AppState extends ChangeNotifier {
     required this.setup,
     required this.training,
     required this.progress,
+    required this.food,
     required this.sync,
     required String deviceLanguage,
   }) : _language = languages.containsKey(deviceLanguage)
@@ -32,6 +34,7 @@ class AppState extends ChangeNotifier {
   final SheetSetupService setup;
   final TrainingRepository training;
   final ProgressRepository progress;
+  final FoodRepository food;
   final SyncService sync;
 
   /// Returns the account's email, or null when the user closed the window.
@@ -52,6 +55,10 @@ class AppState extends ChangeNotifier {
   Locale get locale =>
       supportedLocales.firstWhere((l) => l.languageCode == _language);
 
+  /// Whether carbs and fat are shown; they are always stored.
+  bool _macros = false;
+  bool get macros => _macros;
+
   Session? _session;
   Session? get session => _session;
 
@@ -67,6 +74,7 @@ class AppState extends ChangeNotifier {
   Future<void> load() async {
     final saved = await repository.language();
     if (languages.containsKey(saved)) _language = saved!;
+    _macros = await repository.macros();
     _session = await repository.session();
     if (_session case final s?) await sync.start(s.spreadsheetId);
     notifyListeners();
@@ -77,6 +85,12 @@ class AppState extends ChangeNotifier {
     _language = code;
     notifyListeners();
     await repository.setLanguage(code);
+  }
+
+  Future<void> setMacros(bool on) async {
+    _macros = on;
+    notifyListeners();
+    await repository.setMacros(on);
   }
 
   void _set(SignInStep step, [SignInProblem? problem, Object? error]) {

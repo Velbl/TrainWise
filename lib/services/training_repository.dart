@@ -113,7 +113,7 @@ class TrainingRepository {
   DateTime _clock() => _store.clock();
   String _newId() => _store.newId();
 
-  /// Fires after any change to training, body data or goals.
+  /// Fires after any change to training, body data, goals or food.
   Stream<void> get changes => _db.tableUpdates(
     TableUpdateQuery.onAllTables([
       _db.exercises,
@@ -124,6 +124,10 @@ class TrainingRepository {
       _db.sets,
       _db.bodyLog,
       _db.goals,
+      _db.foods,
+      _db.meals,
+      _db.mealItems,
+      _db.foodLog,
     ]),
   );
 

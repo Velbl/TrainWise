@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
 import '../providers/app_state.dart';
+import '../services/food_repository.dart';
 import '../services/progress_repository.dart';
 import '../services/training_repository.dart';
 import '../theme/tw_theme.dart';
@@ -12,6 +13,7 @@ import '../theme/tw_theme.dart';
 extension TrainingContext on BuildContext {
   TrainingRepository get training => read<AppState>().training;
   ProgressRepository get progress => read<AppState>().progress;
+  FoodRepository get food => read<AppState>().food;
 
   /// Language code for names of exercises.
   String get language => Localizations.localeOf(this).languageCode;
@@ -50,7 +52,15 @@ extension TrainingContext on BuildContext {
 class LiveData<T> extends StatefulWidget {
   final Future<T> Function(TrainingRepository) load;
   final Widget Function(BuildContext, T) builder;
-  const LiveData({super.key, required this.load, required this.builder});
+
+  /// What [load] depends on, e.g. the shown day; a change loads again.
+  final Object? argument;
+  const LiveData({
+    super.key,
+    required this.load,
+    required this.builder,
+    this.argument,
+  });
 
   @override
   State<LiveData<T>> createState() => _LiveDataState<T>();
@@ -70,6 +80,14 @@ class _LiveDataState<T> extends State<LiveData<T>> {
       _stale = true;
       if (_visible) _load();
     });
+  }
+
+  @override
+  void didUpdateWidget(LiveData<T> old) {
+    super.didUpdateWidget(old);
+    if (widget.argument == old.argument) return;
+    _stale = true;
+    if (_visible) _load();
   }
 
   @override

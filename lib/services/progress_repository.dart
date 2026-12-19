@@ -1,9 +1,11 @@
 import 'package:drift/drift.dart';
 
 import '../data/database.dart';
+import '../models/food.dart';
 import '../models/progress.dart';
 import '../models/training.dart';
 import '../utils/progress.dart';
+import 'food_repository.dart';
 import 'synced_store.dart';
 import 'training_repository.dart';
 
@@ -16,7 +18,19 @@ class GoalView {
 
   /// Weeks in a row, for consistency goals.
   final int streak;
-  const GoalView(this.row, this.exercise, this.progress, {this.streak = 0});
+
+  /// For daily food targets: the average of the [loggedDays] among the last
+  /// 7 days, without today.
+  final double? average;
+  final int loggedDays;
+  const GoalView(
+    this.row,
+    this.exercise,
+    this.progress, {
+    this.streak = 0,
+    this.average,
+    this.loggedDays = 0,
+  });
 }
 
 /// Everything the charts are calculated from.
@@ -38,12 +52,18 @@ class HomeData {
 
   /// Workouts a week from the consistency goal, if there is one.
   final int? perWeek;
+
+  /// Eaten today, and the daily targets.
+  final Nutrition food;
+  final FoodTargets targets;
   const HomeData(
     this.goals,
     this.data,
     this.next, {
     required this.isTraining,
     required this.perWeek,
+    required this.food,
+    required this.targets,
   });
 }
 
@@ -55,7 +75,10 @@ class ProgressRepository {
     TwDatabase db,
     this._training, {
     DateTime Function()? clock,
-  }) : _store = SyncedStore(db, clock: clock);
+  }) : _store = SyncedStore(db, clock: clock),
+       _food = FoodRepository(db, clock: clock);
+
+  final FoodRepository _food;
 
   TwDatabase get _db => _store.db;
   DateTime get today => _store.clock();
@@ -234,10 +257,41 @@ class ProgressRepository {
             .get();
     if (rows.isEmpty) return const [];
     final data = known ?? await this.data();
-    return [for (final g in rows) _view(g, data)];
+    final days = rows.any((g) => g.type.isFood)
+        ? await _food.days()
+        : const <DayTotal>[];
+    return [for (final g in rows) _view(g, data, days)];
   }
 
-  GoalView _view(GoalRow g, ProgressData data) {
+  GoalView _foodView(GoalRow g, List<DayTotal> days) {
+    final isKcal = g.type == GoalType.kcal;
+    double? value(DayTotal d) => isKcal ? d.total.kcal : d.total.protein;
+    double? now;
+    final recent = <double>[];
+    for (final d in days) {
+      final age = daysBetween(d.day, today);
+      if (age == 0) now = value(d);
+      if (age >= 1 && age <= 7) recent.addAll([?value(d)]);
+    }
+    final reached =
+        now != null && (isKcal ? isNearKcal(now, g.target) : now >= g.target);
+    return GoalView(
+      g,
+      null,
+      GoalProgress(
+        isKcal ? GoalMeasure.kcal : GoalMeasure.protein,
+        now,
+        g.target,
+        reached ? 1 : ((now ?? 0) / g.target).clamp(0, 0.999).toDouble(),
+      ),
+      average: recent.isEmpty
+          ? null
+          : recent.reduce((a, b) => a + b) / recent.length,
+      loggedDays: recent.length,
+    );
+  }
+
+  GoalView _view(GoalRow g, ProgressData data, List<DayTotal> days) {
     switch (g.type) {
       case GoalType.strength:
         final exercise = data.exercises[g.exerciseId];
@@ -281,6 +335,8 @@ class ProgressRepository {
           ),
           streak: weekStreak(data.workouts, target, today),
         );
+      case GoalType.protein || GoalType.kcal:
+        return _foodView(g, days);
     }
   }
 
@@ -290,7 +346,7 @@ class ProgressRepository {
     updatedAt: 0,
     type: type,
     target: 0,
-    direction: GoalDirection.up,
+    direction: type == GoalType.kcal ? GoalDirection.near : GoalDirection.up,
     startDate: dayKey(today),
     status: GoalStatus.active,
   );
@@ -339,6 +395,8 @@ class ProgressRepository {
           ?.row
           .target
           .round(),
+      food: await _food.total(today),
+      targets: await _food.targets(),
     );
   }
 

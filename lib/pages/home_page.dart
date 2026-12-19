@@ -9,11 +9,13 @@ import '../theme/tw_theme.dart';
 import '../utils/app_nav.dart';
 import '../utils/labels.dart';
 import '../utils/progress.dart';
+import '../widgets/food_widgets.dart';
 import '../widgets/live_data.dart';
 import '../widgets/settings_button.dart';
 import '../widgets/sync_button.dart';
 import '../widgets/trend_chart.dart';
 import 'body_page.dart';
+import 'food_page.dart';
 import 'goals_page.dart';
 import 'routines_page.dart';
 
@@ -46,42 +48,70 @@ class HomePage extends StatelessWidget {
       ),
       body: LiveData<HomeData>(
         load: (_) => progress.home(),
-        builder: (context, home) => ListView(
-          padding: const EdgeInsets.all(12),
-          children: [
-            // A workout in progress is resumed from the bar below.
-            if (!home.isTraining) ...[_Next(home), gap],
-            _Week(home),
-            gap,
-            IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+        builder: (context, home) {
+          // The daily food targets have their own rings.
+          final goals = [
+            for (final g in home.goals)
+              if (!g.row.type.isFood) g,
+          ];
+          return ListView(
+            padding: const EdgeInsets.all(12),
+            children: [
+              // A workout in progress is resumed from the bar below.
+              if (!home.isTraining) ...[_Next(home), gap],
+              Row(
                 children: [
-                  Expanded(child: _Weight(home.data.weights)),
-                  const SizedBox(width: TwSpace.s),
-                  Expanded(child: _Strength(home.data)),
+                  for (final (type, value, target) in [
+                    (GoalType.protein, home.food.protein, home.targets.protein),
+                    (GoalType.kcal, home.food.kcal, home.targets.kcal),
+                  ]) ...[
+                    if (type == GoalType.kcal) const SizedBox(width: TwSpace.s),
+                    Expanded(
+                      child: TargetRing(
+                        isKcal: type == GoalType.kcal,
+                        value: value,
+                        target: target,
+                        onTap: () => target == null
+                            ? openTarget(context, type, target)
+                            : AppNav.goTo(AppNav.food),
+                      ),
+                    ),
+                  ],
                 ],
               ),
-            ),
-            gap,
-            SectionCard(
-              title: t.segGoals,
-              onTap: () => AppNav.goTo(AppNav.progress, 0),
-              children: [
-                if (home.goals.isEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(top: TwSpace.xs),
-                    child: Text(t.noGoalsTitle, style: text.bodySmall),
-                  ),
-                for (final g in home.goals)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 12),
-                    child: GoalTile(g),
-                  ),
-              ],
-            ),
-          ],
-        ),
+              gap,
+              _Week(home),
+              gap,
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(child: _Weight(home.data.weights)),
+                    const SizedBox(width: TwSpace.s),
+                    Expanded(child: _Strength(home.data)),
+                  ],
+                ),
+              ),
+              gap,
+              SectionCard(
+                title: t.segGoals,
+                onTap: () => AppNav.goTo(AppNav.progress, 0),
+                children: [
+                  if (goals.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: TwSpace.xs),
+                      child: Text(t.noGoalsTitle, style: text.bodySmall),
+                    ),
+                  for (final g in goals)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 12),
+                      child: GoalTile(g),
+                    ),
+                ],
+              ),
+            ],
+          );
+        },
       ),
     );
   }

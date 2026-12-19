@@ -199,14 +199,33 @@ List<SyncTable> syncTables(TwDatabase db) => [
     BodyRow.fromJson,
   ),
   SyncTable<$GoalsTable, GoalRow>('Goals_Table', db.goals, GoalRow.fromJson),
+  SyncTable<$FoodsTable, FoodRow>('Foods_Table', db.foods, FoodRow.fromJson),
+  SyncTable<$MealsTable, MealRow>('Meals_Table', db.meals, MealRow.fromJson),
+  SyncTable<$MealItemsTable, MealItemRow>(
+    'MealItems_Table',
+    db.mealItems,
+    MealItemRow.fromJson,
+  ),
+  SyncTable<$FoodLogTable, FoodLogRow>(
+    'FoodLog_Table',
+    db.foodLog,
+    FoodLogRow.fromJson,
+  ),
 ];
 
 /// Names and dates for the columns that only people read.
 class DisplayValues {
-  final Map<String, String?> _exercises, _routines;
+  final Map<String, String?> _exercises, _routines, _foods, _meals;
   final Map<String, WorkoutExerciseRow> _items;
   final Map<String, DateTime> _dates;
-  DisplayValues._(this._exercises, this._routines, this._items, this._dates);
+  DisplayValues._(
+    this._exercises,
+    this._routines,
+    this._foods,
+    this._meals,
+    this._items,
+    this._dates,
+  );
 
   static Future<DisplayValues> load(
     TwDatabase db,
@@ -229,6 +248,8 @@ class DisplayValues {
           e.id: e.nameEn ?? e.nameSr,
       },
       {for (final r in await db.select(db.routines).get()) r.id: r.name},
+      {for (final f in await db.select(db.foods).get()) f.id: f.name},
+      {for (final m in await db.select(db.meals).get()) m.id: m.name},
       {for (final i in items) i.id: i},
       {for (final w in workouts) w.id: w.startedAt},
     );
@@ -239,6 +260,8 @@ class DisplayValues {
     return {
       'routine': _routines[r['routineId']],
       'exercise': _exercises[item?.exerciseId ?? r['exerciseId']],
+      'food': _foods[r['foodId']],
+      'meal': _meals[r['mealId']],
       'trainingType': item?.trainingType.name,
       'date': _dates[item?.workoutId ?? r['workoutId']]?.let(
         (d) => DateTime(d.year, d.month, d.day).millisecondsSinceEpoch,

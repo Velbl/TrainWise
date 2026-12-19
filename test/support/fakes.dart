@@ -3,6 +3,7 @@ import 'package:googleapis/sheets/v4.dart' as sheets;
 import 'package:trainwise/data/database.dart';
 import 'package:trainwise/data/open_database.dart';
 import 'package:trainwise/providers/app_state.dart';
+import 'package:trainwise/services/food_repository.dart';
 import 'package:trainwise/services/google_auth_service.dart';
 import 'package:trainwise/services/progress_repository.dart';
 import 'package:trainwise/services/sheet_schema.dart';
@@ -167,6 +168,7 @@ AppState appState(
     setup: SheetSetupService(google),
     training: training,
     progress: ProgressRepository(db, training),
+    food: FoodRepository(db),
     sync: syncService(db, google),
     deviceLanguage: deviceLanguage,
   );

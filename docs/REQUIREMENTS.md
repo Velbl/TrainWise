@@ -25,7 +25,7 @@ It must look like FinWise's sibling: same publisher, same design language, same 
 
 1. **Storage [decided]:** local first, synced in the background to a Google Sheet in the user's Drive. On first sign-in the app creates a `TrainWise` folder with a `TrainWise` sheet from its own template, exactly as FinWise does. No `.xlsx` is in the repository.
 2. **Workout flow [decided]:** routines that can be edited live. Starting one pre-fills exercises with last time's sets and kg.
-3. **Food [decided]:** "My foods", one tap. Protein and kcal only at first. A built-in table of plain foods (`foods.csv`) comes with the app.
+3. **Food [decided]:** "My foods", one tap. Protein and kcal only at first. A built-in table of plain foods (`assets/foods.csv`) comes with the app.
 4. **Goals [decided]:** strength per exercise, body weight, training consistency, daily protein/kcal.
 5. **Languages [decided]:** English and Serbian (Latin), as in FinWise. Switching the language also switches the names of exercises and foods (Dips / Propadanja).
 6. **Units [decided]:** metric only (kg, cm). Store kg with two decimals.
@@ -56,7 +56,7 @@ It must look like FinWise's sibling: same publisher, same design language, same 
 
 ### 3.2 Food (MVP)
 
-- **Built-in plain foods:** `foods.csv` ships with the app and works offline: generic foods only (chicken breast, wings, eggs, rice), no brands. Search covers both languages. Using one adds it to "My foods", where its values can be edited.
+- **Built-in plain foods:** `assets/foods.csv` ships with the app and works offline: generic foods only (chicken breast, wings, eggs, rice), no brands. Search covers both languages. Using one adds it to "My foods", where its values can be edited.
 - **Raw or cooked:** always shown next to the name, because the same food differs a lot (100 g of raw rice has almost three times the kcal of cooked).
 - **My foods:** name, base amount and unit (100 g, 100 ml or 1 piece), protein and kcal per base amount, and a usual portion (e.g. 150 g). Carbs and fat exist in the data model but stay hidden until enabled in settings.
 - **Logging:** tap a food = its usual portion today; long press = type another amount in g, ml or pieces. Foods are sorted by recent and frequent use.
@@ -203,7 +203,7 @@ None. The first ones were answered on 19 December 2026: the third training type 
 
 ## 10. Food data
 
-`foods.csv` was built from USDA FoodData Central, SR Legacy (October 2021 release), which is public domain. Credit it in the app as "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central".
+`assets/foods.csv` was built from USDA FoodData Central, SR Legacy (October 2021 release), which is public domain. Credit it in the app as "U.S. Department of Agriculture, Agricultural Research Service, FoodData Central".
 
 - Values are per 100 g of the edible part, without bone. `fdc_id` and `usda_description` identify the source record.
 - `usual_g` is a suggested portion chosen for this project, not USDA data. `piece_g` is USDA's weight of one piece.

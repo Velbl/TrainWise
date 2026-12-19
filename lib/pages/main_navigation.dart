@@ -6,11 +6,11 @@ import '../data/database.dart';
 import '../utils/app_nav.dart';
 import '../utils/labels.dart';
 import '../widgets/live_data.dart';
-import '../widgets/message_view.dart';
 import '../widgets/settings_button.dart';
 import '../widgets/sync_button.dart';
 import 'body_page.dart';
 import 'charts_page.dart';
+import 'food_page.dart';
 import 'goals_page.dart';
 import 'history_page.dart';
 import 'home_page.dart';
@@ -65,8 +65,6 @@ class _MainNavigationState extends State<MainNavigation> {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    Widget soon(int phase, IconData icon, String body) =>
-        MessageView(icon: icon, title: t.comingPhase(phase), body: body);
     Widget single(String title, Widget body) => Scaffold(
       appBar: AppBar(
         title: Text(title),
@@ -85,7 +83,7 @@ class _MainNavigationState extends State<MainNavigation> {
               (t.segHistory, const HistoryPage()),
             ],
           ),
-          single(t.navFood, soon(4, Icons.restaurant, t.soonFood)),
+          single(t.navFood, const FoodPage()),
           const HomePage(),
           single(t.navBody, const BodyPage()),
           SegmentedDomainPage(

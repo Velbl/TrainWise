@@ -37,14 +37,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get segCharts => 'Charts';
 
   @override
-  String comingPhase(int phase) {
-    return 'Coming in phase $phase';
-  }
-
-  @override
-  String get soonFood => 'Today\'s protein and calories will be here.';
-
-  @override
   String get loginTaglineA => 'Track Training. ';
 
   @override
@@ -1044,4 +1036,239 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trainingTypeLabel => 'Training type';
+
+  @override
+  String get protein => 'Protein';
+
+  @override
+  String get kcal => 'Kcal';
+
+  @override
+  String get carbs => 'Carbs';
+
+  @override
+  String get fat => 'Fat';
+
+  @override
+  String proteinAmount(String g) {
+    return '$g g protein';
+  }
+
+  @override
+  String kcalAmount(String value) {
+    return '$value kcal';
+  }
+
+  @override
+  String carbsAmount(String g) {
+    return '$g g carbs';
+  }
+
+  @override
+  String fatAmount(String g) {
+    return '$g g fat';
+  }
+
+  @override
+  String get setTarget => 'Set target';
+
+  @override
+  String ofTarget(String value) {
+    return 'of $value';
+  }
+
+  @override
+  String nearTarget(String value) {
+    return 'near $value';
+  }
+
+  @override
+  String get showMacros => 'Show carbs and fat';
+
+  @override
+  String get stateRaw => 'raw';
+
+  @override
+  String get stateCooked => 'cooked';
+
+  @override
+  String get stateReady => 'ready to eat';
+
+  @override
+  String get pieceShort => 'pcs';
+
+  @override
+  String get unitGrams => 'Grams';
+
+  @override
+  String get unitMl => 'ml';
+
+  @override
+  String get unitPieces => 'Pieces';
+
+  @override
+  String get addFood => 'Add food';
+
+  @override
+  String get chooseFood => 'Choose a food';
+
+  @override
+  String get quickAdd => 'Quick add';
+
+  @override
+  String get editEntry => 'Edit entry';
+
+  @override
+  String get nameOptional => 'Name (optional)';
+
+  @override
+  String get enterProteinOrKcal => 'Enter protein, kcal or both.';
+
+  @override
+  String get proteinImplausible =>
+      'Check the numbers: this much protein has more kcal than that.';
+
+  @override
+  String get proteinTooHigh =>
+      'Over 500 g of protein in a day. Check the entries.';
+
+  @override
+  String get tapToLog => 'Tap to add';
+
+  @override
+  String get holdForAmount => 'Hold for another amount';
+
+  @override
+  String get otherAmount => 'Another amount';
+
+  @override
+  String logged(String name) {
+    return 'Added: $name';
+  }
+
+  @override
+  String get eaten => 'Eaten';
+
+  @override
+  String get nothingEaten => 'Nothing logged for this day';
+
+  @override
+  String copyDay(String date) {
+    return 'Copy from $date';
+  }
+
+  @override
+  String get dayCopied => 'Day copied';
+
+  @override
+  String get previousDay => 'Previous day';
+
+  @override
+  String get nextDay => 'Next day';
+
+  @override
+  String get foodAverages => 'Protein and kcal over time';
+
+  @override
+  String get averageNote =>
+      'Only logged days count. Today is left out until it is over. The line is the 7-day average.';
+
+  @override
+  String averageOfDays(int logged, int all) {
+    return 'average of logged days ($logged of $all)';
+  }
+
+  @override
+  String averageLogged(String value, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days logged',
+      one: '$count day logged',
+    );
+    return 'Last 7 days: $value on average, $_temp0';
+  }
+
+  @override
+  String todayAmount(String value) {
+    return '$value today';
+  }
+
+  @override
+  String goalProtein(String g) {
+    return 'Protein $g g a day';
+  }
+
+  @override
+  String goalKcal(String value) {
+    return '$value kcal a day';
+  }
+
+  @override
+  String get proteinTarget => 'Protein a day (g)';
+
+  @override
+  String get kcalTarget => 'Kcal a day';
+
+  @override
+  String get kcalTargetHelp => 'A number to land near: within 10% counts.';
+
+  @override
+  String get myFoods => 'My foods and meals';
+
+  @override
+  String get builtInFoods => 'From the list';
+
+  @override
+  String get archivedFoods => 'Archived';
+
+  @override
+  String get newFood => 'New food';
+
+  @override
+  String get editFood => 'Edit food';
+
+  @override
+  String get foodName => 'Name';
+
+  @override
+  String get valuesPer => 'Values below are for';
+
+  @override
+  String get usualPortion => 'Usual portion';
+
+  @override
+  String get pieceWeight => 'One piece';
+
+  @override
+  String get pastDaysStay =>
+      'Changes apply from now on. Logged days keep their numbers.';
+
+  @override
+  String get meal => 'Meal';
+
+  @override
+  String get newMeal => 'New meal';
+
+  @override
+  String get newMealBody => 'Several foods, added with one tap';
+
+  @override
+  String get editMeal => 'Edit meal';
+
+  @override
+  String get deleteMeal => 'Delete meal';
+
+  @override
+  String get mealDeleted => 'Meal deleted';
+
+  @override
+  String get mealName => 'Meal name';
+
+  @override
+  String get mealEmpty => 'Add at least one food.';
+
+  @override
+  String get foodSource =>
+      'Values of the listed foods: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.';
 }
