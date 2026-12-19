@@ -24,6 +24,7 @@ class TrainRepository {
 
   static const _language = 'settings.language';
   static const _macros = 'settings.macros';
+  static const _intro = 'intro.closed';
   static const _email = 'session.email';
   static const _spreadsheetId = 'session.spreadsheetId';
 
@@ -42,6 +43,10 @@ class TrainRepository {
   Future<bool> macros() async => await _read(_macros) == '1';
   Future<void> setMacros(bool on) => _write(_macros, on ? '1' : '0');
 
+  /// Whether the user closed the first steps on Home.
+  Future<bool> introClosed() async => await _read(_intro) == '1';
+  Future<void> closeIntro() => _write(_intro, '1');
+
   Future<Session?> session() async {
     final email = await _read(_email);
     final id = await _read(_spreadsheetId);
@@ -58,7 +63,12 @@ class TrainRepository {
   /// Removes the account's data from this device; app settings stay.
   Future<void> clearAccountData() => _db.transaction(() async {
     await (_db.delete(_db.meta)..where(
-          (m) => m.key.isIn(const [_email, _spreadsheetId, 'sync.lastSuccess']),
+          (m) => m.key.isIn(const [
+            _email,
+            _spreadsheetId,
+            _intro,
+            'sync.lastSuccess',
+          ]),
         ))
         .go();
     for (final table in _db.allTables) {

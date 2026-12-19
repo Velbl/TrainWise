@@ -135,9 +135,7 @@ class _SyncDialogState extends State<_SyncDialog> {
                     detail,
                     maxLines: 4,
                     overflow: TextOverflow.ellipsis,
-                    style: text.labelSmall?.copyWith(
-                      color: TwColors.textDisabled,
-                    ),
+                    style: text.labelSmall?.copyWith(color: TwColors.textMuted),
                   ),
                 ],
               ],

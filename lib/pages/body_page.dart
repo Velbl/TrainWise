@@ -121,7 +121,7 @@ class _ValueSheetState extends State<_ValueSheet> {
                       ? '–'
                       : t.number(hint),
                   style: text.displaySmall?.copyWith(
-                    color: _buffer.isEmpty ? TwColors.textDisabled : null,
+                    color: _buffer.isEmpty ? TwColors.textMuted : null,
                   ),
                 ),
                 const SizedBox(width: TwSpace.xs),

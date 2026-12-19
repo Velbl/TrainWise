@@ -104,42 +104,56 @@ class _Calendar extends StatelessWidget {
     final blanks = month.weekday - 1; // Monday first.
     final weeks = ((blanks + length) / 7).ceil();
     Widget day(int d) {
-      if (d < 1 || d > length) return const SizedBox(height: 40);
+      if (d < 1 || d > length) return const SizedBox(height: 48);
       final workout = days[d];
       final isToday =
           today.year == month.year &&
           today.month == month.month &&
           today.day == d;
-      return Center(
-        child: Material(
-          color: workout == null ? Colors.transparent : TwColors.accent,
+      final circle = Ink(
+        width: 36,
+        height: 36,
+        decoration: ShapeDecoration(
+          color: workout == null ? null : TwColors.accent,
           shape: CircleBorder(
             side: isToday
                 ? const BorderSide(color: TwColors.accent)
                 : BorderSide.none,
           ),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: workout == null ? null : () => onOpen(workout),
-            child: SizedBox.square(
-              dimension: 36,
-              child: Center(
-                child: Text(
-                  '$d',
-                  style: text.labelMedium?.copyWith(
-                    color: workout == null ? TwColors.textMuted : TwColors.bg,
-                  ),
-                ),
+        ),
+        child: Center(
+          child: FittedBox(
+            child: Text(
+              '$d',
+              style: text.labelMedium?.copyWith(
+                color: workout == null ? TwColors.textMuted : TwColors.bg,
               ),
             ),
           ),
         ),
       );
+      return SizedBox(
+        height: 48,
+        child: workout == null
+            ? Center(child: circle)
+            : Semantics(
+                button: true,
+                label: DateFormat.MMMMd(locale)
+                    .format(DateTime(month.year, month.month, d)),
+                excludeSemantics: true,
+                onTap: () => onOpen(workout),
+                child: InkResponse(
+                  radius: 24,
+                  onTap: () => onOpen(workout),
+                  child: Center(child: circle),
+                ),
+              ),
+      );
     }
 
     return Card(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(8, 4, 8, 12),
+        padding: const EdgeInsets.fromLTRB(0, 4, 0, 8),
         child: Column(
           children: [
             Row(
@@ -174,7 +188,7 @@ class _Calendar extends StatelessWidget {
                         // 1 January 2024 was a Monday.
                         DateFormat.E(locale).format(DateTime(2024, 1, 1 + i)),
                         style: text.labelSmall?.copyWith(
-                          color: TwColors.textDisabled,
+                          color: TwColors.textMuted,
                         ),
                       ),
                     ),
@@ -182,14 +196,11 @@ class _Calendar extends StatelessWidget {
               ],
             ),
             for (var w = 0; w < weeks; w++)
-              Padding(
-                padding: const EdgeInsets.only(top: TwSpace.xs),
-                child: Row(
-                  children: [
-                    for (var i = 0; i < 7; i++)
-                      Expanded(child: day(w * 7 + i - blanks + 1)),
-                  ],
-                ),
+              Row(
+                children: [
+                  for (var i = 0; i < 7; i++)
+                    Expanded(child: day(w * 7 + i - blanks + 1)),
+                ],
               ),
           ],
         ),

@@ -18,7 +18,7 @@ Docs, kept up to date in the same commit as the change:
 - `docs/google-setup.md`: Google Cloud project, signing key, publishing
 - `DESIGN_SYSTEM.md`: colors, sizes, components
 
-**Status:** phase 4 (food). Build one phase at a time and stop after each, so the owner can try it on a phone. Phase 5 is polish.
+**Status:** all five phases of the MVP are built. Later ideas are in `docs/REQUIREMENTS.md`, 3.5; ask the owner before starting one.
 
 ## Commands
 
@@ -77,6 +77,8 @@ pages / widgets -> AppState -> TrainRepository (session, settings)  -> TwDatabas
 - **Never change** the application id `io.github.velbl.trainwise` or the signing key: Android would need an uninstall, which deletes the data.
 - Google scopes stay `email` and `drive.file`. Others need Google verification.
 - UI text goes in both `.arb` files. Serbian is Latin script. Exercises and foods have names in both languages.
+- **Accessibility:** `test/accessibility_test.dart` visits every screen in both languages: touch targets of at least 48 px with a name, and no overflow at double text size. Add new screens to it. Text needs a contrast of 4.5; `textDisabled` is only for icons and decoration.
+- **First steps** (`GetStartedCard`) are ticked off from the data itself, not from flags.
 - Colors, font sizes and radii come from the theme and the `Tw*` tokens; a test enforces it for pages and widgets.
 - SnackBars only for errors and undo. Home tiles use `AppNav.goTo`; push pages only for details.
 - Plural texts use `{count}`; Flutter prints `#` as it is. Serbian texts don't assume the user's gender.

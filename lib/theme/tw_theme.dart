@@ -188,7 +188,7 @@ ThemeData buildTwTheme() {
       filled: true,
       fillColor: TwColors.surfaceHigh,
       labelStyle: const TextStyle(color: TwColors.textMuted),
-      hintStyle: const TextStyle(color: TwColors.textDisabled),
+      hintStyle: const TextStyle(color: TwColors.textMuted),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(TwRadius.small),
         borderSide: BorderSide.none,

@@ -123,6 +123,7 @@ class _ExerciseEditPageState extends State<ExerciseEditPage> {
             Text(t.otherNameOptional, style: text.bodySmall),
             gap,
             DropdownButtonFormField<MuscleGroup>(
+              isExpanded: true,
               initialValue: _muscle,
               decoration: InputDecoration(labelText: t.muscleGroup),
               items: [
@@ -133,6 +134,7 @@ class _ExerciseEditPageState extends State<ExerciseEditPage> {
             ),
             gap,
             DropdownButtonFormField<ExerciseType>(
+              isExpanded: true,
               initialValue: _type,
               decoration: InputDecoration(
                 labelText: t.measuredIn,

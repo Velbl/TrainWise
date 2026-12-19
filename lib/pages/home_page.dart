@@ -10,6 +10,7 @@ import '../utils/app_nav.dart';
 import '../utils/labels.dart';
 import '../utils/progress.dart';
 import '../widgets/food_widgets.dart';
+import '../widgets/get_started_card.dart';
 import '../widgets/live_data.dart';
 import '../widgets/settings_button.dart';
 import '../widgets/sync_button.dart';
@@ -54,11 +55,16 @@ class HomePage extends StatelessWidget {
             for (final g in home.goals)
               if (!g.row.type.isFood) g,
           ];
+          final intro = GetStartedCard.isShown(context, home);
           return ListView(
             padding: const EdgeInsets.all(12),
             children: [
               // A workout in progress is resumed from the bar below.
-              if (!home.isTraining) ...[_Next(home), gap],
+              if (!home.isTraining && (home.next != null || !intro)) ...[
+                _Next(home),
+                gap,
+              ],
+              if (intro) ...[GetStartedCard(home), gap],
               Row(
                 children: [
                   for (final (type, value, target) in [

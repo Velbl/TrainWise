@@ -4,6 +4,7 @@ import 'package:drift/drift.dart';
 
 import '../data/database.dart';
 import '../data/exercise_catalog.dart';
+import '../data/routine_templates.dart';
 import '../models/training.dart';
 import '../utils/strength.dart';
 import 'synced_store.dart';
@@ -304,6 +305,16 @@ class TrainingRepository {
     await _putRoutine(row);
     return row.id;
   });
+
+  /// The user's own copy of a ready routine. Returns its id.
+  Future<String> createFromTemplate(RoutineTemplate t, String language) =>
+      _db.transaction(() async {
+        final id = await createRoutine(t.name(language));
+        for (final c in t.items) {
+          await addRoutineExercise(id, await addFromCatalog(c));
+        }
+        return id;
+      });
 
   Future<void> renameRoutine(String id, String name) => _db.transaction(
     () async => _putRoutine((await _routine(id)).copyWith(name: name)),

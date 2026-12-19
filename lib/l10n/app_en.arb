@@ -418,5 +418,11 @@
   "mealDeleted": "Meal deleted",
   "mealName": "Meal name",
   "mealEmpty": "Add at least one food.",
-  "foodSource": "Values of the listed foods: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central."
+  "foodSource": "Values of the listed foods: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+  "getStarted": "First steps",
+  "introTarget": "Set a protein or kcal target",
+  "introInstall": "Put TrainWise on your home screen",
+  "introInstallBody": "Open the browser menu and choose “Add to Home screen” or “Install app”. TrainWise then opens like any other app, and the browser is less likely to delete its data.",
+  "readyRoutines": "Ready routines",
+  "readyRoutinesBody": "Pick one to start from. You can change everything in it."
 }
