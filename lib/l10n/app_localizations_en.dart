@@ -45,19 +45,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get soonFood => 'Today\'s protein and calories will be here.';
 
   @override
-  String get soonBody => 'Your weight and its 7-day average will be here.';
-
-  @override
-  String get soonGoals =>
-      'Your strength, weight and consistency goals will be here.';
-
-  @override
-  String get soonCharts => 'Your overall strength trend will be here.';
-
-  @override
-  String get soonHome => 'Today at a glance will be here.';
-
-  @override
   String get loginTaglineA => 'Track Training. ';
 
   @override
@@ -731,4 +718,330 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get thisWeek => 'This week';
+
+  @override
+  String workoutsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count workouts',
+      one: '$count workout',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String workoutsOf(int done, int target) {
+    return '$done of $target workouts';
+  }
+
+  @override
+  String weekStreak(int count) {
+    return '$count-week streak';
+  }
+
+  @override
+  String nextUp(String name) {
+    return 'Next: $name';
+  }
+
+  @override
+  String get strength => 'Strength';
+
+  @override
+  String get overallStrength => 'Overall strength';
+
+  @override
+  String sinceDate(String date) {
+    return 'since $date';
+  }
+
+  @override
+  String get allExercisesEstimated => 'All exercises, estimated';
+
+  @override
+  String get strengthSoon => 'Shows up after two weeks of training.';
+
+  @override
+  String get bodyWeight => 'Weight';
+
+  @override
+  String get logWeight => 'Add weight';
+
+  @override
+  String get weightShort => '+ Weight';
+
+  @override
+  String get sevenDayAverage => '7-day average';
+
+  @override
+  String get average => 'average';
+
+  @override
+  String get noWeightTitle => 'Add your first weight';
+
+  @override
+  String get noWeightBody =>
+      'The 7-day average smooths out daily ups and downs.';
+
+  @override
+  String get nothingInRange => 'Nothing in this period';
+
+  @override
+  String inPeriod(String change) {
+    return '$change in this period';
+  }
+
+  @override
+  String valueBetween(String min, String max) {
+    return 'Enter a value from $min to $max.';
+  }
+
+  @override
+  String get entryDeleted => 'Entry deleted';
+
+  @override
+  String get moreMeasurements => 'More measurements';
+
+  @override
+  String get moreMeasurementsBody => 'Smart-scale values and body sizes';
+
+  @override
+  String get addMeasurements => 'Add measurements';
+
+  @override
+  String get fillWhatYouHave => 'Fill in only what you measured.';
+
+  @override
+  String get bodyFat => 'Body fat';
+
+  @override
+  String get fatMass => 'Fat mass';
+
+  @override
+  String get muscleMass => 'Skeletal muscle';
+
+  @override
+  String get bodyWater => 'Body water';
+
+  @override
+  String get metabolism => 'Basal metabolic rate';
+
+  @override
+  String get waist => 'Waist';
+
+  @override
+  String get arm => 'Arm';
+
+  @override
+  String get thigh => 'Thigh';
+
+  @override
+  String get height => 'Height';
+
+  @override
+  String get bmiFromHeight => 'BMI, from height and weight';
+
+  @override
+  String get newGoal => 'New goal';
+
+  @override
+  String get editGoal => 'Edit goal';
+
+  @override
+  String get goalDeleted => 'Goal deleted';
+
+  @override
+  String get deleteGoal => 'Delete goal';
+
+  @override
+  String get noGoalsTitle => 'Set your first goal';
+
+  @override
+  String get noGoalsBody => 'A lift, a body weight or workouts a week.';
+
+  @override
+  String get goalLift => 'Lift';
+
+  @override
+  String get goalWeekly => 'Weekly';
+
+  @override
+  String goalWeight(String kg) {
+    return 'Weight $kg kg';
+  }
+
+  @override
+  String goalWorkouts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count workouts a week',
+      one: '$count workout a week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goalReached => 'Reached';
+
+  @override
+  String nowKg(String kg) {
+    return '$kg kg now';
+  }
+
+  @override
+  String repsOf(String done, String target) {
+    return '$done of $target reps';
+  }
+
+  @override
+  String countOf(String done, String target) {
+    return '$done of $target';
+  }
+
+  @override
+  String oneRepMaxOf(String now, String target) {
+    return 'Estimated 1RM $now of $target kg';
+  }
+
+  @override
+  String get noSetsYet => 'No sets logged for this yet';
+
+  @override
+  String projection(String date) {
+    return 'Projection at this pace: $date';
+  }
+
+  @override
+  String targetDay(String date) {
+    return 'Target date: $date';
+  }
+
+  @override
+  String get targetDateOptional => 'Target date (optional)';
+
+  @override
+  String get clearDate => 'Clear date';
+
+  @override
+  String get chooseExercise => 'Choose an exercise';
+
+  @override
+  String get noTimeGoals =>
+      'Timed exercises can\'t have a goal yet. Choose another one.';
+
+  @override
+  String get anyType => 'Any';
+
+  @override
+  String get goalTypeHelp =>
+      'Strength and Any compare estimated 1RM. Other types, and bodyweight exercises, count the most reps at this kg or more.';
+
+  @override
+  String get targetWeight => 'Target weight (kg)';
+
+  @override
+  String get currentWeight => 'Weight now (kg)';
+
+  @override
+  String get workoutsPerWeek => 'Workouts a week';
+
+  @override
+  String get kgField => 'Weight (kg)';
+
+  @override
+  String get addedKgField => 'Added kg (0 for none)';
+
+  @override
+  String get repsField => 'Reps';
+
+  @override
+  String get noChartsTitle => 'No charts yet';
+
+  @override
+  String get noChartsBody => 'They fill in as you finish workouts.';
+
+  @override
+  String rangeMonths(int count) {
+    return '${count}M';
+  }
+
+  @override
+  String get rangeYear => '1Y';
+
+  @override
+  String get rangeAll => 'All';
+
+  @override
+  String get allExercises => 'All exercises';
+
+  @override
+  String get allTypes => 'All types';
+
+  @override
+  String get exercisesBehind => 'See each exercise';
+
+  @override
+  String get strengthHow =>
+      'Average change in estimated 1RM of your exercises, week by week.';
+
+  @override
+  String get enduranceNoStrength =>
+      'Endurance sets don\'t count toward estimated strength.';
+
+  @override
+  String get estimatedMax => 'Estimated 1RM, best set of the day';
+
+  @override
+  String get mostReps => 'Most reps in a set';
+
+  @override
+  String get longestSet => 'Longest set';
+
+  @override
+  String get perWeek => 'Per week';
+
+  @override
+  String get workoutsMetric => 'Workouts';
+
+  @override
+  String get repsMetric => 'Reps';
+
+  @override
+  String get volumeMetric => 'Volume (kg × reps)';
+
+  @override
+  String get averageKg => 'Average kg';
+
+  @override
+  String get trendNote => 'Dashed line: trend without the current week';
+
+  @override
+  String get typeShare => 'Working sets by training type';
+
+  @override
+  String get muscleSets => 'Sets per muscle group, weekly average';
+
+  @override
+  String get exerciseChanges => 'Change by exercise';
+
+  @override
+  String chartSummary(String first, String last) {
+    return 'Chart: $first to $last';
+  }
+
+  @override
+  String oneRepMaxChange(String first, String last) {
+    return '1RM $first kg, now $last kg';
+  }
+
+  @override
+  String get trainingTypeLabel => 'Training type';
 }

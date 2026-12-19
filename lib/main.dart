@@ -5,6 +5,7 @@ import 'app.dart';
 import 'data/open_database.dart';
 import 'providers/app_state.dart';
 import 'services/google_auth_service.dart';
+import 'services/progress_repository.dart';
 import 'services/sheet_setup_service.dart';
 import 'services/sheets_gateway.dart';
 import 'services/sync_service.dart';
@@ -16,6 +17,7 @@ Future<void> main() async {
   await initializeDateFormatting();
   try {
     final (db, storage) = await openTwDatabase();
+    final training = TrainingRepository(db);
     final auth = GoogleAuthService();
     final gateway = GoogleSheetsGateway(auth);
     final setup = SheetSetupService(gateway);
@@ -25,7 +27,8 @@ Future<void> main() async {
       signInWithGoogle: auth.signIn,
       signOutOfGoogle: auth.signOut,
       setup: setup,
-      training: TrainingRepository(db),
+      training: training,
+      progress: ProgressRepository(db, training),
       sync: SyncService(db, gateway, setup),
       deviceLanguage:
           WidgetsBinding.instance.platformDispatcher.locale.languageCode,

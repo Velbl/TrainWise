@@ -21,4 +21,10 @@ radius.
 - One primary button per screen: `FilledButton`, mint, 48 px high.
 - SnackBars only for errors and undo. Success is shown in place.
 - Home tiles switch tabs with `AppNav.goTo`; push a page only for details.
+- Charts (`lib/widgets/trend_chart.dart`): one line, one axis, 2 px, blue for
+  body and purple for strength. Touching shows date and value. Dashed lines are
+  trends and goals. A chart never has two y-axes.
+- Training types use `TwColors.typeShades`, always with the name beside them.
+- Roboto is the only bundled font: symbols it lacks (such as arrows) show as
+  boxes offline. Use an icon instead.
 - Logo: `images/logo.svg`, the same gradient tile as FinWise with a "T".

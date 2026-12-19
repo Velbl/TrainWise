@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:googleapis/sheets/v4.dart' as sheets;
 
 import '../data/database.dart';
+import '../models/progress.dart';
 import 'sheet_schema.dart';
 import 'template_service.dart';
 
@@ -73,6 +74,13 @@ class SyncTable<T extends SyncColumns, D extends DataClass> {
         CellFormat.integer || CellFormat.number => sheets.ExtendedValue(
           numberValue: (value as num).toDouble(),
         ),
+        // Calendar dates are stored as text, see [dayKey].
+        CellFormat.date when value is String => sheets.ExtendedValue(
+          numberValue: toSerial(
+            dayFromKey(value).millisecondsSinceEpoch,
+            utc: false,
+          ),
+        ),
         CellFormat.date || CellFormat.dateTime => sheets.ExtendedValue(
           numberValue: toSerial(value as int, utc: _isUtc(c.header)),
         ),
@@ -95,7 +103,15 @@ class SyncTable<T extends SyncColumns, D extends DataClass> {
         CellFormat.yesNo => value ?? false,
         CellFormat.integer => (value as num?)?.round(),
         CellFormat.number => (value as num?)?.toDouble(),
-        CellFormat.date || CellFormat.dateTime =>
+        CellFormat.date =>
+          value == null
+              ? null
+              : dayKey(
+                  DateTime.fromMillisecondsSinceEpoch(
+                    fromSerial(value as num, utc: false),
+                  ),
+                ),
+        CellFormat.dateTime =>
           value == null
               ? null
               : fromSerial(value as num, utc: _isUtc(c.header)),
@@ -177,6 +193,12 @@ List<SyncTable> syncTables(TwDatabase db) => [
     WorkoutExerciseRow.fromJson,
   ),
   SyncTable<$SetsTable, SetRow>('Sets_Table', db.sets, SetRow.fromJson),
+  SyncTable<$BodyLogTable, BodyRow>(
+    'BodyLog_Table',
+    db.bodyLog,
+    BodyRow.fromJson,
+  ),
+  SyncTable<$GoalsTable, GoalRow>('Goals_Table', db.goals, GoalRow.fromJson),
 ];
 
 /// Names and dates for the columns that only people read.

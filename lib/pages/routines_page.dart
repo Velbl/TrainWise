@@ -12,17 +12,17 @@ import 'exercises_page.dart';
 import 'routine_edit_page.dart';
 import 'workout_page.dart';
 
+Future<void> startWorkout(BuildContext context, {String? routineId}) async {
+  String? id;
+  await context.change(() async {
+    id = await context.training.startWorkout(routineId: routineId);
+  });
+  if (id != null && context.mounted) await openWorkout(context, id!);
+}
+
 /// Train tab: routines to start, and the way to exercises.
 class RoutinesPage extends StatelessWidget {
   const RoutinesPage({super.key});
-
-  Future<void> _start(BuildContext context, {String? routineId}) async {
-    String? id;
-    await context.change(() async {
-      id = await context.training.startWorkout(routineId: routineId);
-    });
-    if (id != null && context.mounted) await openWorkout(context, id!);
-  }
 
   Future<void> _create(BuildContext context) async {
     final t = AppLocalizations.of(context);
@@ -62,7 +62,7 @@ class RoutinesPage extends StatelessWidget {
                   routine: r,
                   // A workout in progress is resumed from the bar below.
                   onStart: active == null && r.items.isNotEmpty
-                      ? () => _start(context, routineId: r.row.id)
+                      ? () => startWorkout(context, routineId: r.row.id)
                       : null,
                 ),
               ),
@@ -80,7 +80,7 @@ class RoutinesPage extends StatelessWidget {
             const SizedBox(height: TwSpace.s),
             if (active == null) ...[
               OutlinedButton(
-                onPressed: () => _start(context),
+                onPressed: () => startWorkout(context),
                 child: Text(t.startEmpty),
               ),
               const SizedBox(height: TwSpace.s),

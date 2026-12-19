@@ -3882,6 +3882,1217 @@ class SetsCompanion extends UpdateCompanion<SetRow> {
   }
 }
 
+class $BodyLogTable extends BodyLog with TableInfo<$BodyLogTable, BodyRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BodyLogTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<String> date = GeneratedColumn<String>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<BodyMetric, String> metric =
+      GeneratedColumn<String>(
+        'metric',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<BodyMetric>($BodyLogTable.$convertermetric);
+  static const VerificationMeta _valueMeta = const VerificationMeta('value');
+  @override
+  late final GeneratedColumn<double> value = GeneratedColumn<double>(
+    'value',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    updatedAt,
+    deletedAt,
+    date,
+    metric,
+    value,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'body_log';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<BodyRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('date')) {
+      context.handle(
+        _dateMeta,
+        date.isAcceptableOrUnknown(data['date']!, _dateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    if (data.containsKey('value')) {
+      context.handle(
+        _valueMeta,
+        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_valueMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  BodyRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BodyRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      date: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date'],
+      )!,
+      metric: $BodyLogTable.$convertermetric.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}metric'],
+        )!,
+      ),
+      value: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}value'],
+      )!,
+    );
+  }
+
+  @override
+  $BodyLogTable createAlias(String alias) {
+    return $BodyLogTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<BodyMetric, String, String> $convertermetric =
+      const EnumNameConverter<BodyMetric>(BodyMetric.values);
+}
+
+class BodyRow extends DataClass implements Insertable<BodyRow> {
+  /// UUID, so a retry or a second device never creates a duplicate.
+  final String id;
+
+  /// Milliseconds since the epoch; the latest wins between devices.
+  final int updatedAt;
+
+  /// Set instead of removing the row, so that the deletion is synced too.
+  final int? deletedAt;
+
+  /// Calendar date, see [dayKey].
+  final String date;
+  final BodyMetric metric;
+  final double value;
+  const BodyRow({
+    required this.id,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.date,
+    required this.metric,
+    required this.value,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['date'] = Variable<String>(date);
+    {
+      map['metric'] = Variable<String>(
+        $BodyLogTable.$convertermetric.toSql(metric),
+      );
+    }
+    map['value'] = Variable<double>(value);
+    return map;
+  }
+
+  BodyLogCompanion toCompanion(bool nullToAbsent) {
+    return BodyLogCompanion(
+      id: Value(id),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      date: Value(date),
+      metric: Value(metric),
+      value: Value(value),
+    );
+  }
+
+  factory BodyRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BodyRow(
+      id: serializer.fromJson<String>(json['id']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      date: serializer.fromJson<String>(json['date']),
+      metric: $BodyLogTable.$convertermetric.fromJson(
+        serializer.fromJson<String>(json['metric']),
+      ),
+      value: serializer.fromJson<double>(json['value']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'date': serializer.toJson<String>(date),
+      'metric': serializer.toJson<String>(
+        $BodyLogTable.$convertermetric.toJson(metric),
+      ),
+      'value': serializer.toJson<double>(value),
+    };
+  }
+
+  BodyRow copyWith({
+    String? id,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+    String? date,
+    BodyMetric? metric,
+    double? value,
+  }) => BodyRow(
+    id: id ?? this.id,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    date: date ?? this.date,
+    metric: metric ?? this.metric,
+    value: value ?? this.value,
+  );
+  BodyRow copyWithCompanion(BodyLogCompanion data) {
+    return BodyRow(
+      id: data.id.present ? data.id.value : this.id,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      date: data.date.present ? data.date.value : this.date,
+      metric: data.metric.present ? data.metric.value : this.metric,
+      value: data.value.present ? data.value.value : this.value,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BodyRow(')
+          ..write('id: $id, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('date: $date, ')
+          ..write('metric: $metric, ')
+          ..write('value: $value')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, updatedAt, deletedAt, date, metric, value);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BodyRow &&
+          other.id == this.id &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.date == this.date &&
+          other.metric == this.metric &&
+          other.value == this.value);
+}
+
+class BodyLogCompanion extends UpdateCompanion<BodyRow> {
+  final Value<String> id;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<String> date;
+  final Value<BodyMetric> metric;
+  final Value<double> value;
+  final Value<int> rowid;
+  const BodyLogCompanion({
+    this.id = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.date = const Value.absent(),
+    this.metric = const Value.absent(),
+    this.value = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  BodyLogCompanion.insert({
+    required String id,
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String date,
+    required BodyMetric metric,
+    required double value,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       updatedAt = Value(updatedAt),
+       date = Value(date),
+       metric = Value(metric),
+       value = Value(value);
+  static Insertable<BodyRow> custom({
+    Expression<String>? id,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<String>? date,
+    Expression<String>? metric,
+    Expression<double>? value,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (date != null) 'date': date,
+      if (metric != null) 'metric': metric,
+      if (value != null) 'value': value,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  BodyLogCompanion copyWith({
+    Value<String>? id,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<String>? date,
+    Value<BodyMetric>? metric,
+    Value<double>? value,
+    Value<int>? rowid,
+  }) {
+    return BodyLogCompanion(
+      id: id ?? this.id,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      date: date ?? this.date,
+      metric: metric ?? this.metric,
+      value: value ?? this.value,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<String>(date.value);
+    }
+    if (metric.present) {
+      map['metric'] = Variable<String>(
+        $BodyLogTable.$convertermetric.toSql(metric.value),
+      );
+    }
+    if (value.present) {
+      map['value'] = Variable<double>(value.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BodyLogCompanion(')
+          ..write('id: $id, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('date: $date, ')
+          ..write('metric: $metric, ')
+          ..write('value: $value, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $GoalsTable extends Goals with TableInfo<$GoalsTable, GoalRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $GoalsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<GoalType, String> type =
+      GeneratedColumn<String>(
+        'type',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<GoalType>($GoalsTable.$convertertype);
+  static const VerificationMeta _exerciseIdMeta = const VerificationMeta(
+    'exerciseId',
+  );
+  @override
+  late final GeneratedColumn<String> exerciseId = GeneratedColumn<String>(
+    'exercise_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<TrainingType?, String>
+  trainingType = GeneratedColumn<String>(
+    'training_type',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  ).withConverter<TrainingType?>($GoalsTable.$convertertrainingTypen);
+  static const VerificationMeta _targetMeta = const VerificationMeta('target');
+  @override
+  late final GeneratedColumn<double> target = GeneratedColumn<double>(
+    'target',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _targetRepsMeta = const VerificationMeta(
+    'targetReps',
+  );
+  @override
+  late final GeneratedColumn<int> targetReps = GeneratedColumn<int>(
+    'target_reps',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<GoalDirection, String> direction =
+      GeneratedColumn<String>(
+        'direction',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<GoalDirection>($GoalsTable.$converterdirection);
+  static const VerificationMeta _startValueMeta = const VerificationMeta(
+    'startValue',
+  );
+  @override
+  late final GeneratedColumn<double> startValue = GeneratedColumn<double>(
+    'start_value',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _startDateMeta = const VerificationMeta(
+    'startDate',
+  );
+  @override
+  late final GeneratedColumn<String> startDate = GeneratedColumn<String>(
+    'start_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _targetDateMeta = const VerificationMeta(
+    'targetDate',
+  );
+  @override
+  late final GeneratedColumn<String> targetDate = GeneratedColumn<String>(
+    'target_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<GoalStatus, String> status =
+      GeneratedColumn<String>(
+        'status',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<GoalStatus>($GoalsTable.$converterstatus);
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    updatedAt,
+    deletedAt,
+    type,
+    exerciseId,
+    trainingType,
+    target,
+    targetReps,
+    direction,
+    startValue,
+    startDate,
+    targetDate,
+    status,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'goals';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<GoalRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('exercise_id')) {
+      context.handle(
+        _exerciseIdMeta,
+        exerciseId.isAcceptableOrUnknown(data['exercise_id']!, _exerciseIdMeta),
+      );
+    }
+    if (data.containsKey('target')) {
+      context.handle(
+        _targetMeta,
+        target.isAcceptableOrUnknown(data['target']!, _targetMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_targetMeta);
+    }
+    if (data.containsKey('target_reps')) {
+      context.handle(
+        _targetRepsMeta,
+        targetReps.isAcceptableOrUnknown(data['target_reps']!, _targetRepsMeta),
+      );
+    }
+    if (data.containsKey('start_value')) {
+      context.handle(
+        _startValueMeta,
+        startValue.isAcceptableOrUnknown(data['start_value']!, _startValueMeta),
+      );
+    }
+    if (data.containsKey('start_date')) {
+      context.handle(
+        _startDateMeta,
+        startDate.isAcceptableOrUnknown(data['start_date']!, _startDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startDateMeta);
+    }
+    if (data.containsKey('target_date')) {
+      context.handle(
+        _targetDateMeta,
+        targetDate.isAcceptableOrUnknown(data['target_date']!, _targetDateMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  GoalRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return GoalRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      type: $GoalsTable.$convertertype.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}type'],
+        )!,
+      ),
+      exerciseId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}exercise_id'],
+      ),
+      trainingType: $GoalsTable.$convertertrainingTypen.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}training_type'],
+        ),
+      ),
+      target: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}target'],
+      )!,
+      targetReps: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}target_reps'],
+      ),
+      direction: $GoalsTable.$converterdirection.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}direction'],
+        )!,
+      ),
+      startValue: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}start_value'],
+      ),
+      startDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}start_date'],
+      )!,
+      targetDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}target_date'],
+      ),
+      status: $GoalsTable.$converterstatus.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}status'],
+        )!,
+      ),
+    );
+  }
+
+  @override
+  $GoalsTable createAlias(String alias) {
+    return $GoalsTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<GoalType, String, String> $convertertype =
+      const EnumNameConverter<GoalType>(GoalType.values);
+  static JsonTypeConverter2<TrainingType, String, String>
+  $convertertrainingType = const EnumNameConverter<TrainingType>(
+    TrainingType.values,
+  );
+  static JsonTypeConverter2<TrainingType?, String?, String?>
+  $convertertrainingTypen = JsonTypeConverter2.asNullable(
+    $convertertrainingType,
+  );
+  static JsonTypeConverter2<GoalDirection, String, String> $converterdirection =
+      const EnumNameConverter<GoalDirection>(GoalDirection.values);
+  static JsonTypeConverter2<GoalStatus, String, String> $converterstatus =
+      const EnumNameConverter<GoalStatus>(GoalStatus.values);
+}
+
+class GoalRow extends DataClass implements Insertable<GoalRow> {
+  /// UUID, so a retry or a second device never creates a duplicate.
+  final String id;
+
+  /// Milliseconds since the epoch; the latest wins between devices.
+  final int updatedAt;
+
+  /// Set instead of removing the row, so that the deletion is synced too.
+  final int? deletedAt;
+  final GoalType type;
+  final String? exerciseId;
+  final TrainingType? trainingType;
+  final double target;
+  final int? targetReps;
+  final GoalDirection direction;
+  final double? startValue;
+
+  /// Calendar dates, see [dayKey].
+  final String startDate;
+  final String? targetDate;
+  final GoalStatus status;
+  const GoalRow({
+    required this.id,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.type,
+    this.exerciseId,
+    this.trainingType,
+    required this.target,
+    this.targetReps,
+    required this.direction,
+    this.startValue,
+    required this.startDate,
+    this.targetDate,
+    required this.status,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    {
+      map['type'] = Variable<String>($GoalsTable.$convertertype.toSql(type));
+    }
+    if (!nullToAbsent || exerciseId != null) {
+      map['exercise_id'] = Variable<String>(exerciseId);
+    }
+    if (!nullToAbsent || trainingType != null) {
+      map['training_type'] = Variable<String>(
+        $GoalsTable.$convertertrainingTypen.toSql(trainingType),
+      );
+    }
+    map['target'] = Variable<double>(target);
+    if (!nullToAbsent || targetReps != null) {
+      map['target_reps'] = Variable<int>(targetReps);
+    }
+    {
+      map['direction'] = Variable<String>(
+        $GoalsTable.$converterdirection.toSql(direction),
+      );
+    }
+    if (!nullToAbsent || startValue != null) {
+      map['start_value'] = Variable<double>(startValue);
+    }
+    map['start_date'] = Variable<String>(startDate);
+    if (!nullToAbsent || targetDate != null) {
+      map['target_date'] = Variable<String>(targetDate);
+    }
+    {
+      map['status'] = Variable<String>(
+        $GoalsTable.$converterstatus.toSql(status),
+      );
+    }
+    return map;
+  }
+
+  GoalsCompanion toCompanion(bool nullToAbsent) {
+    return GoalsCompanion(
+      id: Value(id),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      type: Value(type),
+      exerciseId: exerciseId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(exerciseId),
+      trainingType: trainingType == null && nullToAbsent
+          ? const Value.absent()
+          : Value(trainingType),
+      target: Value(target),
+      targetReps: targetReps == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetReps),
+      direction: Value(direction),
+      startValue: startValue == null && nullToAbsent
+          ? const Value.absent()
+          : Value(startValue),
+      startDate: Value(startDate),
+      targetDate: targetDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetDate),
+      status: Value(status),
+    );
+  }
+
+  factory GoalRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return GoalRow(
+      id: serializer.fromJson<String>(json['id']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      type: $GoalsTable.$convertertype.fromJson(
+        serializer.fromJson<String>(json['type']),
+      ),
+      exerciseId: serializer.fromJson<String?>(json['exerciseId']),
+      trainingType: $GoalsTable.$convertertrainingTypen.fromJson(
+        serializer.fromJson<String?>(json['trainingType']),
+      ),
+      target: serializer.fromJson<double>(json['target']),
+      targetReps: serializer.fromJson<int?>(json['targetReps']),
+      direction: $GoalsTable.$converterdirection.fromJson(
+        serializer.fromJson<String>(json['direction']),
+      ),
+      startValue: serializer.fromJson<double?>(json['startValue']),
+      startDate: serializer.fromJson<String>(json['startDate']),
+      targetDate: serializer.fromJson<String?>(json['targetDate']),
+      status: $GoalsTable.$converterstatus.fromJson(
+        serializer.fromJson<String>(json['status']),
+      ),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'type': serializer.toJson<String>(
+        $GoalsTable.$convertertype.toJson(type),
+      ),
+      'exerciseId': serializer.toJson<String?>(exerciseId),
+      'trainingType': serializer.toJson<String?>(
+        $GoalsTable.$convertertrainingTypen.toJson(trainingType),
+      ),
+      'target': serializer.toJson<double>(target),
+      'targetReps': serializer.toJson<int?>(targetReps),
+      'direction': serializer.toJson<String>(
+        $GoalsTable.$converterdirection.toJson(direction),
+      ),
+      'startValue': serializer.toJson<double?>(startValue),
+      'startDate': serializer.toJson<String>(startDate),
+      'targetDate': serializer.toJson<String?>(targetDate),
+      'status': serializer.toJson<String>(
+        $GoalsTable.$converterstatus.toJson(status),
+      ),
+    };
+  }
+
+  GoalRow copyWith({
+    String? id,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+    GoalType? type,
+    Value<String?> exerciseId = const Value.absent(),
+    Value<TrainingType?> trainingType = const Value.absent(),
+    double? target,
+    Value<int?> targetReps = const Value.absent(),
+    GoalDirection? direction,
+    Value<double?> startValue = const Value.absent(),
+    String? startDate,
+    Value<String?> targetDate = const Value.absent(),
+    GoalStatus? status,
+  }) => GoalRow(
+    id: id ?? this.id,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    type: type ?? this.type,
+    exerciseId: exerciseId.present ? exerciseId.value : this.exerciseId,
+    trainingType: trainingType.present ? trainingType.value : this.trainingType,
+    target: target ?? this.target,
+    targetReps: targetReps.present ? targetReps.value : this.targetReps,
+    direction: direction ?? this.direction,
+    startValue: startValue.present ? startValue.value : this.startValue,
+    startDate: startDate ?? this.startDate,
+    targetDate: targetDate.present ? targetDate.value : this.targetDate,
+    status: status ?? this.status,
+  );
+  GoalRow copyWithCompanion(GoalsCompanion data) {
+    return GoalRow(
+      id: data.id.present ? data.id.value : this.id,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      type: data.type.present ? data.type.value : this.type,
+      exerciseId: data.exerciseId.present
+          ? data.exerciseId.value
+          : this.exerciseId,
+      trainingType: data.trainingType.present
+          ? data.trainingType.value
+          : this.trainingType,
+      target: data.target.present ? data.target.value : this.target,
+      targetReps: data.targetReps.present
+          ? data.targetReps.value
+          : this.targetReps,
+      direction: data.direction.present ? data.direction.value : this.direction,
+      startValue: data.startValue.present
+          ? data.startValue.value
+          : this.startValue,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      targetDate: data.targetDate.present
+          ? data.targetDate.value
+          : this.targetDate,
+      status: data.status.present ? data.status.value : this.status,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GoalRow(')
+          ..write('id: $id, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('type: $type, ')
+          ..write('exerciseId: $exerciseId, ')
+          ..write('trainingType: $trainingType, ')
+          ..write('target: $target, ')
+          ..write('targetReps: $targetReps, ')
+          ..write('direction: $direction, ')
+          ..write('startValue: $startValue, ')
+          ..write('startDate: $startDate, ')
+          ..write('targetDate: $targetDate, ')
+          ..write('status: $status')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    updatedAt,
+    deletedAt,
+    type,
+    exerciseId,
+    trainingType,
+    target,
+    targetReps,
+    direction,
+    startValue,
+    startDate,
+    targetDate,
+    status,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is GoalRow &&
+          other.id == this.id &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.type == this.type &&
+          other.exerciseId == this.exerciseId &&
+          other.trainingType == this.trainingType &&
+          other.target == this.target &&
+          other.targetReps == this.targetReps &&
+          other.direction == this.direction &&
+          other.startValue == this.startValue &&
+          other.startDate == this.startDate &&
+          other.targetDate == this.targetDate &&
+          other.status == this.status);
+}
+
+class GoalsCompanion extends UpdateCompanion<GoalRow> {
+  final Value<String> id;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<GoalType> type;
+  final Value<String?> exerciseId;
+  final Value<TrainingType?> trainingType;
+  final Value<double> target;
+  final Value<int?> targetReps;
+  final Value<GoalDirection> direction;
+  final Value<double?> startValue;
+  final Value<String> startDate;
+  final Value<String?> targetDate;
+  final Value<GoalStatus> status;
+  final Value<int> rowid;
+  const GoalsCompanion({
+    this.id = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.type = const Value.absent(),
+    this.exerciseId = const Value.absent(),
+    this.trainingType = const Value.absent(),
+    this.target = const Value.absent(),
+    this.targetReps = const Value.absent(),
+    this.direction = const Value.absent(),
+    this.startValue = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.targetDate = const Value.absent(),
+    this.status = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  GoalsCompanion.insert({
+    required String id,
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    required GoalType type,
+    this.exerciseId = const Value.absent(),
+    this.trainingType = const Value.absent(),
+    required double target,
+    this.targetReps = const Value.absent(),
+    required GoalDirection direction,
+    this.startValue = const Value.absent(),
+    required String startDate,
+    this.targetDate = const Value.absent(),
+    required GoalStatus status,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       updatedAt = Value(updatedAt),
+       type = Value(type),
+       target = Value(target),
+       direction = Value(direction),
+       startDate = Value(startDate),
+       status = Value(status);
+  static Insertable<GoalRow> custom({
+    Expression<String>? id,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<String>? type,
+    Expression<String>? exerciseId,
+    Expression<String>? trainingType,
+    Expression<double>? target,
+    Expression<int>? targetReps,
+    Expression<String>? direction,
+    Expression<double>? startValue,
+    Expression<String>? startDate,
+    Expression<String>? targetDate,
+    Expression<String>? status,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (type != null) 'type': type,
+      if (exerciseId != null) 'exercise_id': exerciseId,
+      if (trainingType != null) 'training_type': trainingType,
+      if (target != null) 'target': target,
+      if (targetReps != null) 'target_reps': targetReps,
+      if (direction != null) 'direction': direction,
+      if (startValue != null) 'start_value': startValue,
+      if (startDate != null) 'start_date': startDate,
+      if (targetDate != null) 'target_date': targetDate,
+      if (status != null) 'status': status,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  GoalsCompanion copyWith({
+    Value<String>? id,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<GoalType>? type,
+    Value<String?>? exerciseId,
+    Value<TrainingType?>? trainingType,
+    Value<double>? target,
+    Value<int?>? targetReps,
+    Value<GoalDirection>? direction,
+    Value<double?>? startValue,
+    Value<String>? startDate,
+    Value<String?>? targetDate,
+    Value<GoalStatus>? status,
+    Value<int>? rowid,
+  }) {
+    return GoalsCompanion(
+      id: id ?? this.id,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      type: type ?? this.type,
+      exerciseId: exerciseId ?? this.exerciseId,
+      trainingType: trainingType ?? this.trainingType,
+      target: target ?? this.target,
+      targetReps: targetReps ?? this.targetReps,
+      direction: direction ?? this.direction,
+      startValue: startValue ?? this.startValue,
+      startDate: startDate ?? this.startDate,
+      targetDate: targetDate ?? this.targetDate,
+      status: status ?? this.status,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (type.present) {
+      map['type'] = Variable<String>(
+        $GoalsTable.$convertertype.toSql(type.value),
+      );
+    }
+    if (exerciseId.present) {
+      map['exercise_id'] = Variable<String>(exerciseId.value);
+    }
+    if (trainingType.present) {
+      map['training_type'] = Variable<String>(
+        $GoalsTable.$convertertrainingTypen.toSql(trainingType.value),
+      );
+    }
+    if (target.present) {
+      map['target'] = Variable<double>(target.value);
+    }
+    if (targetReps.present) {
+      map['target_reps'] = Variable<int>(targetReps.value);
+    }
+    if (direction.present) {
+      map['direction'] = Variable<String>(
+        $GoalsTable.$converterdirection.toSql(direction.value),
+      );
+    }
+    if (startValue.present) {
+      map['start_value'] = Variable<double>(startValue.value);
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<String>(startDate.value);
+    }
+    if (targetDate.present) {
+      map['target_date'] = Variable<String>(targetDate.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(
+        $GoalsTable.$converterstatus.toSql(status.value),
+      );
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GoalsCompanion(')
+          ..write('id: $id, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('type: $type, ')
+          ..write('exerciseId: $exerciseId, ')
+          ..write('trainingType: $trainingType, ')
+          ..write('target: $target, ')
+          ..write('targetReps: $targetReps, ')
+          ..write('direction: $direction, ')
+          ..write('startValue: $startValue, ')
+          ..write('startDate: $startDate, ')
+          ..write('targetDate: $targetDate, ')
+          ..write('status: $status, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxRow> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -4153,6 +5364,8 @@ abstract class _$TwDatabase extends GeneratedDatabase {
     this,
   );
   late final $SetsTable sets = $SetsTable(this);
+  late final $BodyLogTable bodyLog = $BodyLogTable(this);
+  late final $GoalsTable goals = $GoalsTable(this);
   late final $OutboxTable outbox = $OutboxTable(this);
   late final Index routineExercisesRoutine = Index(
     'routine_exercises_routine',
@@ -4170,6 +5383,10 @@ abstract class _$TwDatabase extends GeneratedDatabase {
     'sets_workout_exercise',
     'CREATE INDEX sets_workout_exercise ON sets (workout_exercise_id)',
   );
+  late final Index bodyLogDate = Index(
+    'body_log_date',
+    'CREATE INDEX body_log_date ON body_log (metric, date)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4183,11 +5400,14 @@ abstract class _$TwDatabase extends GeneratedDatabase {
     workouts,
     workoutExercises,
     sets,
+    bodyLog,
+    goals,
     outbox,
     routineExercisesRoutine,
     workoutExercisesWorkout,
     workoutExercisesExercise,
     setsWorkoutExercise,
+    bodyLogDate,
   ];
 }
 
@@ -6213,6 +7433,593 @@ typedef $$SetsTableProcessedTableManager =
       SetRow,
       PrefetchHooks Function()
     >;
+typedef $$BodyLogTableCreateCompanionBuilder = BodyLogCompanion Function({
+  required String id,
+  required int updatedAt,
+  Value<int?> deletedAt,
+  required String date,
+  required BodyMetric metric,
+  required double value,
+  Value<int> rowid,
+});
+typedef $$BodyLogTableUpdateCompanionBuilder = BodyLogCompanion Function({
+  Value<String> id,
+  Value<int> updatedAt,
+  Value<int?> deletedAt,
+  Value<String> date,
+  Value<BodyMetric> metric,
+  Value<double> value,
+  Value<int> rowid,
+});
+
+class $$BodyLogTableFilterComposer
+    extends Composer<_$TwDatabase, $BodyLogTable> {
+  $$BodyLogTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<BodyMetric, BodyMetric, String> get metric =>
+      $composableBuilder(
+        column: $table.metric,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<double> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$BodyLogTableOrderingComposer
+    extends Composer<_$TwDatabase, $BodyLogTable> {
+  $$BodyLogTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get metric => $composableBuilder(
+    column: $table.metric,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$BodyLogTableAnnotationComposer
+    extends Composer<_$TwDatabase, $BodyLogTable> {
+  $$BodyLogTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<BodyMetric, String> get metric =>
+      $composableBuilder(column: $table.metric, builder: (column) => column);
+
+  GeneratedColumn<double> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => column);
+}
+
+class $$BodyLogTableTableManager
+    extends
+        RootTableManager<
+          _$TwDatabase,
+          $BodyLogTable,
+          BodyRow,
+          $$BodyLogTableFilterComposer,
+          $$BodyLogTableOrderingComposer,
+          $$BodyLogTableAnnotationComposer,
+          $$BodyLogTableCreateCompanionBuilder,
+          $$BodyLogTableUpdateCompanionBuilder,
+          (BodyRow, BaseReferences<_$TwDatabase, $BodyLogTable, BodyRow>),
+          BodyRow,
+          PrefetchHooks Function()
+        > {
+  $$BodyLogTableTableManager(_$TwDatabase db, $BodyLogTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BodyLogTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BodyLogTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BodyLogTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<String> date = const Value.absent(),
+                Value<BodyMetric> metric = const Value.absent(),
+                Value<double> value = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => BodyLogCompanion(
+                id: id,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                date: date,
+                metric: metric,
+                value: value,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                required String date,
+                required BodyMetric metric,
+                required double value,
+                Value<int> rowid = const Value.absent(),
+              }) => BodyLogCompanion.insert(
+                id: id,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                date: date,
+                metric: metric,
+                value: value,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$BodyLogTable, BodyRow>(table),
+                  BaseReferences<_$TwDatabase, $BodyLogTable, BodyRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$BodyLogTableProcessedTableManager =
+    ProcessedTableManager<
+      _$TwDatabase,
+      $BodyLogTable,
+      BodyRow,
+      $$BodyLogTableFilterComposer,
+      $$BodyLogTableOrderingComposer,
+      $$BodyLogTableAnnotationComposer,
+      $$BodyLogTableCreateCompanionBuilder,
+      $$BodyLogTableUpdateCompanionBuilder,
+      (BodyRow, BaseReferences<_$TwDatabase, $BodyLogTable, BodyRow>),
+      BodyRow,
+      PrefetchHooks Function()
+    >;
+typedef $$GoalsTableCreateCompanionBuilder = GoalsCompanion Function({
+  required String id,
+  required int updatedAt,
+  Value<int?> deletedAt,
+  required GoalType type,
+  Value<String?> exerciseId,
+  Value<TrainingType?> trainingType,
+  required double target,
+  Value<int?> targetReps,
+  required GoalDirection direction,
+  Value<double?> startValue,
+  required String startDate,
+  Value<String?> targetDate,
+  required GoalStatus status,
+  Value<int> rowid,
+});
+typedef $$GoalsTableUpdateCompanionBuilder = GoalsCompanion Function({
+  Value<String> id,
+  Value<int> updatedAt,
+  Value<int?> deletedAt,
+  Value<GoalType> type,
+  Value<String?> exerciseId,
+  Value<TrainingType?> trainingType,
+  Value<double> target,
+  Value<int?> targetReps,
+  Value<GoalDirection> direction,
+  Value<double?> startValue,
+  Value<String> startDate,
+  Value<String?> targetDate,
+  Value<GoalStatus> status,
+  Value<int> rowid,
+});
+
+class $$GoalsTableFilterComposer extends Composer<_$TwDatabase, $GoalsTable> {
+  $$GoalsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<GoalType, GoalType, String> get type =>
+      $composableBuilder(
+        column: $table.type,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<String> get exerciseId => $composableBuilder(
+    column: $table.exerciseId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<TrainingType?, TrainingType, String>
+  get trainingType => $composableBuilder(
+    column: $table.trainingType,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<double> get target => $composableBuilder(
+    column: $table.target,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get targetReps => $composableBuilder(
+    column: $table.targetReps,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<GoalDirection, GoalDirection, String>
+  get direction => $composableBuilder(
+    column: $table.direction,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<double> get startValue => $composableBuilder(
+    column: $table.startValue,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get targetDate => $composableBuilder(
+    column: $table.targetDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<GoalStatus, GoalStatus, String> get status =>
+      $composableBuilder(
+        column: $table.status,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+}
+
+class $$GoalsTableOrderingComposer extends Composer<_$TwDatabase, $GoalsTable> {
+  $$GoalsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get exerciseId => $composableBuilder(
+    column: $table.exerciseId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get trainingType => $composableBuilder(
+    column: $table.trainingType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get target => $composableBuilder(
+    column: $table.target,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get targetReps => $composableBuilder(
+    column: $table.targetReps,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get direction => $composableBuilder(
+    column: $table.direction,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get startValue => $composableBuilder(
+    column: $table.startValue,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get targetDate => $composableBuilder(
+    column: $table.targetDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$GoalsTableAnnotationComposer
+    extends Composer<_$TwDatabase, $GoalsTable> {
+  $$GoalsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<GoalType, String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => column);
+
+  GeneratedColumn<String> get exerciseId => $composableBuilder(
+    column: $table.exerciseId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<TrainingType?, String> get trainingType =>
+      $composableBuilder(
+        column: $table.trainingType,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<double> get target =>
+      $composableBuilder(column: $table.target, builder: (column) => column);
+
+  GeneratedColumn<int> get targetReps => $composableBuilder(
+    column: $table.targetReps,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<GoalDirection, String> get direction =>
+      $composableBuilder(column: $table.direction, builder: (column) => column);
+
+  GeneratedColumn<double> get startValue => $composableBuilder(
+    column: $table.startValue,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => column);
+
+  GeneratedColumn<String> get targetDate => $composableBuilder(
+    column: $table.targetDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<GoalStatus, String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+}
+
+class $$GoalsTableTableManager
+    extends
+        RootTableManager<
+          _$TwDatabase,
+          $GoalsTable,
+          GoalRow,
+          $$GoalsTableFilterComposer,
+          $$GoalsTableOrderingComposer,
+          $$GoalsTableAnnotationComposer,
+          $$GoalsTableCreateCompanionBuilder,
+          $$GoalsTableUpdateCompanionBuilder,
+          (GoalRow, BaseReferences<_$TwDatabase, $GoalsTable, GoalRow>),
+          GoalRow,
+          PrefetchHooks Function()
+        > {
+  $$GoalsTableTableManager(_$TwDatabase db, $GoalsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$GoalsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$GoalsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$GoalsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<GoalType> type = const Value.absent(),
+                Value<String?> exerciseId = const Value.absent(),
+                Value<TrainingType?> trainingType = const Value.absent(),
+                Value<double> target = const Value.absent(),
+                Value<int?> targetReps = const Value.absent(),
+                Value<GoalDirection> direction = const Value.absent(),
+                Value<double?> startValue = const Value.absent(),
+                Value<String> startDate = const Value.absent(),
+                Value<String?> targetDate = const Value.absent(),
+                Value<GoalStatus> status = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => GoalsCompanion(
+                id: id,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                type: type,
+                exerciseId: exerciseId,
+                trainingType: trainingType,
+                target: target,
+                targetReps: targetReps,
+                direction: direction,
+                startValue: startValue,
+                startDate: startDate,
+                targetDate: targetDate,
+                status: status,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                required GoalType type,
+                Value<String?> exerciseId = const Value.absent(),
+                Value<TrainingType?> trainingType = const Value.absent(),
+                required double target,
+                Value<int?> targetReps = const Value.absent(),
+                required GoalDirection direction,
+                Value<double?> startValue = const Value.absent(),
+                required String startDate,
+                Value<String?> targetDate = const Value.absent(),
+                required GoalStatus status,
+                Value<int> rowid = const Value.absent(),
+              }) => GoalsCompanion.insert(
+                id: id,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                type: type,
+                exerciseId: exerciseId,
+                trainingType: trainingType,
+                target: target,
+                targetReps: targetReps,
+                direction: direction,
+                startValue: startValue,
+                startDate: startDate,
+                targetDate: targetDate,
+                status: status,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$GoalsTable, GoalRow>(table),
+                  BaseReferences<_$TwDatabase, $GoalsTable, GoalRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$GoalsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$TwDatabase,
+      $GoalsTable,
+      GoalRow,
+      $$GoalsTableFilterComposer,
+      $$GoalsTableOrderingComposer,
+      $$GoalsTableAnnotationComposer,
+      $$GoalsTableCreateCompanionBuilder,
+      $$GoalsTableUpdateCompanionBuilder,
+      (GoalRow, BaseReferences<_$TwDatabase, $GoalsTable, GoalRow>),
+      GoalRow,
+      PrefetchHooks Function()
+    >;
 typedef $$OutboxTableCreateCompanionBuilder = OutboxCompanion Function({
   Value<int> rev,
   required String entity,
@@ -6382,6 +8189,10 @@ class $TwDatabaseManager {
   $$WorkoutExercisesTableTableManager get workoutExercises =>
       $$WorkoutExercisesTableTableManager(_db, _db.workoutExercises);
   $$SetsTableTableManager get sets => $$SetsTableTableManager(_db, _db.sets);
+  $$BodyLogTableTableManager get bodyLog =>
+      $$BodyLogTableTableManager(_db, _db.bodyLog);
+  $$GoalsTableTableManager get goals =>
+      $$GoalsTableTableManager(_db, _db.goals);
   $$OutboxTableTableManager get outbox =>
       $$OutboxTableTableManager(_db, _db.outbox);
 }

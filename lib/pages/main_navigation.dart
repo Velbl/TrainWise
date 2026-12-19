@@ -9,7 +9,11 @@ import '../widgets/live_data.dart';
 import '../widgets/message_view.dart';
 import '../widgets/settings_button.dart';
 import '../widgets/sync_button.dart';
+import 'body_page.dart';
+import 'charts_page.dart';
+import 'goals_page.dart';
 import 'history_page.dart';
+import 'home_page.dart';
 import 'routines_page.dart';
 import 'segmented_domain_page.dart';
 import 'workout_page.dart';
@@ -82,13 +86,13 @@ class _MainNavigationState extends State<MainNavigation> {
             ],
           ),
           single(t.navFood, soon(4, Icons.restaurant, t.soonFood)),
-          single('TrainWise', soon(3, Icons.dashboard_rounded, t.soonHome)),
-          single(t.navBody, soon(3, Icons.monitor_weight, t.soonBody)),
+          const HomePage(),
+          single(t.navBody, const BodyPage()),
           SegmentedDomainPage(
             segment: _segments[AppNav.progress]!,
             segments: [
-              (t.segGoals, soon(3, Icons.flag, t.soonGoals)),
-              (t.segCharts, soon(3, Icons.show_chart, t.soonCharts)),
+              (t.segGoals, const GoalsPage()),
+              (t.segCharts, const ChartsPage()),
             ],
           ),
         ],

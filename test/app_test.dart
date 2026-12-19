@@ -135,7 +135,7 @@ void main() {
     expect(find.text('Empty workout').hitTestable(), findsOneWidget);
     expect(AppNav.goTo(AppNav.progress, 1), isTrue);
     await tester.pumpAndSettle();
-    expect(find.textContaining('strength trend').hitTestable(), findsOneWidget);
+    expect(find.text('No charts yet').hitTestable(), findsOneWidget);
   });
 
   testWidgets('device check saves and counts records', (tester) async {

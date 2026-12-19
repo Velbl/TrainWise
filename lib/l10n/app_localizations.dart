@@ -164,30 +164,6 @@ abstract class AppLocalizations {
   /// **'Today\'s protein and calories will be here.'**
   String get soonFood;
 
-  /// No description provided for @soonBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Your weight and its 7-day average will be here.'**
-  String get soonBody;
-
-  /// No description provided for @soonGoals.
-  ///
-  /// In en, this message translates to:
-  /// **'Your strength, weight and consistency goals will be here.'**
-  String get soonGoals;
-
-  /// No description provided for @soonCharts.
-  ///
-  /// In en, this message translates to:
-  /// **'Your overall strength trend will be here.'**
-  String get soonCharts;
-
-  /// No description provided for @soonHome.
-  ///
-  /// In en, this message translates to:
-  /// **'Today at a glance will be here.'**
-  String get soonHome;
-
   /// No description provided for @loginTaglineA.
   ///
   /// In en, this message translates to:
@@ -1333,6 +1309,552 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} change isn\'t in your Google Sheet yet and will be lost.} other{{count} changes aren\'t in your Google Sheet yet and will be lost.}}'**
   String signOutPending(int count);
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @thisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get thisWeek;
+
+  /// No description provided for @workoutsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} workout} other{{count} workouts}}'**
+  String workoutsCount(int count);
+
+  /// No description provided for @workoutsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {target} workouts'**
+  String workoutsOf(int done, int target);
+
+  /// No description provided for @weekStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}-week streak'**
+  String weekStreak(int count);
+
+  /// No description provided for @nextUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {name}'**
+  String nextUp(String name);
+
+  /// No description provided for @strength.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get strength;
+
+  /// No description provided for @overallStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall strength'**
+  String get overallStrength;
+
+  /// No description provided for @sinceDate.
+  ///
+  /// In en, this message translates to:
+  /// **'since {date}'**
+  String sinceDate(String date);
+
+  /// No description provided for @allExercisesEstimated.
+  ///
+  /// In en, this message translates to:
+  /// **'All exercises, estimated'**
+  String get allExercisesEstimated;
+
+  /// No description provided for @strengthSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows up after two weeks of training.'**
+  String get strengthSoon;
+
+  /// No description provided for @bodyWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get bodyWeight;
+
+  /// No description provided for @logWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Add weight'**
+  String get logWeight;
+
+  /// No description provided for @weightShort.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Weight'**
+  String get weightShort;
+
+  /// No description provided for @sevenDayAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'7-day average'**
+  String get sevenDayAverage;
+
+  /// No description provided for @average.
+  ///
+  /// In en, this message translates to:
+  /// **'average'**
+  String get average;
+
+  /// No description provided for @noWeightTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first weight'**
+  String get noWeightTitle;
+
+  /// No description provided for @noWeightBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The 7-day average smooths out daily ups and downs.'**
+  String get noWeightBody;
+
+  /// No description provided for @nothingInRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in this period'**
+  String get nothingInRange;
+
+  /// No description provided for @inPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'{change} in this period'**
+  String inPeriod(String change);
+
+  /// No description provided for @valueBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a value from {min} to {max}.'**
+  String valueBetween(String min, String max);
+
+  /// No description provided for @entryDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry deleted'**
+  String get entryDeleted;
+
+  /// No description provided for @moreMeasurements.
+  ///
+  /// In en, this message translates to:
+  /// **'More measurements'**
+  String get moreMeasurements;
+
+  /// No description provided for @moreMeasurementsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart-scale values and body sizes'**
+  String get moreMeasurementsBody;
+
+  /// No description provided for @addMeasurements.
+  ///
+  /// In en, this message translates to:
+  /// **'Add measurements'**
+  String get addMeasurements;
+
+  /// No description provided for @fillWhatYouHave.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in only what you measured.'**
+  String get fillWhatYouHave;
+
+  /// No description provided for @bodyFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Body fat'**
+  String get bodyFat;
+
+  /// No description provided for @fatMass.
+  ///
+  /// In en, this message translates to:
+  /// **'Fat mass'**
+  String get fatMass;
+
+  /// No description provided for @muscleMass.
+  ///
+  /// In en, this message translates to:
+  /// **'Skeletal muscle'**
+  String get muscleMass;
+
+  /// No description provided for @bodyWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Body water'**
+  String get bodyWater;
+
+  /// No description provided for @metabolism.
+  ///
+  /// In en, this message translates to:
+  /// **'Basal metabolic rate'**
+  String get metabolism;
+
+  /// No description provided for @waist.
+  ///
+  /// In en, this message translates to:
+  /// **'Waist'**
+  String get waist;
+
+  /// No description provided for @arm.
+  ///
+  /// In en, this message translates to:
+  /// **'Arm'**
+  String get arm;
+
+  /// No description provided for @thigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Thigh'**
+  String get thigh;
+
+  /// No description provided for @height.
+  ///
+  /// In en, this message translates to:
+  /// **'Height'**
+  String get height;
+
+  /// No description provided for @bmiFromHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'BMI, from height and weight'**
+  String get bmiFromHeight;
+
+  /// No description provided for @newGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'New goal'**
+  String get newGoal;
+
+  /// No description provided for @editGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit goal'**
+  String get editGoal;
+
+  /// No description provided for @goalDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal deleted'**
+  String get goalDeleted;
+
+  /// No description provided for @deleteGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete goal'**
+  String get deleteGoal;
+
+  /// No description provided for @noGoalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your first goal'**
+  String get noGoalsTitle;
+
+  /// No description provided for @noGoalsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A lift, a body weight or workouts a week.'**
+  String get noGoalsBody;
+
+  /// No description provided for @goalLift.
+  ///
+  /// In en, this message translates to:
+  /// **'Lift'**
+  String get goalLift;
+
+  /// No description provided for @goalWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get goalWeekly;
+
+  /// No description provided for @goalWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight {kg} kg'**
+  String goalWeight(String kg);
+
+  /// No description provided for @goalWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} workout a week} other{{count} workouts a week}}'**
+  String goalWorkouts(int count);
+
+  /// No description provided for @goalReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Reached'**
+  String get goalReached;
+
+  /// No description provided for @nowKg.
+  ///
+  /// In en, this message translates to:
+  /// **'{kg} kg now'**
+  String nowKg(String kg);
+
+  /// No description provided for @repsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {target} reps'**
+  String repsOf(String done, String target);
+
+  /// No description provided for @countOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {target}'**
+  String countOf(String done, String target);
+
+  /// No description provided for @oneRepMaxOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated 1RM {now} of {target} kg'**
+  String oneRepMaxOf(String now, String target);
+
+  /// No description provided for @noSetsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No sets logged for this yet'**
+  String get noSetsYet;
+
+  /// No description provided for @projection.
+  ///
+  /// In en, this message translates to:
+  /// **'Projection at this pace: {date}'**
+  String projection(String date);
+
+  /// No description provided for @targetDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Target date: {date}'**
+  String targetDay(String date);
+
+  /// No description provided for @targetDateOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Target date (optional)'**
+  String get targetDateOptional;
+
+  /// No description provided for @clearDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear date'**
+  String get clearDate;
+
+  /// No description provided for @chooseExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an exercise'**
+  String get chooseExercise;
+
+  /// No description provided for @noTimeGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Timed exercises can\'t have a goal yet. Choose another one.'**
+  String get noTimeGoals;
+
+  /// No description provided for @anyType.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get anyType;
+
+  /// No description provided for @goalTypeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength and Any compare estimated 1RM. Other types, and bodyweight exercises, count the most reps at this kg or more.'**
+  String get goalTypeHelp;
+
+  /// No description provided for @targetWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Target weight (kg)'**
+  String get targetWeight;
+
+  /// No description provided for @currentWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight now (kg)'**
+  String get currentWeight;
+
+  /// No description provided for @workoutsPerWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts a week'**
+  String get workoutsPerWeek;
+
+  /// No description provided for @kgField.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight (kg)'**
+  String get kgField;
+
+  /// No description provided for @addedKgField.
+  ///
+  /// In en, this message translates to:
+  /// **'Added kg (0 for none)'**
+  String get addedKgField;
+
+  /// No description provided for @repsField.
+  ///
+  /// In en, this message translates to:
+  /// **'Reps'**
+  String get repsField;
+
+  /// No description provided for @noChartsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No charts yet'**
+  String get noChartsTitle;
+
+  /// No description provided for @noChartsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They fill in as you finish workouts.'**
+  String get noChartsBody;
+
+  /// No description provided for @rangeMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}M'**
+  String rangeMonths(int count);
+
+  /// No description provided for @rangeYear.
+  ///
+  /// In en, this message translates to:
+  /// **'1Y'**
+  String get rangeYear;
+
+  /// No description provided for @rangeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get rangeAll;
+
+  /// No description provided for @allExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'All exercises'**
+  String get allExercises;
+
+  /// No description provided for @allTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'All types'**
+  String get allTypes;
+
+  /// No description provided for @exercisesBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'See each exercise'**
+  String get exercisesBehind;
+
+  /// No description provided for @strengthHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Average change in estimated 1RM of your exercises, week by week.'**
+  String get strengthHow;
+
+  /// No description provided for @enduranceNoStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Endurance sets don\'t count toward estimated strength.'**
+  String get enduranceNoStrength;
+
+  /// No description provided for @estimatedMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated 1RM, best set of the day'**
+  String get estimatedMax;
+
+  /// No description provided for @mostReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Most reps in a set'**
+  String get mostReps;
+
+  /// No description provided for @longestSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest set'**
+  String get longestSet;
+
+  /// No description provided for @perWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Per week'**
+  String get perWeek;
+
+  /// No description provided for @workoutsMetric.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts'**
+  String get workoutsMetric;
+
+  /// No description provided for @repsMetric.
+  ///
+  /// In en, this message translates to:
+  /// **'Reps'**
+  String get repsMetric;
+
+  /// No description provided for @volumeMetric.
+  ///
+  /// In en, this message translates to:
+  /// **'Volume (kg × reps)'**
+  String get volumeMetric;
+
+  /// No description provided for @averageKg.
+  ///
+  /// In en, this message translates to:
+  /// **'Average kg'**
+  String get averageKg;
+
+  /// No description provided for @trendNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashed line: trend without the current week'**
+  String get trendNote;
+
+  /// No description provided for @typeShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Working sets by training type'**
+  String get typeShare;
+
+  /// No description provided for @muscleSets.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets per muscle group, weekly average'**
+  String get muscleSets;
+
+  /// No description provided for @exerciseChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Change by exercise'**
+  String get exerciseChanges;
+
+  /// No description provided for @chartSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart: {first} to {last}'**
+  String chartSummary(String first, String last);
+
+  /// No description provided for @oneRepMaxChange.
+  ///
+  /// In en, this message translates to:
+  /// **'1RM {first} kg, now {last} kg'**
+  String oneRepMaxChange(String first, String last);
+
+  /// No description provided for @trainingTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Training type'**
+  String get trainingTypeLabel;
 }
 
 class _AppLocalizationsDelegate

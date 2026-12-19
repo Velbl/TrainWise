@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 
+import '../models/progress.dart';
 import '../models/training.dart';
 
 part 'database.g.dart';
@@ -103,6 +104,33 @@ class Sets extends Table with SyncColumns {
   BoolColumn get done => boolean().withDefault(const Constant(false))();
 }
 
+/// One measurement of one day.
+@DataClassName('BodyRow')
+@TableIndex(name: 'body_log_date', columns: {#metric, #date})
+class BodyLog extends Table with SyncColumns {
+  /// Calendar date, see [dayKey].
+  TextColumn get date => text()();
+  TextColumn get metric => textEnum<BodyMetric>()();
+  RealColumn get value => real()();
+}
+
+/// [target] is kg, or workouts a week for [GoalType.consistency].
+@DataClassName('GoalRow')
+class Goals extends Table with SyncColumns {
+  TextColumn get type => textEnum<GoalType>()();
+  TextColumn get exerciseId => text().nullable()();
+  TextColumn get trainingType => textEnum<TrainingType>().nullable()();
+  RealColumn get target => real()();
+  IntColumn get targetReps => integer().nullable()();
+  TextColumn get direction => textEnum<GoalDirection>()();
+  RealColumn get startValue => real().nullable()();
+
+  /// Calendar dates, see [dayKey].
+  TextColumn get startDate => text()();
+  TextColumn get targetDate => text().nullable()();
+  TextColumn get status => textEnum<GoalStatus>()();
+}
+
 /// Records waiting to be written to the sheet. Every change gives a record a
 /// new [rev], so a change made while an older one is being sent stays queued.
 @DataClassName('OutboxRow')
@@ -133,6 +161,8 @@ class Outbox extends Table {
     Workouts,
     WorkoutExercises,
     Sets,
+    BodyLog,
+    Goals,
     Outbox,
   ],
 )
@@ -149,7 +179,7 @@ class TwDatabase extends _$TwDatabase {
           .insertOnConflictUpdate(RawValuesInsertable(row.toColumns(false)));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -174,6 +204,11 @@ class TwDatabase extends _$TwDatabase {
         ]) {
           await m.createIndex(index);
         }
+      }
+      if (from < 3) {
+        await m.createTable(bodyLog);
+        await m.createTable(goals);
+        await m.createIndex(bodyLogDate);
       }
     },
   );

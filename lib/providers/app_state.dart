@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../data/open_database.dart';
 import '../services/sheet_setup_service.dart';
+import '../services/progress_repository.dart';
 import '../services/sync_service.dart';
 import '../services/train_repository.dart';
 import '../services/training_repository.dart';
@@ -19,6 +20,7 @@ class AppState extends ChangeNotifier {
     required this.signOutOfGoogle,
     required this.setup,
     required this.training,
+    required this.progress,
     required this.sync,
     required String deviceLanguage,
   }) : _language = languages.containsKey(deviceLanguage)
@@ -29,6 +31,7 @@ class AppState extends ChangeNotifier {
   final StorageInfo storage;
   final SheetSetupService setup;
   final TrainingRepository training;
+  final ProgressRepository progress;
   final SyncService sync;
 
   /// Returns the account's email, or null when the user closed the window.
