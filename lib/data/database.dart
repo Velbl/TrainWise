@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 
+import '../models/food.dart';
 import '../models/progress.dart';
 import '../models/training.dart';
 
@@ -114,7 +115,8 @@ class BodyLog extends Table with SyncColumns {
   RealColumn get value => real()();
 }
 
-/// [target] is kg, or workouts a week for [GoalType.consistency].
+/// [target] is kg, workouts a week for [GoalType.consistency], or grams of
+/// protein or kcal a day.
 @DataClassName('GoalRow')
 class Goals extends Table with SyncColumns {
   TextColumn get type => textEnum<GoalType>()();
@@ -129,6 +131,57 @@ class Goals extends Table with SyncColumns {
   TextColumn get startDate => text()();
   TextColumn get targetDate => text().nullable()();
   TextColumn get status => textEnum<GoalStatus>()();
+}
+
+/// One of the user's foods. [protein] and the others are per [baseAmount].
+@DataClassName('FoodRow')
+class Foods extends Table with SyncColumns {
+  TextColumn get name => text()();
+  TextColumn get state => textEnum<FoodState>().nullable()();
+  RealColumn get baseAmount => real()();
+  TextColumn get unit => textEnum<FoodUnit>()();
+  RealColumn get usualAmount => real()();
+
+  /// Weight of one piece, for foods in grams that can be counted too.
+  RealColumn get pieceGrams => real().nullable()();
+  RealColumn get protein => real()();
+  RealColumn get kcal => real()();
+  RealColumn get carbs => real().nullable()();
+  RealColumn get fat => real().nullable()();
+  BoolColumn get archived => boolean().withDefault(const Constant(false))();
+
+  /// The built-in food it came from.
+  IntColumn get fdcId => integer().nullable()();
+}
+
+@DataClassName('MealRow')
+class Meals extends Table with SyncColumns {
+  TextColumn get name => text()();
+}
+
+/// [amount] is in the food's own unit.
+@DataClassName('MealItemRow')
+@TableIndex(name: 'meal_items_meal', columns: {#mealId})
+class MealItems extends Table with SyncColumns {
+  TextColumn get mealId => text()();
+  TextColumn get foodId => text()();
+  RealColumn get amount => real()();
+}
+
+/// Something eaten, with its own copy of the numbers. Null means not known.
+@DataClassName('FoodLogRow')
+@TableIndex(name: 'food_log_date', columns: {#date})
+class FoodLog extends Table with SyncColumns {
+  /// Calendar date, see [dayKey].
+  TextColumn get date => text()();
+  TextColumn get name => text()();
+  RealColumn get amount => real().nullable()();
+  TextColumn get unit => textEnum<FoodUnit>().nullable()();
+  RealColumn get protein => real().nullable()();
+  RealColumn get kcal => real().nullable()();
+  RealColumn get carbs => real().nullable()();
+  RealColumn get fat => real().nullable()();
+  TextColumn get foodId => text().nullable()();
 }
 
 /// Records waiting to be written to the sheet. Every change gives a record a
@@ -163,6 +216,10 @@ class Outbox extends Table {
     Sets,
     BodyLog,
     Goals,
+    Foods,
+    Meals,
+    MealItems,
+    FoodLog,
     Outbox,
   ],
 )
@@ -179,7 +236,7 @@ class TwDatabase extends _$TwDatabase {
           .insertOnConflictUpdate(RawValuesInsertable(row.toColumns(false)));
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -209,6 +266,14 @@ class TwDatabase extends _$TwDatabase {
         await m.createTable(bodyLog);
         await m.createTable(goals);
         await m.createIndex(bodyLogDate);
+      }
+      if (from < 4) {
+        await m.createTable(foods);
+        await m.createTable(meals);
+        await m.createTable(mealItems);
+        await m.createTable(foodLog);
+        await m.createIndex(mealItemsMeal);
+        await m.createIndex(foodLogDate);
       }
     },
   );

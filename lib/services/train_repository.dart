@@ -23,6 +23,7 @@ class TrainRepository {
   TrainRepository(this._db);
 
   static const _language = 'settings.language';
+  static const _macros = 'settings.macros';
   static const _email = 'session.email';
   static const _spreadsheetId = 'session.spreadsheetId';
 
@@ -37,6 +38,9 @@ class TrainRepository {
 
   Future<String?> language() => _read(_language);
   Future<void> setLanguage(String code) => _write(_language, code);
+
+  Future<bool> macros() async => await _read(_macros) == '1';
+  Future<void> setMacros(bool on) => _write(_macros, on ? '1' : '0');
 
   Future<Session?> session() async {
     final email = await _read(_email);

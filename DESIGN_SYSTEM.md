@@ -22,8 +22,10 @@ radius.
 - SnackBars only for errors and undo. Success is shown in place.
 - Home tiles switch tabs with `AppNav.goTo`; push a page only for details.
 - Charts (`lib/widgets/trend_chart.dart`): one line, one axis, 2 px, blue for
-  body and purple for strength. Touching shows date and value. Dashed lines are
+  body, purple for strength and orange for food. Touching shows date and value. Dashed lines are
   trends and goals. A chart never has two y-axes.
+- Rings (`TargetRing`) show today against a daily target. Under or over is
+  neutral; a check mark means on target (kcal: within 10%).
 - Training types use `TwColors.typeShades`, always with the name beside them.
 - Roboto is the only bundled font: symbols it lacks (such as arrows) show as
   boxes offline. Use an icon instead.

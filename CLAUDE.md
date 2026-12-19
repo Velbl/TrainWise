@@ -18,7 +18,7 @@ Docs, kept up to date in the same commit as the change:
 - `docs/google-setup.md`: Google Cloud project, signing key, publishing
 - `DESIGN_SYSTEM.md`: colors, sizes, components
 
-**Status:** phase 3 (progress and body). Build one phase at a time and stop after each, so the owner can try it on a phone. Tabs of later phases show "Coming in phase N".
+**Status:** phase 4 (food). Build one phase at a time and stop after each, so the owner can try it on a phone. Phase 5 is polish.
 
 ## Commands
 
@@ -45,6 +45,7 @@ CI (Flutter 3.47.1, same as FinWise) runs format, analyze, tests, the web build,
 pages / widgets -> AppState -> TrainRepository (session, settings)  -> TwDatabase
                         |     TrainingRepository (training data)         (drift, SQLite)
                         |     ProgressRepository (body, goals, charts)        |
+                        |     FoodRepository (foods, meals, food log)         |
                         |                                                     |
                         |                                                   Outbox
                         +-> SyncService <-------------------------------------+
@@ -64,6 +65,8 @@ pages / widgets -> AppState -> TrainRepository (session, settings)  -> TwDatabas
 - **Calculations** (strength trend, averages, streaks, forecasts, goals) are pure functions in `lib/utils/progress.dart` and `strength.dart`, with tests. They run over all sets ever done: keep them linear, and load only needed columns.
 - **Calendar dates** (`BodyLog.date`, goal dates) are stored as text `yyyy-mm-dd` (`dayKey`), so a time zone change never moves them.
 - **Exercise names:** `exerciseCatalog` holds both languages. Never change an `id`.
+- **Built-in foods:** `assets/foods.csv`, per 100 g, names in both languages. Never change an `fdc_id`. Logging one copies it to the user's foods.
+- **Food log:** every entry keeps its own numbers, so changing a food never changes past days. Null means not known, not zero. Averages count only logged days and say how many.
 - **First sign-in:** `SheetSetupService.ensureSpreadsheet()` searches Drive, and creates the sheet only after a search that succeeded and found nothing. The sheet is created in one request, so it is never half-made. The session is saved only after that.
 - **Sheet:** addressed only through named ranges from `SheetSchema`.
 

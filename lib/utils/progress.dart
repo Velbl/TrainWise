@@ -330,7 +330,7 @@ int weekStreak(Iterable<DateTime> workouts, int perWeek, DateTime today) {
   return streak;
 }
 
-enum GoalMeasure { oneRepMax, reps, kg, workouts }
+enum GoalMeasure { oneRepMax, reps, kg, workouts, protein, kcal }
 
 /// How far a goal is. [fraction] is 0-1; [current] is null without data.
 class GoalProgress {

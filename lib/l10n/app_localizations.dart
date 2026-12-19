@@ -152,18 +152,6 @@ abstract class AppLocalizations {
   /// **'Charts'**
   String get segCharts;
 
-  /// No description provided for @comingPhase.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming in phase {phase}'**
-  String comingPhase(int phase);
-
-  /// No description provided for @soonFood.
-  ///
-  /// In en, this message translates to:
-  /// **'Today\'s protein and calories will be here.'**
-  String get soonFood;
-
   /// No description provided for @loginTaglineA.
   ///
   /// In en, this message translates to:
@@ -1855,6 +1843,402 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Training type'**
   String get trainingTypeLabel;
+
+  /// No description provided for @protein.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein'**
+  String get protein;
+
+  /// No description provided for @kcal.
+  ///
+  /// In en, this message translates to:
+  /// **'Kcal'**
+  String get kcal;
+
+  /// No description provided for @carbs.
+  ///
+  /// In en, this message translates to:
+  /// **'Carbs'**
+  String get carbs;
+
+  /// No description provided for @fat.
+  ///
+  /// In en, this message translates to:
+  /// **'Fat'**
+  String get fat;
+
+  /// No description provided for @proteinAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{g} g protein'**
+  String proteinAmount(String g);
+
+  /// No description provided for @kcalAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} kcal'**
+  String kcalAmount(String value);
+
+  /// No description provided for @carbsAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{g} g carbs'**
+  String carbsAmount(String g);
+
+  /// No description provided for @fatAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{g} g fat'**
+  String fatAmount(String g);
+
+  /// No description provided for @setTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Set target'**
+  String get setTarget;
+
+  /// No description provided for @ofTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'of {value}'**
+  String ofTarget(String value);
+
+  /// No description provided for @nearTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'near {value}'**
+  String nearTarget(String value);
+
+  /// No description provided for @showMacros.
+  ///
+  /// In en, this message translates to:
+  /// **'Show carbs and fat'**
+  String get showMacros;
+
+  /// No description provided for @stateRaw.
+  ///
+  /// In en, this message translates to:
+  /// **'raw'**
+  String get stateRaw;
+
+  /// No description provided for @stateCooked.
+  ///
+  /// In en, this message translates to:
+  /// **'cooked'**
+  String get stateCooked;
+
+  /// No description provided for @stateReady.
+  ///
+  /// In en, this message translates to:
+  /// **'ready to eat'**
+  String get stateReady;
+
+  /// No description provided for @pieceShort.
+  ///
+  /// In en, this message translates to:
+  /// **'pcs'**
+  String get pieceShort;
+
+  /// No description provided for @unitGrams.
+  ///
+  /// In en, this message translates to:
+  /// **'Grams'**
+  String get unitGrams;
+
+  /// No description provided for @unitMl.
+  ///
+  /// In en, this message translates to:
+  /// **'ml'**
+  String get unitMl;
+
+  /// No description provided for @unitPieces.
+  ///
+  /// In en, this message translates to:
+  /// **'Pieces'**
+  String get unitPieces;
+
+  /// No description provided for @addFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Add food'**
+  String get addFood;
+
+  /// No description provided for @chooseFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a food'**
+  String get chooseFood;
+
+  /// No description provided for @quickAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick add'**
+  String get quickAdd;
+
+  /// No description provided for @editEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit entry'**
+  String get editEntry;
+
+  /// No description provided for @nameOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (optional)'**
+  String get nameOptional;
+
+  /// No description provided for @enterProteinOrKcal.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter protein, kcal or both.'**
+  String get enterProteinOrKcal;
+
+  /// No description provided for @proteinImplausible.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the numbers: this much protein has more kcal than that.'**
+  String get proteinImplausible;
+
+  /// No description provided for @proteinTooHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Over 500 g of protein in a day. Check the entries.'**
+  String get proteinTooHigh;
+
+  /// No description provided for @tapToLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to add'**
+  String get tapToLog;
+
+  /// No description provided for @holdForAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold for another amount'**
+  String get holdForAmount;
+
+  /// No description provided for @otherAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Another amount'**
+  String get otherAmount;
+
+  /// No description provided for @logged.
+  ///
+  /// In en, this message translates to:
+  /// **'Added: {name}'**
+  String logged(String name);
+
+  /// No description provided for @eaten.
+  ///
+  /// In en, this message translates to:
+  /// **'Eaten'**
+  String get eaten;
+
+  /// No description provided for @nothingEaten.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing logged for this day'**
+  String get nothingEaten;
+
+  /// No description provided for @copyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy from {date}'**
+  String copyDay(String date);
+
+  /// No description provided for @dayCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Day copied'**
+  String get dayCopied;
+
+  /// No description provided for @previousDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous day'**
+  String get previousDay;
+
+  /// No description provided for @nextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get nextDay;
+
+  /// No description provided for @foodAverages.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein and kcal over time'**
+  String get foodAverages;
+
+  /// No description provided for @averageNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only logged days count. Today is left out until it is over. The line is the 7-day average.'**
+  String get averageNote;
+
+  /// No description provided for @averageOfDays.
+  ///
+  /// In en, this message translates to:
+  /// **'average of logged days ({logged} of {all})'**
+  String averageOfDays(int logged, int all);
+
+  /// No description provided for @averageLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days: {value} on average, {count, plural, one{{count} day logged} other{{count} days logged}}'**
+  String averageLogged(String value, int count);
+
+  /// No description provided for @todayAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} today'**
+  String todayAmount(String value);
+
+  /// No description provided for @goalProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein {g} g a day'**
+  String goalProtein(String g);
+
+  /// No description provided for @goalKcal.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} kcal a day'**
+  String goalKcal(String value);
+
+  /// No description provided for @proteinTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein a day (g)'**
+  String get proteinTarget;
+
+  /// No description provided for @kcalTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Kcal a day'**
+  String get kcalTarget;
+
+  /// No description provided for @kcalTargetHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A number to land near: within 10% counts.'**
+  String get kcalTargetHelp;
+
+  /// No description provided for @myFoods.
+  ///
+  /// In en, this message translates to:
+  /// **'My foods and meals'**
+  String get myFoods;
+
+  /// No description provided for @builtInFoods.
+  ///
+  /// In en, this message translates to:
+  /// **'From the list'**
+  String get builtInFoods;
+
+  /// No description provided for @archivedFoods.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get archivedFoods;
+
+  /// No description provided for @newFood.
+  ///
+  /// In en, this message translates to:
+  /// **'New food'**
+  String get newFood;
+
+  /// No description provided for @editFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit food'**
+  String get editFood;
+
+  /// No description provided for @foodName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get foodName;
+
+  /// No description provided for @valuesPer.
+  ///
+  /// In en, this message translates to:
+  /// **'Values below are for'**
+  String get valuesPer;
+
+  /// No description provided for @usualPortion.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual portion'**
+  String get usualPortion;
+
+  /// No description provided for @pieceWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'One piece'**
+  String get pieceWeight;
+
+  /// No description provided for @pastDaysStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes apply from now on. Logged days keep their numbers.'**
+  String get pastDaysStay;
+
+  /// No description provided for @meal.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal'**
+  String get meal;
+
+  /// No description provided for @newMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'New meal'**
+  String get newMeal;
+
+  /// No description provided for @newMealBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Several foods, added with one tap'**
+  String get newMealBody;
+
+  /// No description provided for @editMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit meal'**
+  String get editMeal;
+
+  /// No description provided for @deleteMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete meal'**
+  String get deleteMeal;
+
+  /// No description provided for @mealDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal deleted'**
+  String get mealDeleted;
+
+  /// No description provided for @mealName.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal name'**
+  String get mealName;
+
+  /// No description provided for @mealEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one food.'**
+  String get mealEmpty;
+
+  /// No description provided for @foodSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Values of the listed foods: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.'**
+  String get foodSource;
 }
 
 class _AppLocalizationsDelegate

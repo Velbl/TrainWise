@@ -47,9 +47,18 @@ enum BodyMetric {
   };
 }
 
-enum GoalType { strength, bodyWeight, consistency }
+enum GoalType {
+  strength,
+  bodyWeight,
+  consistency,
+  protein,
+  kcal;
 
-enum GoalDirection { up, down }
+  /// Daily targets, shown as rings.
+  bool get isFood => this == protein || this == kcal;
+}
+
+enum GoalDirection { up, down, near }
 
 enum GoalStatus { active, archived }
 

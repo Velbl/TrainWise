@@ -180,7 +180,17 @@ void main() {
               .get())
         (r.read<String>('name'), r.read<String>('sql')),
     ];
-    const added = ['body_log', 'body_log_date', 'goals'];
+    const added = [
+      'body_log',
+      'body_log_date',
+      'goals',
+      'foods',
+      'meals',
+      'meal_items',
+      'meal_items_meal',
+      'food_log',
+      'food_log_date',
+    ];
     old = TwDatabase(
       NativeDatabase.memory(
         setup: (raw) {

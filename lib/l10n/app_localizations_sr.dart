@@ -37,14 +37,6 @@ class AppLocalizationsSr extends AppLocalizations {
   String get segCharts => 'Grafikoni';
 
   @override
-  String comingPhase(int phase) {
-    return 'Stiže u fazi $phase';
-  }
-
-  @override
-  String get soonFood => 'Ovde će biti današnji proteini i kalorije.';
-
-  @override
   String get loginTaglineA => 'Prati trening. ';
 
   @override
@@ -1049,4 +1041,233 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get trainingTypeLabel => 'Tip treninga';
+
+  @override
+  String get protein => 'Proteini';
+
+  @override
+  String get kcal => 'Kcal';
+
+  @override
+  String get carbs => 'Ugljeni hidrati';
+
+  @override
+  String get fat => 'Masti';
+
+  @override
+  String proteinAmount(String g) {
+    return '$g g proteina';
+  }
+
+  @override
+  String kcalAmount(String value) {
+    return '$value kcal';
+  }
+
+  @override
+  String carbsAmount(String g) {
+    return '$g g ugljenih hidrata';
+  }
+
+  @override
+  String fatAmount(String g) {
+    return '$g g masti';
+  }
+
+  @override
+  String get setTarget => 'Postavi cilj';
+
+  @override
+  String ofTarget(String value) {
+    return 'od $value';
+  }
+
+  @override
+  String nearTarget(String value) {
+    return 'oko $value';
+  }
+
+  @override
+  String get showMacros => 'Prikaži ugljene hidrate i masti';
+
+  @override
+  String get stateRaw => 'sirovo';
+
+  @override
+  String get stateCooked => 'kuvano/pečeno';
+
+  @override
+  String get stateReady => 'spremno za jelo';
+
+  @override
+  String get pieceShort => 'kom.';
+
+  @override
+  String get unitGrams => 'Grami';
+
+  @override
+  String get unitMl => 'ml';
+
+  @override
+  String get unitPieces => 'Komadi';
+
+  @override
+  String get addFood => 'Dodaj hranu';
+
+  @override
+  String get chooseFood => 'Izaberi hranu';
+
+  @override
+  String get quickAdd => 'Brzi unos';
+
+  @override
+  String get editEntry => 'Izmeni unos';
+
+  @override
+  String get nameOptional => 'Naziv (opciono)';
+
+  @override
+  String get enterProteinOrKcal => 'Unesi proteine, kcal ili oboje.';
+
+  @override
+  String get proteinImplausible =>
+      'Proveri brojeve: toliko proteina ima više kcal od toga.';
+
+  @override
+  String get proteinTooHigh => 'Preko 500 g proteina u danu. Proveri unose.';
+
+  @override
+  String get tapToLog => 'Dodirni za unos';
+
+  @override
+  String get holdForAmount => 'Drži za drugu količinu';
+
+  @override
+  String get otherAmount => 'Druga količina';
+
+  @override
+  String logged(String name) {
+    return 'Dodato: $name';
+  }
+
+  @override
+  String get eaten => 'Pojedeno';
+
+  @override
+  String get nothingEaten => 'Nema unosa za ovaj dan';
+
+  @override
+  String copyDay(String date) {
+    return 'Kopiraj od $date';
+  }
+
+  @override
+  String get dayCopied => 'Dan je kopiran';
+
+  @override
+  String get previousDay => 'Prethodni dan';
+
+  @override
+  String get nextDay => 'Sledeći dan';
+
+  @override
+  String get foodAverages => 'Proteini i kcal kroz vreme';
+
+  @override
+  String get averageNote =>
+      'Računaju se samo dani sa unosima. Današnji dan se ne računa dok ne prođe. Linija je prosek 7 dana.';
+
+  @override
+  String averageOfDays(int logged, int all) {
+    return 'prosek dana sa unosima ($logged od $all)';
+  }
+
+  @override
+  String averageLogged(String value, int count) {
+    return 'Poslednjih 7 dana: prosek $value, dana sa unosima: $count';
+  }
+
+  @override
+  String todayAmount(String value) {
+    return 'danas $value';
+  }
+
+  @override
+  String goalProtein(String g) {
+    return 'Proteini $g g dnevno';
+  }
+
+  @override
+  String goalKcal(String value) {
+    return '$value kcal dnevno';
+  }
+
+  @override
+  String get proteinTarget => 'Proteini dnevno (g)';
+
+  @override
+  String get kcalTarget => 'Kcal dnevno';
+
+  @override
+  String get kcalTargetHelp =>
+      'Broj kome se približavaš: važi i 10% više ili manje.';
+
+  @override
+  String get myFoods => 'Moja hrana i obroci';
+
+  @override
+  String get builtInFoods => 'Sa liste';
+
+  @override
+  String get archivedFoods => 'Arhivirana hrana';
+
+  @override
+  String get newFood => 'Nova hrana';
+
+  @override
+  String get editFood => 'Izmeni hranu';
+
+  @override
+  String get foodName => 'Naziv';
+
+  @override
+  String get valuesPer => 'Vrednosti ispod su za';
+
+  @override
+  String get usualPortion => 'Uobičajena porcija';
+
+  @override
+  String get pieceWeight => 'Jedan komad';
+
+  @override
+  String get pastDaysStay =>
+      'Izmene važe od sada. Uneti dani zadržavaju svoje brojeve.';
+
+  @override
+  String get meal => 'Obrok';
+
+  @override
+  String get newMeal => 'Novi obrok';
+
+  @override
+  String get newMealBody => 'Više namirnica, unos jednim dodirom';
+
+  @override
+  String get editMeal => 'Izmeni obrok';
+
+  @override
+  String get deleteMeal => 'Obriši obrok';
+
+  @override
+  String get mealDeleted => 'Obrok je obrisan';
+
+  @override
+  String get mealName => 'Naziv obroka';
+
+  @override
+  String get mealEmpty => 'Dodaj bar jednu namirnicu.';
+
+  @override
+  String get foodSource =>
+      'Vrednosti hrane sa liste: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.';
 }

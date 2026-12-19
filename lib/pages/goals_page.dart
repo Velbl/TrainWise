@@ -30,6 +30,8 @@ class GoalTile extends StatelessWidget {
     return switch (row.type) {
       GoalType.bodyWeight => t.goalWeight(t.number(row.target)),
       GoalType.consistency => t.goalWorkouts(row.target.round()),
+      GoalType.protein => t.goalProtein(t.whole(row.target)),
+      GoalType.kcal => t.goalKcal(t.whole(row.target)),
       GoalType.strength => [
         goal.exercise?.name(language) ?? '–',
         if (goal.exercise?.type == ExerciseType.bodyweight)
@@ -45,7 +47,9 @@ class GoalTile extends StatelessWidget {
 
   String _state(AppLocalizations t) {
     final p = goal.progress;
-    if (p.reached && p.measure != GoalMeasure.workouts) return t.goalReached;
+    final row = goal.row;
+    final isDaily = row.type.isFood || row.type == GoalType.consistency;
+    if (p.reached && !isDaily) return t.goalReached;
     return switch (p.measure) {
       GoalMeasure.oneRepMax => '${(p.fraction * 100).floor()}%',
       GoalMeasure.reps => t.repsOf(
@@ -54,6 +58,8 @@ class GoalTile extends StatelessWidget {
       ),
       GoalMeasure.kg =>
         p.current == null ? '–' : t.nowKg(t.rounded(p.current!)),
+      GoalMeasure.protein => t.todayAmount('${t.whole(p.current ?? 0)} g'),
+      GoalMeasure.kcal => t.todayAmount(t.kcalAmount(t.whole(p.current ?? 0))),
       GoalMeasure.workouts => t.countOf(
         t.number(p.current ?? 0),
         t.number(p.target),
@@ -75,6 +81,13 @@ class GoalTile extends StatelessWidget {
           t.oneRepMaxOf(t.rounded(p.current!), t.rounded(p.target)),
       if (row.trainingType case final type?) t.trainingType(type),
       if (goal.streak > 0) t.weekStreak(goal.streak),
+      if (goal.average case final average?)
+        t.averageLogged(
+          row.type == GoalType.kcal
+              ? t.kcalAmount(t.whole(average))
+              : '${t.whole(average)} g',
+          goal.loggedDays,
+        ),
       if (row.targetDate case final day?)
         t.targetDay(shortDate(context, dayFromKey(day))),
       if (p.projected case final day?) t.projection(shortDate(context, day)),
@@ -109,6 +122,7 @@ class GoalTile extends StatelessWidget {
                   GoalType.strength => TwColors.strength,
                   GoalType.bodyWeight => TwColors.body,
                   GoalType.consistency => TwColors.accent,
+                  GoalType.protein || GoalType.kcal => TwColors.food,
                 },
         ),
         if (details)
@@ -122,6 +136,24 @@ class GoalTile extends StatelessWidget {
   }
 }
 
+/// Opens a goal, or a new one of [type].
+Future<void> openGoal(
+  BuildContext context, {
+  GoalView? goal,
+  GoalType? type,
+}) async {
+  final progress = context.progress;
+  final navigator = Navigator.of(context);
+  final weight = await progress.weightNow();
+  final taken = {for (final g in await progress.goals()) g.row.type};
+  await navigator.push(
+    MaterialPageRoute<void>(
+      builder: (_) =>
+          GoalEditPage(goal: goal, type: type, weightNow: weight, taken: taken),
+    ),
+  );
+}
+
 class GoalsPage extends StatelessWidget {
   const GoalsPage({super.key});
 
@@ -129,19 +161,9 @@ class GoalsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final progress = context.progress;
-    return LiveData<(List<GoalView>, double?)>(
-      load: (_) async => (await progress.goals(), await progress.weightNow()),
-      builder: (context, data) {
-        final (goals, weight) = data;
-        void open([GoalView? goal]) => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => GoalEditPage(
-              goal: goal,
-              weightNow: weight,
-              taken: {for (final g in goals) g.row.type},
-            ),
-          ),
-        );
+    return LiveData<List<GoalView>>(
+      load: (_) => progress.goals(),
+      builder: (context, goals) {
         return ListView(
           padding: const EdgeInsets.all(12),
           children: [
@@ -157,7 +179,7 @@ class GoalsPage extends StatelessWidget {
                 child: Card(
                   clipBehavior: Clip.antiAlias,
                   child: InkWell(
-                    onTap: () => open(g),
+                    onTap: () => openGoal(context, goal: g),
                     child: Padding(
                       padding: const EdgeInsets.all(14),
                       child: GoalTile(g, details: true),
@@ -166,7 +188,10 @@ class GoalsPage extends StatelessWidget {
                 ),
               ),
             const SizedBox(height: TwSpace.s),
-            FilledButton(onPressed: open, child: Text(t.newGoal)),
+            FilledButton(
+              onPressed: () => openGoal(context),
+              child: Text(t.newGoal),
+            ),
           ],
         );
       },
@@ -177,14 +202,18 @@ class GoalsPage extends StatelessWidget {
 class GoalEditPage extends StatefulWidget {
   final GoalView? goal;
 
+  /// Chosen at first for a new goal.
+  final GoalType? type;
+
   /// 7-day average, null when no weight was logged.
   final double? weightNow;
 
-  /// Types that already have a goal; weight and weekly goals exist once.
+  /// Types that already have a goal; all but lifts exist once.
   final Set<GoalType> taken;
   const GoalEditPage({
     super.key,
     this.goal,
+    this.type,
     required this.weightNow,
     required this.taken,
   });
@@ -196,7 +225,7 @@ class GoalEditPage extends StatefulWidget {
 class _GoalEditPageState extends State<GoalEditPage> {
   final _form = GlobalKey<FormState>();
   late final _old = widget.goal?.row;
-  late GoalType _type = _old?.type ?? GoalType.strength;
+  late GoalType _type = _old?.type ?? widget.type ?? GoalType.strength;
   late ExerciseRow? _exercise = widget.goal?.exercise;
   late TrainingType? _training = _old?.trainingType;
   late DateTime? _targetDate = _old?.targetDate == null
@@ -268,6 +297,7 @@ class _GoalEditPageState extends State<GoalEditPage> {
         );
       }(),
       GoalType.consistency => base.copyWith(target: _perWeek.toDouble()),
+      GoalType.protein || GoalType.kcal => base.copyWith(target: target),
     };
     final saved = await context.change(() async {
       if (_type == GoalType.bodyWeight && widget.weightNow == null) {
@@ -337,24 +367,29 @@ class _GoalEditPageState extends State<GoalEditPage> {
           padding: const EdgeInsets.all(TwSpace.m),
           children: [
             if (_old == null) ...[
-              SegmentedButton<GoalType>(
-                showSelectedIcon: false,
-                segments: [
+              Wrap(
+                spacing: TwSpace.s,
+                children: [
                   for (final (type, label) in [
                     (GoalType.strength, t.goalLift),
                     (GoalType.bodyWeight, t.bodyWeight),
                     (GoalType.consistency, t.goalWeekly),
+                    (GoalType.protein, t.protein),
+                    (GoalType.kcal, t.kcal),
                   ])
-                    ButtonSegment(
-                      value: type,
-                      label: Text(label, maxLines: 1),
-                      enabled:
-                          type == GoalType.strength ||
-                          !widget.taken.contains(type),
+                    ChoiceChip(
+                      label: Text(label),
+                      selected: _type == type,
+                      onSelected:
+                          type != GoalType.strength &&
+                              widget.taken.contains(type)
+                          ? null
+                          : (_) => setState(() {
+                              _type = type;
+                              _target.clear();
+                            }),
                     ),
                 ],
-                selected: {_type},
-                onSelectionChanged: (s) => setState(() => _type = s.first),
               ),
               gap,
             ],
@@ -449,8 +484,16 @@ class _GoalEditPageState extends State<GoalEditPage> {
                   onChanged: (v) => setState(() => _perWeek = v),
                 ),
               ],
+              GoalType.protein => [
+                number(_target, t.proteinTarget, min: 10, max: 500),
+              ],
+              GoalType.kcal => [
+                number(_target, t.kcalTarget, min: 500, max: 10000),
+                const SizedBox(height: TwSpace.xs),
+                Text(t.kcalTargetHelp, style: text.bodySmall),
+              ],
             },
-            if (_type != GoalType.consistency)
+            if (_type == GoalType.strength || _type == GoalType.bodyWeight)
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 title: Text(t.targetDateOptional),
