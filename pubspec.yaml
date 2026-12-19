@@ -1,0 +1,51 @@
+name: trainwise
+description: "TrainWise: gym, body and food tracker."
+publish_to: 'none'
+
+# Keep in step with lib/app_version.dart (a test checks it). Bump the build
+# number after + on every install.
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  drift: ^2.36.0
+  drift_flutter: ^0.3.1
+  extension_google_sign_in_as_googleapis_auth: ^2.0.12
+  # 6.x as in FinWise: 7.x replaces the web sign-in with a Google-drawn button.
+  google_sign_in: ^6.3.0
+  googleapis: ^19.0.0
+  googleapis_auth: ^1.6.0
+  intl: ^0.20.3
+  provider: ^6.1.5+1
+  web: ^1.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  build_runner: ^2.17.2
+  drift_dev: ^2.36.0
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - images/t_logo.png
+
+  # Bundled so the web app needs no font download to start offline.
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+        - asset: assets/fonts/Roboto-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Roboto-Bold.ttf
+          weight: 700

@@ -1,0 +1,6 @@
+{
+  "name": "trainwise-e2e",
+  "private": true,
+  "scripts": { "test": "node offline_test.js" },
+  "dependencies": { "puppeteer-core": "19.11.1" }
+}
