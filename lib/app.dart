@@ -8,14 +8,37 @@ import 'providers/app_state.dart';
 import 'theme/tw_theme.dart';
 import 'widgets/message_view.dart';
 
-class TrainWiseApp extends StatelessWidget {
+class TrainWiseApp extends StatefulWidget {
   final AppState state;
   const TrainWiseApp({super.key, required this.state});
 
   @override
+  State<TrainWiseApp> createState() => _TrainWiseAppState();
+}
+
+class _TrainWiseAppState extends State<TrainWiseApp> {
+  /// Backs up when the app is left and when it comes back.
+  late final _lifecycle = AppLifecycleListener(
+    onHide: widget.state.sync.sync,
+    onResume: widget.state.sync.sync,
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle;
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider.value(
-      value: state,
+      value: widget.state,
       child: Consumer<AppState>(
         builder: (context, app, _) => MaterialApp(
           // A new session starts with a fresh navigation stack.

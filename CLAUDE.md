@@ -18,7 +18,7 @@ Docs, kept up to date in the same commit as the change:
 - `docs/google-setup.md`: Google Cloud project, signing key, publishing
 - `DESIGN_SYSTEM.md`: colors, sizes, components
 
-**Status:** phase 1 (foundation). Build one phase at a time and stop after each, so the owner can try it on a phone. Tabs of later phases show "Coming in phase N".
+**Status:** phase 2 (training and sync). Build one phase at a time and stop after each, so the owner can try it on a phone. Tabs of later phases show "Coming in phase N".
 
 ## Commands
 
@@ -42,16 +42,25 @@ CI (Flutter 3.47.1, same as FinWise) runs format, analyze, tests, the web build,
 ## Architecture
 
 ```
-pages / widgets -> AppState (provider) -> TrainRepository -> TwDatabase (drift, SQLite)
-                        |
+pages / widgets -> AppState -> TrainRepository (session, settings)  -> TwDatabase
+                        |     TrainingRepository (training data)         (drift, SQLite)
+                        |                                                     |
+                        |                                                   Outbox
+                        +-> SyncService <-------------------------------------+
                         +-> SheetSetupService -> SheetsGateway -> Google Sheets / Drive
 ```
 
-- **UI rule:** pages read and write only through `TrainRepository` and `AppState`. Nothing in the UI waits for the network, except the first sign-in.
+- **UI rule:** pages read and write only through the repositories and `AppState`. `LiveData` reloads a page's data after every change; `context.change` runs a write and shows an error when it wasn't stored. Nothing in the UI waits for the network, except the first sign-in.
 - **Start:** `main.dart` opens the database and reads the session. With a session the app opens directly; Google is not contacted. On the web the sign-in plugin itself requests a Google script at start; offline that fails, so `ensureGoogleScript()` runs before every Google call.
 - **Database:** `lib/data/`. Android: SQLite file, WAL, `synchronous = FULL`. Web: SQLite on IndexedDB; drift completes a write only after IndexedDB did. A schema change raises `schemaVersion` with a migration; never drop or recreate a table with user data. If the database can't be opened or isn't lasting, the app stops with a message and deletes nothing.
 - **`web/sqlite3.wasm` and `web/drift_worker.js`** come from the drift release of the same version as in `pubspec.lock`. Update all three together.
 - **Service worker:** `web/sw.js`, completed by `tool/build_web.dart` with a file list and version. A new version takes over only after the app was closed. Flutter's own worker only unregisters itself and isn't shipped.
+- **Writing:** always through `TwDatabase.upsert`. Drift's `insertOnConflictUpdate` skips null values, so a cleared field or an undone deletion would not be stored.
+- **Synced tables** use `SyncColumns`. Every write goes through a `_put...` method of `TrainingRepository`, which raises `updatedAt` and adds the record to `Outbox` in the same transaction. Deleting sets `deletedAt`. Planned sets (not done) aren't queued. A new synced table also goes into `syncTables()`.
+- **Sync:** `SyncService` reads the ids in the sheet, then sends a batch as one `batchUpdate` that applies completely or not at all. An outbox row goes only after Google confirmed it, and only if the record wasn't changed meanwhile (`rev`). The latest `updatedAt` wins. A failure only changes the cloud icon.
+- **Google sign-in in the background** never opens a window: `GoogleAuthService.client()` throws `SignInExpired`, and the user reconnects from the cloud icon. On the web that is needed after every reload.
+- **Restore:** signing in with an existing sheet fills the database and saves the session in one transaction.
+- **Exercise names:** `exerciseCatalog` holds both languages. Never change an `id`.
 - **First sign-in:** `SheetSetupService.ensureSpreadsheet()` searches Drive, and creates the sheet only after a search that succeeded and found nothing. The sheet is created in one request, so it is never half-made. The session is saved only after that.
 - **Sheet:** addressed only through named ranges from `SheetSchema`.
 
@@ -64,6 +73,7 @@ pages / widgets -> AppState (provider) -> TrainRepository -> TwDatabase (drift, 
 - UI text goes in both `.arb` files. Serbian is Latin script. Exercises and foods have names in both languages.
 - Colors, font sizes and radii come from the theme and the `Tw*` tokens; a test enforces it for pages and widgets.
 - SnackBars only for errors and undo. Home tiles use `AppNav.goTo`; push pages only for details.
+- Plural texts use `{count}`; Flutter prints `#` as it is. Serbian texts don't assume the user's gender.
 - `debugPrint`, never `print`. Accept comma and dot in numbers. Days are local calendar dates.
 - Bump the build number in `pubspec.yaml` and `lib/app_version.dart` on every install.
 - Feature branches and pull requests; master deploys to Pages. Ask the owner before creating repositories, pushing or changing Google Cloud settings.

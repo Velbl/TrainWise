@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../widgets/settings_button.dart';
+import '../widgets/sync_button.dart';
 
 /// A tab with equal views behind a segmented toggle, as in FinWise
 /// (Workout | History, Goals | Charts). [segment] is switched by `AppNav` too.
@@ -30,7 +31,7 @@ class SegmentedDomainPage extends StatelessWidget {
             selected: {index},
             onSelectionChanged: (s) => segment.value = s.first,
           ),
-          actions: const [SettingsButton()],
+          actions: const [SyncButton(), SettingsButton()],
         ),
         body: IndexedStack(
           index: index,

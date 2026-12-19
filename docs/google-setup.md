@@ -32,6 +32,15 @@ Keep a backup of that folder somewhere safe and private. Without the key, a new 
 2. Once: tap **Pair device with pairing code**, then run `adb pair <ip:port> <code>` with the values shown.
 3. `powershell -ExecutionPolicy Bypass -File tool\deploy.ps1`
 
+## Backup problems
+
+Tap the cloud icon next to settings; it shows what is wrong and the technical text.
+
+| Shown | What to do |
+|---|---|
+| Sign in again | normal on the web after a reload or an hour; on Android only when Google asks for it |
+| The sheet was deleted or is in the trash | restore it in Drive, or tap **Create a new sheet** to back up everything on the device again |
+
 ## Sign-in problems
 
 | Message | Cause |

@@ -1,5 +1,7 @@
 import 'package:drift/drift.dart';
 
+import '../models/training.dart';
+
 part 'database.g.dart';
 
 /// App settings and the signed-in session, as key/value pairs. Kept here and
@@ -19,21 +21,160 @@ class DeviceChecks extends Table {
   DateTimeColumn get createdAt => dateTime()();
 }
 
+/// Columns of every record that is synced to the sheet.
+mixin SyncColumns on Table {
+  /// UUID, so a retry or a second device never creates a duplicate.
+  TextColumn get id => text()();
+
+  /// Milliseconds since the epoch; the latest wins between devices.
+  IntColumn get updatedAt => integer()();
+
+  /// Set instead of removing the row, so that the deletion is synced too.
+  IntColumn get deletedAt => integer().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('ExerciseRow')
+class Exercises extends Table with SyncColumns {
+  TextColumn get catalogId => text().nullable()();
+  TextColumn get nameEn => text().nullable()();
+  TextColumn get nameSr => text().nullable()();
+  TextColumn get muscleGroup => textEnum<MuscleGroup>()();
+  TextColumn get type => textEnum<ExerciseType>()();
+  TextColumn get defaultTrainingType => textEnum<TrainingType>()();
+  RealColumn get weightStep => real().withDefault(const Constant(2.5))();
+  TextColumn get note => text().withDefault(const Constant(''))();
+  BoolColumn get archived => boolean().withDefault(const Constant(false))();
+}
+
+@DataClassName('RoutineRow')
+class Routines extends Table with SyncColumns {
+  TextColumn get name => text()();
+  IntColumn get position => integer()();
+  BoolColumn get archived => boolean().withDefault(const Constant(false))();
+}
+
+@DataClassName('RoutineExerciseRow')
+@TableIndex(name: 'routine_exercises_routine', columns: {#routineId})
+class RoutineExercises extends Table with SyncColumns {
+  TextColumn get routineId => text()();
+  TextColumn get exerciseId => text()();
+  IntColumn get position => integer()();
+  TextColumn get trainingType => textEnum<TrainingType>()();
+  IntColumn get targetSets => integer()();
+  IntColumn get repsMin => integer().nullable()();
+  IntColumn get repsMax => integer().nullable()();
+}
+
+/// [finishedAt] is null for the one workout in progress.
+@DataClassName('WorkoutRow')
+class Workouts extends Table with SyncColumns {
+  TextColumn get routineId => text().nullable()();
+  DateTimeColumn get startedAt => dateTime()();
+  DateTimeColumn get finishedAt => dateTime().nullable()();
+  IntColumn get feeling => integer().nullable()();
+  TextColumn get note => text().withDefault(const Constant(''))();
+}
+
+@DataClassName('WorkoutExerciseRow')
+@TableIndex(name: 'workout_exercises_workout', columns: {#workoutId})
+@TableIndex(name: 'workout_exercises_exercise', columns: {#exerciseId})
+class WorkoutExercises extends Table with SyncColumns {
+  TextColumn get workoutId => text()();
+  TextColumn get exerciseId => text()();
+  IntColumn get position => integer()();
+  TextColumn get trainingType => textEnum<TrainingType>()();
+  IntColumn get feeling => integer().nullable()();
+  TextColumn get note => text().withDefault(const Constant(''))();
+}
+
+/// [kg] is the added weight for bodyweight exercises.
+@DataClassName('SetRow')
+@TableIndex(name: 'sets_workout_exercise', columns: {#workoutExerciseId})
+class Sets extends Table with SyncColumns {
+  TextColumn get workoutExerciseId => text()();
+  IntColumn get position => integer()();
+  RealColumn get kg => real().nullable()();
+  IntColumn get reps => integer().nullable()();
+  IntColumn get seconds => integer().nullable()();
+  BoolColumn get warmup => boolean().withDefault(const Constant(false))();
+  BoolColumn get done => boolean().withDefault(const Constant(false))();
+}
+
+/// Records waiting to be written to the sheet. Every change gives a record a
+/// new [rev], so a change made while an older one is being sent stays queued.
+@DataClassName('OutboxRow')
+class Outbox extends Table {
+  IntColumn get rev => integer().autoIncrement()();
+
+  /// SQL name of the record's table.
+  TextColumn get entity => text()();
+  TextColumn get recordId => text()();
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {entity, recordId},
+  ];
+}
+
 /// The local database: the source of everything the UI shows.
 ///
 /// A schema change raises [schemaVersion] and adds a migration. Never drop or
 /// recreate a table that holds user data.
-@DriftDatabase(tables: [Meta, DeviceChecks])
+@DriftDatabase(
+  tables: [
+    Meta,
+    DeviceChecks,
+    Exercises,
+    Routines,
+    RoutineExercises,
+    Workouts,
+    WorkoutExercises,
+    Sets,
+    Outbox,
+  ],
+)
 class TwDatabase extends _$TwDatabase {
   TwDatabase(super.e);
 
+  /// Stores the complete [row]. Drift's own upsert leaves out null values, so
+  /// a cleared field or an undone deletion would silently stay as it was.
+  Future<void> upsert<T extends Table, D>(
+    TableInfo<T, D> table,
+    Insertable<D> row,
+  ) =>
+      into(table)
+          .insertOnConflictUpdate(RawValuesInsertable(row.toColumns(false)));
+
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
-    beforeOpen: (details) async {
-      await customStatement('PRAGMA foreign_keys = ON');
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        for (final table in <TableInfo<Table, dynamic>>[
+          exercises,
+          routines,
+          routineExercises,
+          workouts,
+          workoutExercises,
+          sets,
+          outbox,
+        ]) {
+          await m.createTable(table);
+        }
+        for (final index in [
+          routineExercisesRoutine,
+          workoutExercisesWorkout,
+          workoutExercisesExercise,
+          setsWorkoutExercise,
+        ]) {
+          await m.createIndex(index);
+        }
+      }
     },
   );
 }

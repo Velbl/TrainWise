@@ -132,7 +132,7 @@ void main() {
     await show(tester, appState(db));
     await tester.tap(find.text('Train'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('active workout').hitTestable(), findsOneWidget);
+    expect(find.text('Empty workout').hitTestable(), findsOneWidget);
     expect(AppNav.goTo(AppNav.progress, 1), isTrue);
     await tester.pumpAndSettle();
     expect(find.textContaining('strength trend').hitTestable(), findsOneWidget);

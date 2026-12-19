@@ -23,6 +23,15 @@ void main() {
     expect(keys('sr'), keys('en'));
   });
 
+  test('plural texts use {count}: Flutter prints # as it is', () {
+    for (final code in ['en', 'sr']) {
+      expect(
+        File('lib/l10n/app_$code.arb').readAsStringSync(),
+        isNot(contains('#')),
+      );
+    }
+  });
+
   test('pages and widgets have no hardcoded colors, sizes or radii', () {
     final banned = RegExp(
       r'Color\(0x|(?<!Tw)Colors\.(?!transparent)|fontSize:|'

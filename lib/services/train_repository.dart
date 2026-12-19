@@ -53,10 +53,13 @@ class TrainRepository {
 
   /// Removes the account's data from this device; app settings stay.
   Future<void> clearAccountData() => _db.transaction(() async {
-    await (_db.delete(
-      _db.meta,
-    )..where((m) => m.key.isIn(const [_email, _spreadsheetId]))).go();
-    await _db.delete(_db.deviceChecks).go();
+    await (_db.delete(_db.meta)..where(
+          (m) => m.key.isIn(const [_email, _spreadsheetId, 'sync.lastSuccess']),
+        ))
+        .go();
+    for (final table in _db.allTables) {
+      if (table != _db.meta) await _db.delete(table).go();
+    }
   });
 
   Future<void> addDeviceCheck(DateTime at) => _db

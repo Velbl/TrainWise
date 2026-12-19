@@ -25,6 +25,9 @@ class TwColors {
   static const strength = Color(0xFFB084CC);
   static const food = Color(0xFFFF8C42);
 
+  /// Text on a tinted [strength] background.
+  static const strengthText = Color(0xFFD9BDEB);
+
   static const text = Colors.white;
   static const textMuted = Color(0xFF9CA3AF);
   static const textDisabled = Color(0xFF6B7280);
@@ -114,6 +117,13 @@ ThemeData buildTwTheme() {
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(TwRadius.large),
         ),
+      ),
+    ),
+    listTileTheme: const ListTileThemeData(
+      subtitleTextStyle: TextStyle(
+        fontFamily: 'Roboto',
+        fontSize: 13,
+        color: TwColors.textMuted,
       ),
     ),
     popupMenuTheme: PopupMenuThemeData(

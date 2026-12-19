@@ -2,9 +2,11 @@ import 'package:flutter/widgets.dart';
 
 import '../data/open_database.dart';
 import '../services/sheet_setup_service.dart';
+import '../services/sync_service.dart';
 import '../services/train_repository.dart';
+import '../services/training_repository.dart';
 
-enum SignInStep { idle, signingIn, preparingSheet }
+enum SignInStep { idle, signingIn, preparingSheet, restoring }
 
 enum SignInProblem { cancelled, signInFailed, sheetFailed, sheetIncompatible }
 
@@ -16,6 +18,8 @@ class AppState extends ChangeNotifier {
     required this.signInWithGoogle,
     required this.signOutOfGoogle,
     required this.setup,
+    required this.training,
+    required this.sync,
     required String deviceLanguage,
   }) : _language = languages.containsKey(deviceLanguage)
            ? deviceLanguage
@@ -24,6 +28,8 @@ class AppState extends ChangeNotifier {
   final TrainRepository repository;
   final StorageInfo storage;
   final SheetSetupService setup;
+  final TrainingRepository training;
+  final SyncService sync;
 
   /// Returns the account's email, or null when the user closed the window.
   final Future<String?> Function() signInWithGoogle;
@@ -59,6 +65,7 @@ class AppState extends ChangeNotifier {
     final saved = await repository.language();
     if (languages.containsKey(saved)) _language = saved!;
     _session = await repository.session();
+    if (_session case final s?) await sync.start(s.spreadsheetId);
     notifyListeners();
   }
 
@@ -94,8 +101,17 @@ class AppState extends ChangeNotifier {
     try {
       final sheet = await setup.ensureSpreadsheet();
       final session = Session(email: email, spreadsheetId: sheet.spreadsheetId);
-      await repository.saveSession(session);
+      if (sheet.created) {
+        await repository.saveSession(session);
+      } else {
+        _set(SignInStep.restoring);
+        await sync.restore(
+          sheet.spreadsheetId,
+          () => repository.saveSession(session),
+        );
+      }
       _session = session;
+      await sync.start(sheet.spreadsheetId);
       _set(SignInStep.idle);
     } on IncompatibleSheetException catch (e) {
       _set(SignInStep.idle, SignInProblem.sheetIncompatible, e);
@@ -104,9 +120,43 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  /// Renews an expired Google sign-in and syncs. False when the user chose
+  /// another account: its Drive doesn't have this sheet.
+  Future<bool> reconnect() async {
+    final String? email;
+    try {
+      email = await signInWithGoogle();
+    } catch (e) {
+      debugPrint('Reconnect failed: $e');
+      return true; // The sync state still says that a sign-in is needed.
+    }
+    if (email == null) return true;
+    if (email.toLowerCase() != _session?.email.toLowerCase()) {
+      await signOutOfGoogle();
+      return false;
+    }
+    await sync.sync(pull: true);
+    return true;
+  }
+
+  /// After the sheet was deleted: finds or creates another one and backs up
+  /// everything on this device to it.
+  Future<void> replaceSheet() async {
+    final email = _session?.email;
+    if (email == null) return;
+    final sheet = await setup.ensureSpreadsheet();
+    final session = Session(email: email, spreadsheetId: sheet.spreadsheetId);
+    await sync.queueEverything();
+    await repository.saveSession(session);
+    _session = session;
+    await sync.start(sheet.spreadsheetId);
+    await sync.sync();
+  }
+
   /// Clears this account's local data. Google being unreachable must not keep
   /// the user signed in.
   Future<void> signOut() async {
+    sync.stop();
     await repository.clearAccountData();
     _session = null;
     notifyListeners();

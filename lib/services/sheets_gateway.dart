@@ -23,6 +23,19 @@ abstract class SheetsGateway {
   Future<String?> readCell(String id, String range);
   Future<void> batchUpdate(String id, List<sheets.Request> requests);
   Future<void> moveIntoFolder(String id, String folder);
+
+  /// False when the file was deleted or is in the trash.
+  Future<bool> isUsable(String id);
+
+  /// Raw values by sheet id. Dates are day numbers; empty cells at the end of
+  /// a row and empty rows at the end are left out.
+  Future<Map<int, List<List<Object?>>>> readRanges(
+    String id,
+    List<sheets.GridRange> ranges,
+  );
+
+  /// Forgets a sign-in token that Google refused.
+  Future<void> dropToken();
 }
 
 class GoogleSheetsGateway implements SheetsGateway {
@@ -57,6 +70,53 @@ class GoogleSheetsGateway implements SheetsGateway {
       page = response.nextPageToken;
     } while (page != null);
     return found;
+  }
+
+  @override
+  Future<void> dropToken() => _auth.dropToken();
+
+  @override
+  Future<bool> isUsable(String id) async {
+    try {
+      final file = await (await _drive()).files.get(
+        id,
+        $fields: 'trashed',
+      ) as drive.File;
+      return file.trashed != true;
+    } on drive.DetailedApiRequestError catch (e) {
+      if (e.status == 404) return false;
+      rethrow;
+    }
+  }
+
+  @override
+  Future<Map<int, List<List<Object?>>>> readRanges(
+    String id,
+    List<sheets.GridRange> ranges,
+  ) async {
+    final result = await (await _sheets()).spreadsheets.values
+        .batchGetByDataFilter(
+          sheets.BatchGetValuesByDataFilterRequest(
+            dataFilters: [
+              for (final r in ranges) sheets.DataFilter(gridRange: r),
+            ],
+            majorDimension: 'ROWS',
+            valueRenderOption: 'UNFORMATTED_VALUE',
+            dateTimeRenderOption: 'SERIAL_NUMBER',
+          ),
+          id,
+        );
+    final values = {
+      for (final m in result.valueRanges ?? const <sheets.MatchedValueRange>[])
+        ?m.dataFilters?.firstOrNull?.gridRange?.sheetId:
+            m.valueRange?.values ?? const <List<Object?>>[],
+    };
+    // A missing answer must not look like an empty table: that would add every
+    // record a second time.
+    if (ranges.any((r) => !values.containsKey(r.sheetId))) {
+      throw StateError('Google left out a table.');
+    }
+    return values;
   }
 
   @override
