@@ -7,7 +7,9 @@ import 'providers/app_state.dart';
 import 'services/google_auth_service.dart';
 import 'services/sheet_setup_service.dart';
 import 'services/sheets_gateway.dart';
+import 'services/sync_service.dart';
 import 'services/train_repository.dart';
+import 'services/training_repository.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -15,12 +17,16 @@ Future<void> main() async {
   try {
     final (db, storage) = await openTwDatabase();
     final auth = GoogleAuthService();
+    final gateway = GoogleSheetsGateway(auth);
+    final setup = SheetSetupService(gateway);
     final state = AppState(
       repository: TrainRepository(db),
       storage: storage,
       signInWithGoogle: auth.signIn,
       signOutOfGoogle: auth.signOut,
-      setup: SheetSetupService(GoogleSheetsGateway(auth)),
+      setup: setup,
+      training: TrainingRepository(db),
+      sync: SyncService(db, gateway, setup),
       deviceLanguage:
           WidgetsBinding.instance.platformDispatcher.locale.languageCode,
     );

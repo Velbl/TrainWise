@@ -2,10 +2,17 @@ import 'package:flutter/material.dart';
 
 import '../l10n/app_localizations.dart';
 import '../theme/tw_theme.dart';
+import '../data/database.dart';
 import '../utils/app_nav.dart';
+import '../utils/labels.dart';
+import '../widgets/live_data.dart';
 import '../widgets/message_view.dart';
 import '../widgets/settings_button.dart';
+import '../widgets/sync_button.dart';
+import 'history_page.dart';
+import 'routines_page.dart';
 import 'segmented_domain_page.dart';
+import 'workout_page.dart';
 
 /// The shell: five tabs with Home in the middle, as in FinWise. All tabs stay
 /// alive, so switching is instant and keeps their state.
@@ -27,6 +34,7 @@ class _MainNavigationState extends State<MainNavigation> {
   void initState() {
     super.initState();
     AppNav.register(_goTo);
+    _resumeAfterStart();
   }
 
   @override
@@ -36,6 +44,12 @@ class _MainNavigationState extends State<MainNavigation> {
       s.dispose();
     }
     super.dispose();
+  }
+
+  /// Reopening the app during a workout returns straight to it.
+  Future<void> _resumeAfterStart() async {
+    final active = await context.training.activeWorkout();
+    if (active != null && mounted) await openWorkout(context, active.id);
   }
 
   void _goTo(int tab, int? segment) {
@@ -50,7 +64,10 @@ class _MainNavigationState extends State<MainNavigation> {
     Widget soon(int phase, IconData icon, String body) =>
         MessageView(icon: icon, title: t.comingPhase(phase), body: body);
     Widget single(String title, Widget body) => Scaffold(
-      appBar: AppBar(title: Text(title), actions: const [SettingsButton()]),
+      appBar: AppBar(
+        title: Text(title),
+        actions: const [SyncButton(), SettingsButton()],
+      ),
       body: body,
     );
     return Scaffold(
@@ -60,8 +77,8 @@ class _MainNavigationState extends State<MainNavigation> {
           SegmentedDomainPage(
             segment: _segments[AppNav.train]!,
             segments: [
-              (t.segWorkout, soon(2, Icons.fitness_center, t.soonWorkout)),
-              (t.segHistory, soon(2, Icons.calendar_month, t.soonHistory)),
+              (t.segWorkout, const RoutinesPage()),
+              (t.segHistory, const HistoryPage()),
             ],
           ),
           single(t.navFood, soon(4, Icons.restaurant, t.soonFood)),
@@ -76,17 +93,69 @@ class _MainNavigationState extends State<MainNavigation> {
           ),
         ],
       ),
-      bottomNavigationBar: _NavBar(
-        selected: _tab,
-        onSelected: (i) => _goTo(i, null),
-        items: [
-          (Icons.fitness_center, t.navTrain),
-          (Icons.restaurant, t.navFood),
-          (Icons.dashboard_rounded, t.navHome),
-          (Icons.accessibility_new, t.navBody),
-          (Icons.trending_up, t.navProgress),
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const _ResumeBar(),
+          _NavBar(
+            selected: _tab,
+            onSelected: (i) => _goTo(i, null),
+            items: [
+              (Icons.fitness_center, t.navTrain),
+              (Icons.restaurant, t.navFood),
+              (Icons.dashboard_rounded, t.navHome),
+              (Icons.accessibility_new, t.navBody),
+              (Icons.trending_up, t.navProgress),
+            ],
+          ),
         ],
       ),
+    );
+  }
+}
+
+/// Shown on every tab while a workout is in progress.
+class _ResumeBar extends StatelessWidget {
+  const _ResumeBar();
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    return LiveData<(WorkoutRow?,)>(
+      load: (repo) async => (await repo.activeWorkout(),),
+      builder: (context, data) {
+        final active = data.$1;
+        if (active == null) return const SizedBox.shrink();
+        return Material(
+          color: TwColors.surfaceHigh,
+          child: InkWell(
+            onTap: () => openWorkout(context, active.id),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: TwSpace.m,
+                vertical: 12,
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.play_arrow_rounded, color: TwColors.accent),
+                  const SizedBox(width: TwSpace.s),
+                  Expanded(
+                    child: Text(
+                      t.resumeWorkout,
+                      style: text.labelLarge?.copyWith(color: TwColors.accent),
+                    ),
+                  ),
+                  Text(
+                    t.length(DateTime.now().difference(active.startedAt)),
+                    style: text.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

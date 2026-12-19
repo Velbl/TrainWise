@@ -6,7 +6,8 @@
 //   dart run tool/build_web.dart
 //   cd tool/e2e && npm ci && node offline_test.js
 //
-// CHROME sets the browser's path. Serves build/web under /TrainWise/ without
+// OLD_WEB is the folder of an earlier build to update from, to prove that a
+// database migration keeps the records. CHROME sets the browser's path. Serves build/web under /TrainWise/ without
 // special headers, like GitHub Pages.
 'use strict';
 const puppeteer = require('puppeteer-core');
@@ -21,6 +22,7 @@ const CHROME = process.env.CHROME ||
     ? 'C:/Program Files/Google/Chrome/Application/chrome.exe'
     : '/usr/bin/google-chrome');
 const SOURCE = path.join(__dirname, '../../build/web');
+const OLD = process.env.OLD_WEB;
 const ROUNDS = 5;
 const TYPES = {
   '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json',
@@ -157,7 +159,7 @@ async function googleUnreachable() {
 async function scenario(name, oldAndroid) {
   console.log(`\n${name}`);
   fs.rmSync(root, { recursive: true, force: true });
-  fs.cpSync(SOURCE, root, { recursive: true });
+  fs.cpSync(OLD || SOURCE, root, { recursive: true });
   const profile = path.join(temp, oldAndroid ? 'android' : 'desktop');
   await start();
 
@@ -203,8 +205,13 @@ async function scenario(name, oldAndroid) {
   const version = /const VERSION = '(\w+)'/;
   const worker = path.join(root, 'sw.js');
   const old = fs.readFileSync(worker, 'utf8').match(version)[1];
-  fs.writeFileSync(worker, fs.readFileSync(worker, 'utf8')
-    .replace(version, "const VERSION = 'updated'"));
+  if (OLD) {
+    fs.rmSync(root, { recursive: true, force: true });
+    fs.cpSync(SOURCE, root, { recursive: true });
+  } else {
+    fs.writeFileSync(worker, fs.readFileSync(worker, 'utf8')
+      .replace(version, "const VERSION = 'updated'"));
+  }
   fs.appendFileSync(path.join(root, 'index.html'), '<!-- updated -->');
   await start();
   const cacheNames = () => page.evaluate(() => caches.keys());
@@ -220,6 +227,13 @@ async function scenario(name, oldAndroid) {
   check((await page.evaluate(async () => (await fetch('index.html')).text()))
     .includes('updated'), 'the next start runs the new version');
   check(records === ROUNDS + 1, 'records survived the update');
+  // The first start after an update may still run the old version.
+  await kill(browser);
+  ({ browser, page, records } = await open(profile, oldAndroid));
+  check(records === ROUNDS + 1, 'and are there in the new version, ' +
+    (await texts(page)).match(/Version: (\S+)/)[1]);
+  await tap(page, 'Save a test record');
+  await until('saved after the update', async () => (await count(page)) === ROUNDS + 2);
   check((await cacheNames()).includes('finwise-test'), 'FinWise caches untouched');
   await browser.close();
   await stop();

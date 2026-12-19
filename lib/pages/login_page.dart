@@ -60,12 +60,11 @@ class LoginPage extends StatelessWidget {
                   if (app.step != SignInStep.idle) ...[
                     const CircularProgressIndicator(),
                     const SizedBox(height: TwSpace.m),
-                    Text(
-                      app.step == SignInStep.signingIn
-                          ? t.loginSigningIn
-                          : t.loginPreparingSheet,
-                      textAlign: TextAlign.center,
-                    ),
+                    Text(switch (app.step) {
+                      SignInStep.restoring => t.loginRestoring,
+                      SignInStep.preparingSheet => t.loginPreparingSheet,
+                      _ => t.loginSigningIn,
+                    }, textAlign: TextAlign.center),
                   ] else ...[
                     SizedBox(
                       width: double.infinity,

@@ -158,18 +158,6 @@ abstract class AppLocalizations {
   /// **'Coming in phase {phase}'**
   String comingPhase(int phase);
 
-  /// No description provided for @soonWorkout.
-  ///
-  /// In en, this message translates to:
-  /// **'Routines and the active workout will be here.'**
-  String get soonWorkout;
-
-  /// No description provided for @soonHistory.
-  ///
-  /// In en, this message translates to:
-  /// **'Your past workouts will be here.'**
-  String get soonHistory;
-
   /// No description provided for @soonFood.
   ///
   /// In en, this message translates to:
@@ -385,6 +373,966 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'no'**
   String get no;
+
+  /// No description provided for @typeStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get typeStrength;
+
+  /// No description provided for @typeHypertrophy.
+  ///
+  /// In en, this message translates to:
+  /// **'Hypertrophy'**
+  String get typeHypertrophy;
+
+  /// No description provided for @typeEndurance.
+  ///
+  /// In en, this message translates to:
+  /// **'Endurance'**
+  String get typeEndurance;
+
+  /// No description provided for @muscleChest.
+  ///
+  /// In en, this message translates to:
+  /// **'Chest'**
+  String get muscleChest;
+
+  /// No description provided for @muscleBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get muscleBack;
+
+  /// No description provided for @muscleShoulders.
+  ///
+  /// In en, this message translates to:
+  /// **'Shoulders'**
+  String get muscleShoulders;
+
+  /// No description provided for @muscleBiceps.
+  ///
+  /// In en, this message translates to:
+  /// **'Biceps'**
+  String get muscleBiceps;
+
+  /// No description provided for @muscleTriceps.
+  ///
+  /// In en, this message translates to:
+  /// **'Triceps'**
+  String get muscleTriceps;
+
+  /// No description provided for @muscleForearms.
+  ///
+  /// In en, this message translates to:
+  /// **'Forearms'**
+  String get muscleForearms;
+
+  /// No description provided for @muscleQuads.
+  ///
+  /// In en, this message translates to:
+  /// **'Quads'**
+  String get muscleQuads;
+
+  /// No description provided for @muscleHamstrings.
+  ///
+  /// In en, this message translates to:
+  /// **'Hamstrings'**
+  String get muscleHamstrings;
+
+  /// No description provided for @muscleGlutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Glutes'**
+  String get muscleGlutes;
+
+  /// No description provided for @muscleCalves.
+  ///
+  /// In en, this message translates to:
+  /// **'Calves'**
+  String get muscleCalves;
+
+  /// No description provided for @muscleCore.
+  ///
+  /// In en, this message translates to:
+  /// **'Core'**
+  String get muscleCore;
+
+  /// No description provided for @muscleFullBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Full body'**
+  String get muscleFullBody;
+
+  /// No description provided for @kindWeightReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight × reps'**
+  String get kindWeightReps;
+
+  /// No description provided for @kindBodyweight.
+  ///
+  /// In en, this message translates to:
+  /// **'Body weight'**
+  String get kindBodyweight;
+
+  /// No description provided for @kindTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get kindTime;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @more.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get more;
+
+  /// No description provided for @notSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'That wasn\'t saved. Try again.'**
+  String get notSaved;
+
+  /// No description provided for @bodyweightShort.
+  ///
+  /// In en, this message translates to:
+  /// **'BW'**
+  String get bodyweightShort;
+
+  /// No description provided for @kg.
+  ///
+  /// In en, this message translates to:
+  /// **'kg'**
+  String get kg;
+
+  /// No description provided for @addedKg.
+  ///
+  /// In en, this message translates to:
+  /// **'added kg'**
+  String get addedKg;
+
+  /// No description provided for @reps.
+  ///
+  /// In en, this message translates to:
+  /// **'reps'**
+  String get reps;
+
+  /// No description provided for @seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'seconds'**
+  String get seconds;
+
+  /// No description provided for @setsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} set} other{{count} sets}}'**
+  String setsCount(int count);
+
+  /// No description provided for @setsProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {all} sets'**
+  String setsProgress(int done, int all);
+
+  /// No description provided for @minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min'**
+  String minutes(int count);
+
+  /// No description provided for @hoursMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String hoursMinutes(int hours, int minutes);
+
+  /// No description provided for @startEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty workout'**
+  String get startEmpty;
+
+  /// No description provided for @start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get start;
+
+  /// No description provided for @resumeWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume workout'**
+  String get resumeWorkout;
+
+  /// No description provided for @workout.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout'**
+  String get workout;
+
+  /// No description provided for @routines.
+  ///
+  /// In en, this message translates to:
+  /// **'Routines'**
+  String get routines;
+
+  /// No description provided for @newRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'New routine'**
+  String get newRoutine;
+
+  /// No description provided for @routineName.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine name'**
+  String get routineName;
+
+  /// No description provided for @routineNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Push, Legs, Monday…'**
+  String get routineNameHint;
+
+  /// No description provided for @noRoutinesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your first routine'**
+  String get noRoutinesTitle;
+
+  /// No description provided for @noRoutinesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A routine is a list of exercises. Starting it fills in what you lifted last time.'**
+  String get noRoutinesBody;
+
+  /// No description provided for @routineEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No exercises yet'**
+  String get routineEmpty;
+
+  /// No description provided for @lastDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Last done {date}'**
+  String lastDone(String date);
+
+  /// No description provided for @neverDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done yet'**
+  String get neverDone;
+
+  /// No description provided for @editRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit routine'**
+  String get editRoutine;
+
+  /// No description provided for @renameRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get renameRoutine;
+
+  /// No description provided for @archiveRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove routine'**
+  String get archiveRoutine;
+
+  /// No description provided for @routineArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine removed. Past workouts stay.'**
+  String get routineArchived;
+
+  /// No description provided for @exerciseRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise removed'**
+  String get exerciseRemoved;
+
+  /// No description provided for @targetSets.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets'**
+  String get targetSets;
+
+  /// No description provided for @repsFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Reps from'**
+  String get repsFrom;
+
+  /// No description provided for @repsTo.
+  ///
+  /// In en, this message translates to:
+  /// **'to'**
+  String get repsTo;
+
+  /// No description provided for @suggestedReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested: {range} reps'**
+  String suggestedReps(String range);
+
+  /// No description provided for @useSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Use suggested reps'**
+  String get useSuggested;
+
+  /// No description provided for @customReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Set my own reps'**
+  String get customReps;
+
+  /// No description provided for @exercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises'**
+  String get exercises;
+
+  /// No description provided for @addExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Add exercise'**
+  String get addExercise;
+
+  /// No description provided for @searchExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Search in English or Serbian'**
+  String get searchExercises;
+
+  /// No description provided for @myExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'My exercises'**
+  String get myExercises;
+
+  /// No description provided for @builtInExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'From the list'**
+  String get builtInExercises;
+
+  /// No description provided for @archivedExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get archivedExercises;
+
+  /// No description provided for @createExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Create \"{name}\"'**
+  String createExercise(String name);
+
+  /// No description provided for @newExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'New exercise'**
+  String get newExercise;
+
+  /// No description provided for @editExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit exercise'**
+  String get editExercise;
+
+  /// No description provided for @nameEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'Name in English'**
+  String get nameEnglish;
+
+  /// No description provided for @nameSerbian.
+  ///
+  /// In en, this message translates to:
+  /// **'Name in Serbian'**
+  String get nameSerbian;
+
+  /// No description provided for @otherNameOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Without it, the other name is used.'**
+  String get otherNameOptional;
+
+  /// No description provided for @nameNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name.'**
+  String get nameNeeded;
+
+  /// No description provided for @muscleGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Muscle group'**
+  String get muscleGroup;
+
+  /// No description provided for @measuredIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured in'**
+  String get measuredIn;
+
+  /// No description provided for @kindLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t be changed once the exercise is used.'**
+  String get kindLocked;
+
+  /// No description provided for @usualTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual training type'**
+  String get usualTraining;
+
+  /// No description provided for @weightStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight step (kg)'**
+  String get weightStep;
+
+  /// No description provided for @weightStepBad.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number above 0.'**
+  String get weightStepBad;
+
+  /// No description provided for @note.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get note;
+
+  /// No description provided for @archive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get archive;
+
+  /// No description provided for @unarchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring back'**
+  String get unarchive;
+
+  /// No description provided for @set.
+  ///
+  /// In en, this message translates to:
+  /// **'Set'**
+  String get set;
+
+  /// No description provided for @repsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'reps'**
+  String get repsShort;
+
+  /// No description provided for @lastTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Last time'**
+  String get lastTime;
+
+  /// No description provided for @lastTimeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Last ({type})'**
+  String lastTimeOther(String type);
+
+  /// No description provided for @setOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {number} of {all}'**
+  String setOf(int number, int all);
+
+  /// No description provided for @warmup.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm-up'**
+  String get warmup;
+
+  /// No description provided for @warmupShort.
+  ///
+  /// In en, this message translates to:
+  /// **'W'**
+  String get warmupShort;
+
+  /// No description provided for @warmupToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {number}, tap to switch warm-up'**
+  String warmupToggle(int number);
+
+  /// No description provided for @setDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {number} done'**
+  String setDone(int number);
+
+  /// No description provided for @logSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Log set'**
+  String get logSet;
+
+  /// No description provided for @less.
+  ///
+  /// In en, this message translates to:
+  /// **'Less {what}'**
+  String less(String what);
+
+  /// No description provided for @moreOf.
+  ///
+  /// In en, this message translates to:
+  /// **'More {what}'**
+  String moreOf(String what);
+
+  /// No description provided for @closePad.
+  ///
+  /// In en, this message translates to:
+  /// **'Close number pad'**
+  String get closePad;
+
+  /// No description provided for @deleteDigit.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete digit'**
+  String get deleteDigit;
+
+  /// No description provided for @addSet.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Set'**
+  String get addSet;
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// No description provided for @swap.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap'**
+  String get swap;
+
+  /// No description provided for @moveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get moveUp;
+
+  /// No description provided for @moveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get moveDown;
+
+  /// No description provided for @deleteSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete set {number}'**
+  String deleteSet(int number);
+
+  /// No description provided for @setDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Set deleted'**
+  String get setDeleted;
+
+  /// No description provided for @removeExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove exercise'**
+  String get removeExercise;
+
+  /// No description provided for @emptyWorkoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you training?'**
+  String get emptyWorkoutTitle;
+
+  /// No description provided for @emptyWorkoutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first exercise.'**
+  String get emptyWorkoutBody;
+
+  /// No description provided for @finish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get finish;
+
+  /// No description provided for @finishWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish workout'**
+  String get finishWorkout;
+
+  /// No description provided for @finishTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} done'**
+  String finishTitle(String name);
+
+  /// No description provided for @nothingLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'No sets logged yet'**
+  String get nothingLogged;
+
+  /// No description provided for @nothingLoggedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can keep training or discard this workout.'**
+  String get nothingLoggedBody;
+
+  /// No description provided for @openSetsDropped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} open set won\'t be saved} other{{count} open sets won\'t be saved}}'**
+  String openSetsDropped(int count);
+
+  /// No description provided for @duration.
+  ///
+  /// In en, this message translates to:
+  /// **'duration'**
+  String get duration;
+
+  /// No description provided for @setsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'sets'**
+  String get setsLabel;
+
+  /// No description provided for @volume.
+  ///
+  /// In en, this message translates to:
+  /// **'volume'**
+  String get volume;
+
+  /// No description provided for @howItFelt.
+  ///
+  /// In en, this message translates to:
+  /// **'How it felt (optional)'**
+  String get howItFelt;
+
+  /// No description provided for @feelingLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard'**
+  String get feelingLow;
+
+  /// No description provided for @feelingHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Great'**
+  String get feelingHigh;
+
+  /// No description provided for @description.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get description;
+
+  /// No description provided for @descriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Slept badly, but bench felt strong'**
+  String get descriptionHint;
+
+  /// No description provided for @saveWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Save workout'**
+  String get saveWorkout;
+
+  /// No description provided for @keepTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep training'**
+  String get keepTraining;
+
+  /// No description provided for @discardWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard workout'**
+  String get discardWorkout;
+
+  /// No description provided for @discardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this workout?'**
+  String get discardTitle;
+
+  /// No description provided for @discardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its logged sets will be deleted.'**
+  String get discardBody;
+
+  /// No description provided for @updateRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Save today\'s changes to the routine'**
+  String get updateRoutine;
+
+  /// No description provided for @newRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'New record'**
+  String get newRecord;
+
+  /// No description provided for @recordOneRepMax.
+  ///
+  /// In en, this message translates to:
+  /// **'{kg} kg estimated 1RM (was {previous})'**
+  String recordOneRepMax(String kg, String previous);
+
+  /// No description provided for @recordReps.
+  ///
+  /// In en, this message translates to:
+  /// **'{reps} reps'**
+  String recordReps(String reps);
+
+  /// No description provided for @recordRepsAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{reps} reps with +{kg} kg'**
+  String recordRepsAdded(String reps, String kg);
+
+  /// No description provided for @recordTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} (was {previous})'**
+  String recordTime(String time, String previous);
+
+  /// No description provided for @noHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No workouts yet'**
+  String get noHistoryTitle;
+
+  /// No description provided for @noHistoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished workouts show up here.'**
+  String get noHistoryBody;
+
+  /// No description provided for @noWorkoutsMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'No workouts this month'**
+  String get noWorkoutsMonth;
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get nextMonth;
+
+  /// No description provided for @repeatWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Do it again'**
+  String get repeatWorkout;
+
+  /// No description provided for @editWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get editWorkout;
+
+  /// No description provided for @deleteWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete workout'**
+  String get deleteWorkout;
+
+  /// No description provided for @workoutDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout deleted'**
+  String get workoutDeleted;
+
+  /// No description provided for @finishCurrentFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the workout in progress first.'**
+  String get finishCurrentFirst;
+
+  /// No description provided for @feltLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Felt {value} of 5'**
+  String feltLabel(int value);
+
+  /// No description provided for @repRanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested reps'**
+  String get repRanges;
+
+  /// No description provided for @repRangesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown during a workout and used to fill in new exercises.'**
+  String get repRangesBody;
+
+  /// No description provided for @noUpperLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'No upper limit'**
+  String get noUpperLimit;
+
+  /// No description provided for @sync.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get sync;
+
+  /// No description provided for @syncOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is backed up to your Google Sheet.'**
+  String get syncOk;
+
+  /// No description provided for @syncPending.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} change is waiting to be backed up.} other{{count} changes are waiting to be backed up.}}'**
+  String syncPending(int count);
+
+  /// No description provided for @syncSafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is safe on this device.'**
+  String get syncSafe;
+
+  /// No description provided for @syncRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Backing up…'**
+  String get syncRunning;
+
+  /// No description provided for @syncLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup: {time}'**
+  String syncLast(String time);
+
+  /// No description provided for @syncUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Google can\'t be reached. TrainWise will try again by itself.'**
+  String get syncUnreachable;
+
+  /// No description provided for @syncSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Google needs you to sign in again.'**
+  String get syncSignIn;
+
+  /// No description provided for @syncMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your TrainWise sheet was deleted or is in the trash. You can restore it in Drive, or create a new one from the data on this device.'**
+  String get syncMissing;
+
+  /// No description provided for @syncIncompatible.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sheet doesn\'t match this version of the app. Update the app.'**
+  String get syncIncompatible;
+
+  /// No description provided for @syncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get syncNow;
+
+  /// No description provided for @syncReconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again'**
+  String get syncReconnect;
+
+  /// No description provided for @syncNewSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new sheet'**
+  String get syncNewSheet;
+
+  /// No description provided for @syncWrongAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'That is a different Google account. Sign in with {email}.'**
+  String syncWrongAccount(String email);
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @loginRestoring.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting your data from the sheet…'**
+  String get loginRestoring;
+
+  /// No description provided for @signOutPending.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} change isn\'t in your Google Sheet yet and will be lost.} other{{count} changes aren\'t in your Google Sheet yet and will be lost.}}'**
+  String signOutPending(int count);
 }
 
 class _AppLocalizationsDelegate

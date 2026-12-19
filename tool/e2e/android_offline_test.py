@@ -4,6 +4,9 @@ stop, airplane mode, an update and a reboot.
   flutter build apk --release --target-platform android-arm64,android-x64
   python tool/e2e/android_offline_test.py emulator-5554
 
+A second argument is the APK of an earlier version to update from, to prove
+that a database migration keeps the records.
+
 Emulators only: it uninstalls TrainWise first, which deletes its data.
 """
 import re
@@ -17,6 +20,7 @@ if not SERIAL.startswith('emulator-'):
     sys.exit('Pass an emulator serial; a real phone would lose its data.')
 PACKAGE = 'io.github.velbl.trainwise'
 APK = Path(__file__).parents[2] / 'build/app/outputs/flutter-apk/app-release.apk'
+OLD = sys.argv[2] if len(sys.argv) > 2 else str(APK)
 failed = False
 
 
@@ -62,9 +66,21 @@ def tap(pattern):
 
 def open_check():
     """Cold start up to the Device check page; returns the record count."""
-    out = shell('am', 'start', '-W', '-n', f'{PACKAGE}/.MainActivity')
-    ms = re.search(r'TotalTime: (\d+)', out)
-    print('      cold start', ms[1] if ms else '?', 'ms')
+    # Right after booting or installing, Android may not launch anything yet.
+    end = time.time() + 90
+    while True:
+        out = shell('am', 'start', '-W', '-n', f'{PACKAGE}/.MainActivity',
+                    check=False)
+        ms = re.search(r'TotalTime: (\d+)', out)
+        if ms and PACKAGE in shell('dumpsys', 'window', 'displays').split(
+                'mCurrentFocus')[-1].split('\n')[0]:
+            break
+        print('      not launched yet:', ' '.join(out.split())[:200], flush=True)
+        if time.time() > end:
+            raise SystemExit('TrainWise does not start.\n' + adb(
+                'logcat', '-d', '-t', '60', '*:E'))
+        time.sleep(2)
+    print('      cold start', ms[1], 'ms', flush=True)
     tap(r'^(Settings|Podešavanja)')
     tap(r'^Device check')
     return int(wait(r'Saved test records: (\d+)')[0][1])
@@ -93,7 +109,7 @@ def booted():
 
 booted()
 adb('uninstall', PACKAGE, check=False)
-adb('install', str(APK))
+adb('install', OLD)
 check(open_check() == 0, 'fresh install starts empty')
 for i in range(1, 4):
     save(i)

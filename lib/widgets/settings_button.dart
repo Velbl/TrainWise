@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
 import '../pages/device_check_page.dart';
+import '../pages/routine_edit_page.dart';
 import '../providers/app_state.dart';
 import '../theme/tw_theme.dart';
 
@@ -46,6 +47,13 @@ class SettingsButton extends StatelessWidget {
             ),
           ),
         const PopupMenuDivider(),
+        if (app.session != null)
+          PopupMenuItem(
+            value: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const RepRangesPage()),
+            ),
+            child: Text(t.repRanges),
+          ),
         PopupMenuItem(
           value: () => openDeviceCheck(context),
           child: Text(t.deviceCheck),
@@ -60,12 +68,33 @@ class SettingsButton extends StatelessWidget {
   }
 
   Future<void> _confirmSignOut(BuildContext context, AppState app) async {
+    // A last chance to send what still waits; the dialog says what is left.
+    if (app.sync.pending > 0) {
+      await app.sync.sync().timeout(
+        const Duration(seconds: 5),
+        onTimeout: () {},
+      );
+      if (!context.mounted) return;
+    }
     final t = AppLocalizations.of(context);
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialog) => AlertDialog(
         title: Text(t.signOutTitle),
-        content: Text(t.signOutBody),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (app.sync.pending > 0) ...[
+              Text(
+                t.signOutPending(app.sync.pending),
+                style: const TextStyle(color: TwColors.negative),
+              ),
+              const SizedBox(height: TwSpace.s),
+            ],
+            Text(t.signOutBody),
+          ],
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialog, false),

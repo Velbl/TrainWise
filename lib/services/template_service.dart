@@ -21,7 +21,7 @@ class TemplateService {
     ),
   );
 
-  static sheets.NumberFormat? _format(CellFormat f) => switch (f) {
+  static sheets.NumberFormat? numberFormat(CellFormat f) => switch (f) {
     CellFormat.text => sheets.NumberFormat(type: 'TEXT'),
     CellFormat.integer => sheets.NumberFormat(type: 'NUMBER', pattern: '0'),
     CellFormat.number => sheets.NumberFormat(type: 'NUMBER', pattern: '0.##'),
@@ -196,7 +196,7 @@ class TemplateService {
   List<sheets.Request> formatRequests() => [
     for (final (i, t) in SheetSchema.tables.indexed)
       for (final (c, column) in t.columns.indexed)
-        if (_format(column.format) case final format?)
+        if (numberFormat(column.format) case final format?)
           sheets.Request(
             repeatCell: sheets.RepeatCellRequest(
               range: sheets.GridRange(

@@ -35,7 +35,7 @@ class SheetSetupService {
       await _gateway.findSpreadsheets(SheetSchema.fileName),
     );
     if (existing != null) {
-      await _verify(existing.id);
+      await verify(existing.id);
       return SheetSetupResult(existing.id, created: false);
     }
 
@@ -60,17 +60,21 @@ class SheetSetupService {
       files.where((f) => f.name == SheetSchema.fileName).firstOrNull ??
       files.firstOrNull;
 
-  Future<void> _verify(String id) async {
-    final metadata = await _gateway.metadata(id);
+  /// Checks that this app version can use the sheet. Returns its metadata.
+  Future<sheets.Spreadsheet> verify(String id) async {
+    var metadata = await _gateway.metadata(id);
     // Also finishes a creation that was interrupted before its ranges.
-    await _addMissingNamedRanges(id, metadata);
+    if (await _addMissingNamedRanges(id, metadata)) {
+      metadata = await _gateway.metadata(id);
+    }
     final version = await _gateway.readCell(id, SheetSchema.rangeSchemaVersion);
     if (int.tryParse(version ?? '') != SheetSchema.version) {
       throw IncompatibleSheetException(version);
     }
+    return metadata;
   }
 
-  Future<void> _addMissingNamedRanges(String id, sheets.Spreadsheet s) async {
+  Future<bool> _addMissingNamedRanges(String id, sheets.Spreadsheet s) async {
     final present = {
       for (final r in s.namedRanges ?? const <sheets.NamedRange>[]) r.name,
     };
@@ -81,7 +85,7 @@ class SheetSetupService {
       for (final r in _template.namedRanges().values)
         if (!present.contains(r.name)) r,
     ];
-    if (missing.isEmpty) return;
+    if (missing.isEmpty) return false;
     if (missing.any((r) => !sheetIds.contains(r.range!.sheetId))) {
       throw const IncompatibleSheetException(null);
     }
@@ -91,6 +95,7 @@ class SheetSetupService {
           addNamedRange: sheets.AddNamedRangeRequest(namedRange: r),
         ),
     ]);
+    return true;
   }
 
   Future<void> _optional(String what, Future<void> Function() step) async {
