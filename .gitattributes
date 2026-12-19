@@ -1,0 +1,8 @@
+* text=auto
+*.dart text eol=lf
+*.arb text eol=lf
+*.js text eol=lf
+*.wasm binary
+*.ttf binary
+*.png binary
+web/drift_worker.js -text linguist-vendored
