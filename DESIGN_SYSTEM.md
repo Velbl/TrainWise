@@ -29,4 +29,6 @@ radius.
 - Training types use `TwColors.typeShades`, always with the name beside them.
 - Roboto is the only bundled font: symbols it lacks (such as arrows) show as
   boxes offline. Use an icon instead.
+- Touch targets are at least 48 x 48. Secondary text is `textMuted`;
+  `textDisabled` is too dark to read and only for decoration.
 - Logo: `images/logo.svg`, the same gradient tile as FinWise with a "T".

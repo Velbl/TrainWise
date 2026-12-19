@@ -356,5 +356,11 @@
   "mealDeleted": "Obrok je obrisan",
   "mealName": "Naziv obroka",
   "mealEmpty": "Dodaj bar jednu namirnicu.",
-  "foodSource": "Vrednosti hrane sa liste: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central."
+  "foodSource": "Vrednosti hrane sa liste: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.",
+  "getStarted": "Prvi koraci",
+  "introTarget": "Postavi cilj za proteine ili kcal",
+  "introInstall": "Dodaj TrainWise na početni ekran",
+  "introInstallBody": "Otvori meni pregledača i izaberi „Dodaj na početni ekran“ ili „Instaliraj aplikaciju“. TrainWise se tada otvara kao i svaka druga aplikacija, a manja je šansa da pregledač obriše podatke.",
+  "readyRoutines": "Gotove rutine",
+  "readyRoutinesBody": "Izaberi jednu za početak. Sve u njoj možeš da promeniš."
 }

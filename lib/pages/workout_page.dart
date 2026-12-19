@@ -11,6 +11,7 @@ import '../services/training_repository.dart';
 import '../theme/tw_theme.dart';
 import '../utils/labels.dart';
 import '../widgets/choices.dart';
+import '../widgets/fit_text.dart';
 import '../widgets/live_data.dart';
 import '../widgets/message_view.dart';
 import '../widgets/set_dock.dart';
@@ -580,7 +581,7 @@ class _CurrentExercise extends StatelessWidget {
             TrainingTypePicker(value: item.row.trainingType, onChanged: onType),
             const SizedBox(height: TwSpace.s),
             _Row(
-              number: Text(t.set, style: text.bodySmall),
+              number: FitText(t.set, style: text.bodySmall),
               last: Text(
                 last == null || last.type == item.row.trainingType
                     ? t.lastTime
@@ -597,7 +598,9 @@ class _CurrentExercise extends StatelessWidget {
                     : t.kg,
                 style: text.bodySmall,
               ),
-              second: isTime ? null : Text(t.repsShort, style: text.bodySmall),
+              second: isTime
+                  ? null
+                  : FitText(t.repsShort, style: text.bodySmall),
               done: const SizedBox.shrink(),
             ),
             for (final (i, set) in item.sets.indexed) _setRow(context, i, set),
@@ -673,11 +676,13 @@ class _CurrentExercise extends StatelessWidget {
             number: Semantics(
               label: t.warmupToggle(i + 1),
               button: true,
+              toggled: set.warmup,
+              onTap: () => onWarmup(set),
               excludeSemantics: true,
               child: InkWell(
                 onTap: () => onWarmup(set),
-                child: SizedBox(
-                  height: 48,
+                child: SizedBox.square(
+                  dimension: 48,
                   child: Center(
                     child: Text(
                       set.warmup ? t.warmupShort : '${i + 1}',
@@ -706,21 +711,21 @@ class _CurrentExercise extends StatelessWidget {
             ),
             second: type == ExerciseType.time
                 ? null
-                : Text('${v.reps ?? '–'}', style: style),
+                : FitText('${v.reps ?? '–'}', style: style),
             done: Semantics(
               label: t.setDone(i + 1),
               button: true,
               checked: set.done,
               child: InkWell(
                 onTap: () => onToggle(set),
-                child: SizedBox(
-                  height: 48,
+                child: SizedBox.square(
+                  dimension: 48,
                   child: Icon(
                     set.done
                         ? Icons.check_box_rounded
                         : Icons.check_box_outline_blank_rounded,
                     size: 28,
-                    color: set.done ? TwColors.accent : TwColors.textDisabled,
+                    color: set.done ? TwColors.accent : TwColors.textMuted,
                   ),
                 ),
               ),
@@ -747,7 +752,7 @@ class _Row extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(
     children: [
-      SizedBox(width: 44, child: Center(child: number)),
+      SizedBox(width: 48, child: Center(child: number)),
       Expanded(child: last),
       SizedBox(width: 64, child: Center(child: first)),
       if (second case final second?)

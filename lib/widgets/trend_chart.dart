@@ -6,6 +6,7 @@ import '../l10n/app_localizations.dart';
 import '../models/progress.dart';
 import '../theme/tw_theme.dart';
 import '../utils/progress.dart';
+import 'fit_text.dart';
 
 /// How far back a chart looks.
 enum ChartRange {
@@ -156,10 +157,14 @@ class TrendChart extends StatelessWidget {
                       interval: scale.step,
                       getTitlesWidget: (value, meta) => SideTitleWidget(
                         meta: meta,
-                        child: Text(
-                          format(value),
-                          style: text.labelSmall?.copyWith(
-                            color: TwColors.textMuted,
+                        child: SizedBox(
+                          width: _axisWidth - TwSpace.s,
+                          child: FitText(
+                            alignment: Alignment.centerRight,
+                            format(value),
+                            style: text.labelSmall?.copyWith(
+                              color: TwColors.textMuted,
+                            ),
                           ),
                         ),
                       ),

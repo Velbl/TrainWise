@@ -59,6 +59,9 @@ class AppState extends ChangeNotifier {
   bool _macros = false;
   bool get macros => _macros;
 
+  bool _introClosed = false;
+  bool get introClosed => _introClosed;
+
   Session? _session;
   Session? get session => _session;
 
@@ -75,6 +78,7 @@ class AppState extends ChangeNotifier {
     final saved = await repository.language();
     if (languages.containsKey(saved)) _language = saved!;
     _macros = await repository.macros();
+    _introClosed = await repository.introClosed();
     _session = await repository.session();
     if (_session case final s?) await sync.start(s.spreadsheetId);
     notifyListeners();
@@ -91,6 +95,12 @@ class AppState extends ChangeNotifier {
     _macros = on;
     notifyListeners();
     await repository.setMacros(on);
+  }
+
+  Future<void> closeIntro() async {
+    _introClosed = true;
+    notifyListeners();
+    await repository.closeIntro();
   }
 
   void _set(SignInStep step, [SignInProblem? problem, Object? error]) {
@@ -176,6 +186,7 @@ class AppState extends ChangeNotifier {
     sync.stop();
     await repository.clearAccountData();
     _session = null;
+    _introClosed = false;
     notifyListeners();
     try {
       await signOutOfGoogle();

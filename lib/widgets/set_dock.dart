@@ -205,17 +205,17 @@ class _Number extends StatelessWidget {
               onTap: onTap,
               child: SizedBox(
                 height: 64,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    FittedBox(
-                      child: Text(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Column(
+                    children: [
+                      Text(
                         value,
                         style: text.headlineSmall?.copyWith(height: 1.1),
                       ),
-                    ),
-                    FittedBox(child: Text(label, style: text.bodySmall)),
-                  ],
+                      Text(label, style: text.bodySmall),
+                    ],
+                  ),
                 ),
               ),
             ),

@@ -10,6 +10,7 @@ import '../theme/tw_theme.dart';
 import '../utils/app_nav.dart';
 import '../utils/labels.dart';
 import '../utils/progress.dart';
+import '../widgets/fit_text.dart';
 import '../widgets/food_widgets.dart';
 import '../widgets/live_data.dart';
 import '../widgets/trend_chart.dart';
@@ -181,7 +182,7 @@ class _FoodPageState extends State<FoodPage> {
                 Expanded(
                   child: FilledButton(
                     onPressed: () => openFoods(context, day),
-                    child: Text(t.addFood, maxLines: 1),
+                    child: FitText(t.addFood),
                   ),
                 ),
                 const SizedBox(width: TwSpace.s),
@@ -192,7 +193,7 @@ class _FoodPageState extends State<FoodPage> {
                       macros: macros,
                       onSave: (name, n) => food.quickAdd(day, name, n),
                     ),
-                    child: Text(t.quickAdd, maxLines: 1),
+                    child: FitText(t.quickAdd),
                   ),
                 ),
               ],
@@ -260,7 +261,7 @@ class _FoodPageState extends State<FoodPage> {
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(builder: (_) => const FoodTrendPage()),
               ),
-              child: Text(t.foodAverages),
+              child: Text(t.foodAverages, textAlign: TextAlign.center),
             ),
           ],
         );

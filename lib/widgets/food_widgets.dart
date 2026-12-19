@@ -7,6 +7,7 @@ import '../services/food_repository.dart';
 import '../theme/tw_theme.dart';
 import '../utils/format.dart';
 import '../utils/labels.dart';
+import 'fit_text.dart';
 import 'live_data.dart';
 import 'set_dock.dart';
 
@@ -64,14 +65,12 @@ class TargetRing extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(isKcal ? t.kcal : t.protein, style: text.bodySmall),
-                    FittedBox(
-                      child: Text(
-                        isKcal ? t.whole(now) : '${t.whole(now)} g',
-                        style: text.titleMedium,
-                      ),
+                    FitText(isKcal ? t.kcal : t.protein, style: text.bodySmall),
+                    FitText(
+                      isKcal ? t.whole(now) : '${t.whole(now)} g',
+                      style: text.titleMedium,
                     ),
-                    Text(
+                    FitText(
                       goal == null
                           ? t.setTarget
                           : isKcal

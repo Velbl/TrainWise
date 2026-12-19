@@ -5,6 +5,7 @@ import '../theme/tw_theme.dart';
 import '../data/database.dart';
 import '../utils/app_nav.dart';
 import '../utils/labels.dart';
+import '../widgets/fit_text.dart';
 import '../widgets/live_data.dart';
 import '../widgets/settings_button.dart';
 import '../widgets/sync_button.dart';
@@ -197,10 +198,8 @@ class _NavBar extends StatelessWidget {
                         children: [
                           Icon(icon, color: _color(i)),
                           const SizedBox(height: TwSpace.xs),
-                          Text(
+                          FitText(
                             label,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
                             style: Theme.of(context).textTheme.labelSmall
                                 ?.copyWith(color: _color(i)),
                           ),

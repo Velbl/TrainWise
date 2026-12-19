@@ -4,6 +4,7 @@ import '../l10n/app_localizations.dart';
 import '../models/training.dart';
 import '../theme/tw_theme.dart';
 import '../utils/labels.dart';
+import 'fit_text.dart';
 
 /// Strength | Hypertrophy | Endurance, one tap.
 class TrainingTypePicker extends StatelessWidget {
@@ -30,14 +31,7 @@ class TrainingTypePicker extends StatelessWidget {
         ),
         segments: [
           for (final type in TrainingType.values)
-            ButtonSegment(
-              value: type,
-              label: Text(
-                t.trainingType(type),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
+            ButtonSegment(value: type, label: FitText(t.trainingType(type))),
         ],
         selected: {value},
         onSelectionChanged: (s) => onChanged(s.first),

@@ -2239,6 +2239,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Values of the listed foods: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.'**
   String get foodSource;
+
+  /// No description provided for @getStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'First steps'**
+  String get getStarted;
+
+  /// No description provided for @introTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a protein or kcal target'**
+  String get introTarget;
+
+  /// No description provided for @introInstall.
+  ///
+  /// In en, this message translates to:
+  /// **'Put TrainWise on your home screen'**
+  String get introInstall;
+
+  /// No description provided for @introInstallBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the browser menu and choose “Add to Home screen” or “Install app”. TrainWise then opens like any other app, and the browser is less likely to delete its data.'**
+  String get introInstallBody;
+
+  /// No description provided for @readyRoutines.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready routines'**
+  String get readyRoutines;
+
+  /// No description provided for @readyRoutinesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one to start from. You can change everything in it.'**
+  String get readyRoutinesBody;
 }
 
 class _AppLocalizationsDelegate

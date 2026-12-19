@@ -15,3 +15,7 @@ Future<bool?> requestPersistentStorage() async {
     return false;
   }
 }
+
+/// Whether the app isn't installed and could be put on the home screen.
+bool get runsInBrowserTab =>
+    !web.window.matchMedia('(display-mode: standalone)').matches;

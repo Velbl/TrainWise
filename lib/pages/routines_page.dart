@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../data/database.dart';
+import '../data/routine_templates.dart';
 import '../l10n/app_localizations.dart';
 import '../services/training_repository.dart';
 import '../theme/tw_theme.dart';
@@ -18,6 +19,50 @@ Future<void> startWorkout(BuildContext context, {String? routineId}) async {
     id = await context.training.startWorkout(routineId: routineId);
   });
   if (id != null && context.mounted) await openWorkout(context, id!);
+}
+
+/// Offers ready routines and opens the chosen one, to be changed at once.
+Future<void> chooseTemplate(BuildContext context) async {
+  final t = AppLocalizations.of(context);
+  final text = Theme.of(context).textTheme;
+  final language = context.language;
+  final template = await showModalBottomSheet<RoutineTemplate>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    builder: (sheet) => SafeArea(
+      child: ListView(
+        shrinkWrap: true,
+        padding: const EdgeInsets.symmetric(vertical: TwSpace.m),
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: TwSpace.m),
+            child: Text(t.readyRoutines, style: text.titleLarge),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: TwSpace.m),
+            child: Text(t.readyRoutinesBody, style: text.bodySmall),
+          ),
+          for (final r in routineTemplates)
+            ListTile(
+              title: Text(r.name(language)),
+              subtitle: Text(
+                [for (final e in r.items) language == 'sr' ? e.sr : e.en]
+                    .join(', '),
+              ),
+              trailing: const Icon(Icons.add, color: TwColors.accent),
+              onTap: () => Navigator.pop(sheet, r),
+            ),
+        ],
+      ),
+    ),
+  );
+  if (template == null || !context.mounted) return;
+  String? id;
+  await context.change(() async {
+    id = await context.training.createFromTemplate(template, language);
+  });
+  if (id != null && context.mounted) await openRoutine(context, id!);
 }
 
 /// Train tab: routines to start, and the way to exercises.
@@ -67,12 +112,17 @@ class RoutinesPage extends StatelessWidget {
                 ),
               ),
             const SizedBox(height: TwSpace.s),
-            if (routines.isEmpty)
+            if (routines.isEmpty) ...[
               FilledButton(
                 onPressed: () => _create(context),
                 child: Text(t.newRoutine),
-              )
-            else
+              ),
+              const SizedBox(height: TwSpace.s),
+              OutlinedButton(
+                onPressed: () => chooseTemplate(context),
+                child: Text(t.readyRoutines),
+              ),
+            ] else
               OutlinedButton(
                 onPressed: () => _create(context),
                 child: Text(t.newRoutine),
@@ -85,6 +135,11 @@ class RoutinesPage extends StatelessWidget {
               ),
               const SizedBox(height: TwSpace.s),
             ],
+            if (routines.isNotEmpty)
+              TextButton(
+                onPressed: () => chooseTemplate(context),
+                child: Text(t.readyRoutines),
+              ),
             TextButton(
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(builder: (_) => const ExercisesPage()),

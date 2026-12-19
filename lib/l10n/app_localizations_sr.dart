@@ -1270,4 +1270,24 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get foodSource =>
       'Vrednosti hrane sa liste: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.';
+
+  @override
+  String get getStarted => 'Prvi koraci';
+
+  @override
+  String get introTarget => 'Postavi cilj za proteine ili kcal';
+
+  @override
+  String get introInstall => 'Dodaj TrainWise na početni ekran';
+
+  @override
+  String get introInstallBody =>
+      'Otvori meni pregledača i izaberi „Dodaj na početni ekran“ ili „Instaliraj aplikaciju“. TrainWise se tada otvara kao i svaka druga aplikacija, a manja je šansa da pregledač obriše podatke.';
+
+  @override
+  String get readyRoutines => 'Gotove rutine';
+
+  @override
+  String get readyRoutinesBody =>
+      'Izaberi jednu za početak. Sve u njoj možeš da promeniš.';
 }

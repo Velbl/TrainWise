@@ -1271,4 +1271,24 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get foodSource =>
       'Values of the listed foods: U.S. Department of Agriculture, Agricultural Research Service, FoodData Central.';
+
+  @override
+  String get getStarted => 'First steps';
+
+  @override
+  String get introTarget => 'Set a protein or kcal target';
+
+  @override
+  String get introInstall => 'Put TrainWise on your home screen';
+
+  @override
+  String get introInstallBody =>
+      'Open the browser menu and choose “Add to Home screen” or “Install app”. TrainWise then opens like any other app, and the browser is less likely to delete its data.';
+
+  @override
+  String get readyRoutines => 'Ready routines';
+
+  @override
+  String get readyRoutinesBody =>
+      'Pick one to start from. You can change everything in it.';
 }
