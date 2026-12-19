@@ -5,11 +5,13 @@ import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
 import '../providers/app_state.dart';
+import '../services/progress_repository.dart';
 import '../services/training_repository.dart';
 import '../theme/tw_theme.dart';
 
 extension TrainingContext on BuildContext {
   TrainingRepository get training => read<AppState>().training;
+  ProgressRepository get progress => read<AppState>().progress;
 
   /// Language code for names of exercises.
   String get language => Localizations.localeOf(this).languageCode;
@@ -43,7 +45,8 @@ extension TrainingContext on BuildContext {
 }
 
 /// Shows local training data and loads it again after every change. The old
-/// data stays on screen meanwhile.
+/// data stays on screen meanwhile. While hidden, behind a page or in another
+/// tab, it waits: logging a set must not recalculate every chart.
 class LiveData<T> extends StatefulWidget {
   final Future<T> Function(TrainingRepository) load;
   final Widget Function(BuildContext, T) builder;
@@ -58,12 +61,22 @@ class _LiveDataState<T> extends State<LiveData<T>> {
   (T,)? _data;
   Object? _error;
   bool _loading = false, _again = false;
+  bool _visible = true, _stale = true;
 
   @override
   void initState() {
     super.initState();
-    _changes = context.training.changes.listen((_) => _load());
-    _load();
+    _changes = context.training.changes.listen((_) {
+      _stale = true;
+      if (_visible) _load();
+    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _visible = TickerMode.valuesOf(context).enabled && Visibility.of(context);
+    if (_visible && _stale) _load();
   }
 
   @override
@@ -79,7 +92,7 @@ class _LiveDataState<T> extends State<LiveData<T>> {
     }
     _loading = true;
     do {
-      _again = false;
+      _again = _stale = false;
       try {
         final data = await widget.load(context.training);
         if (!mounted) return;

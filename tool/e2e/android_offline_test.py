@@ -66,18 +66,33 @@ def tap(pattern):
 
 def open_check():
     """Cold start up to the Device check page; returns the record count."""
-    # Right after booting or installing, Android may not launch anything yet.
+    # Right after booting or installing, Android may not launch anything yet,
+    # or keep a window of its own in front. Only the first start has a time.
     end = time.time() + 90
+    ms = None
     while True:
         out = shell('am', 'start', '-W', '-n', f'{PACKAGE}/.MainActivity',
                     check=False)
-        ms = re.search(r'TotalTime: (\d+)', out)
-        if ms and PACKAGE in shell('dumpsys', 'window', 'displays').split(
-                'mCurrentFocus')[-1].split('\n')[0]:
+        ms = ms or re.search(r'LaunchState: COLD.*?TotalTime: (\d+)', out,
+                             re.DOTALL)
+        focus = shell('dumpsys', 'window', 'displays').split(
+            'mCurrentFocus')[-1].split('\n')[0]
+        crash = adb('logcat', '-d', '-b', 'crash')
+        if PACKAGE in crash or 'Application Error' in focus:
+            raise SystemExit(f'TrainWise crashed.\n{crash[-3000:]}')
+        if 'Not Responding' in focus:
+            if PACKAGE in focus:
+                raise SystemExit('TrainWise is not responding.')
+            # A slow emulator's own dialog, mostly System UI after a reboot.
+            for label, x, y in screen():
+                if label == 'Wait':
+                    shell('input', 'tap', str(x), str(y))
+        if ms and f'{PACKAGE}/' in focus:
             break
-        print('      not launched yet:', ' '.join(out.split())[:200], flush=True)
+        print('      not in front yet:', focus.strip(' ='), '|',
+              ' '.join(out.split())[60:200], flush=True)
         if time.time() > end:
-            raise SystemExit('TrainWise does not start.\n' + adb(
+            raise SystemExit(f'TrainWise is not in front.\n{screen()}\n' + adb(
                 'logcat', '-d', '-t', '60', '*:E'))
         time.sleep(2)
     print('      cold start', ms[1], 'ms', flush=True)

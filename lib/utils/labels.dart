@@ -1,7 +1,9 @@
 import '../l10n/app_localizations.dart';
+import '../models/progress.dart';
 import '../models/training.dart';
 import '../utils/strength.dart';
 import 'format.dart';
+import 'progress.dart';
 
 /// Names of fixed choices and values in the user's language.
 extension Labels on AppLocalizations {
@@ -36,6 +38,38 @@ extension Labels on AppLocalizations {
 
   String number(num value) => formatNumber(value, _language);
   String whole(num value) => formatWhole(value, _language);
+
+  /// With at most one decimal, for calculated values.
+  String rounded(num value) => formatNumber(value, _language, decimals: 1);
+
+  /// "+1.5", "−2" or "0".
+  String signed(num value, {int decimals = 1}) {
+    final text = formatNumber(value.abs(), _language, decimals: decimals);
+    if (text == '0') return text;
+    return value > 0 ? '+$text' : '\u2212$text';
+  }
+
+  String metric(BodyMetric m) => switch (m) {
+    BodyMetric.weight => bodyWeight,
+    BodyMetric.bodyFat => bodyFat,
+    BodyMetric.fatMass => fatMass,
+    BodyMetric.muscle => muscleMass,
+    BodyMetric.water => bodyWater,
+    BodyMetric.metabolism => metabolism,
+    BodyMetric.waist => waist,
+    BodyMetric.chest => muscleChest,
+    BodyMetric.arm => arm,
+    BodyMetric.thigh => thigh,
+    BodyMetric.height => height,
+  };
+
+  String weeklyMetric(WeeklyMetric m) => switch (m) {
+    WeeklyMetric.workouts => workoutsMetric,
+    WeeklyMetric.sets => targetSets,
+    WeeklyMetric.reps => repsMetric,
+    WeeklyMetric.volume => volumeMetric,
+    WeeklyMetric.averageKg => averageKg,
+  };
 
   /// "82.5", for bodyweight exercises "+10" or "BW".
   String weight(ExerciseType type, double? kg) {

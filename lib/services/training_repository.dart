@@ -1,12 +1,12 @@
 import 'dart:math';
 
 import 'package:drift/drift.dart';
-import 'package:uuid/uuid.dart';
 
 import '../data/database.dart';
 import '../data/exercise_catalog.dart';
 import '../models/training.dart';
 import '../utils/strength.dart';
+import 'synced_store.dart';
 
 extension ExerciseName on ExerciseRow {
   /// The name in [language], or the only one there is.
@@ -101,18 +101,19 @@ class HistoryEntry {
 /// Exercises, routines and workouts. Every change is stored in one transaction
 /// together with its entry in the outbox, so nothing can miss the backup.
 class TrainingRepository {
-  final TwDatabase _db;
-  final DateTime Function() _clock;
-  final String Function() _newId;
+  final SyncedStore _store;
 
   TrainingRepository(
-    this._db, {
+    TwDatabase db, {
     DateTime Function()? clock,
     String Function()? newId,
-  }) : _clock = clock ?? DateTime.now,
-       _newId = newId ?? const Uuid().v4;
+  }) : _store = SyncedStore(db, clock: clock, newId: newId);
 
-  /// Fires after any change to training data.
+  TwDatabase get _db => _store.db;
+  DateTime _clock() => _store.clock();
+  String _newId() => _store.newId();
+
+  /// Fires after any change to training, body data or goals.
   Stream<void> get changes => _db.tableUpdates(
     TableUpdateQuery.onAllTables([
       _db.exercises,
@@ -121,29 +122,21 @@ class TrainingRepository {
       _db.workouts,
       _db.workoutExercises,
       _db.sets,
+      _db.bodyLog,
+      _db.goals,
     ]),
   );
 
   // --- Writing ------------------------------------------------------------
 
-  /// Later than [old] even when the phone's clock was set back.
-  int _stamp([int old = 0]) => max(_clock().millisecondsSinceEpoch, old + 1);
+  int _stamp([int old = 0]) => _store.stamp(old);
 
   Future<void> _put<T extends Table, D>(
     TableInfo<T, D> table,
     String id,
     Insertable<D> row, {
     bool queue = true,
-  }) async {
-    await _db.upsert(table, row);
-    if (!queue) return;
-    await _db
-        .into(_db.outbox)
-        .insert(
-          OutboxCompanion.insert(entity: table.actualTableName, recordId: id),
-          mode: InsertMode.insertOrReplace,
-        );
-  }
+  }) => _store.put(table, id, row, queue: queue);
 
   Future<void> _putExercise(ExerciseRow r) =>
       _put(_db.exercises, r.id, r.copyWith(updatedAt: _stamp(r.updatedAt)));

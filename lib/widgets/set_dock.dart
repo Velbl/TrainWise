@@ -146,7 +146,7 @@ class SetDock extends StatelessWidget {
                   ),
                 )
               else
-                _Numpad(
+                Numpad(
                   decimals: pad == SetField.kg,
                   onKey: onKey,
                   onClose: () => onPad(null),
@@ -227,12 +227,15 @@ class _Number extends StatelessWidget {
   }
 }
 
-class _Numpad extends StatelessWidget {
+/// The in-app number pad with one big confirm key.
+class Numpad extends StatelessWidget {
   final bool decimals;
   final ValueChanged<String> onKey;
-  final VoidCallback onClose, onLog;
+  final VoidCallback onClose;
+  final VoidCallback? onLog;
   final String logLabel;
-  const _Numpad({
+  const Numpad({
+    super.key,
     required this.decimals,
     required this.onKey,
     required this.onClose,
@@ -329,7 +332,7 @@ class _Numpad extends StatelessWidget {
                     style: text.labelLarge?.copyWith(color: TwColors.bg),
                   ),
                 ),
-                color: TwColors.accent,
+                color: onLog == null ? TwColors.outline : TwColors.accent,
                 height: 52 * 3 + TwSpace.s * 2,
                 onTap: onLog,
               ),

@@ -28,6 +28,10 @@ class TwColors {
   /// Text on a tinted [strength] background.
   static const strengthText = Color(0xFFD9BDEB);
 
+  /// Marks for Strength, Hypertrophy and Endurance, always with a label.
+  /// Checked for contrast on [surface] and for color blindness.
+  static const typeShades = [Color(0xFF8A5FB0), strength, Color(0xFFE3CFF2)];
+
   static const text = Colors.white;
   static const textMuted = Color(0xFF9CA3AF);
   static const textDisabled = Color(0xFF6B7280);

@@ -45,18 +45,6 @@ class AppLocalizationsSr extends AppLocalizations {
   String get soonFood => 'Ovde će biti današnji proteini i kalorije.';
 
   @override
-  String get soonBody => 'Ovde će biti tvoja težina i njen sedmodnevni prosek.';
-
-  @override
-  String get soonGoals => 'Ovde će biti ciljevi za snagu, težinu i redovnost.';
-
-  @override
-  String get soonCharts => 'Ovde će biti trend tvoje ukupne snage.';
-
-  @override
-  String get soonHome => 'Ovde će biti pregled današnjeg dana.';
-
-  @override
   String get loginTaglineA => 'Prati trening. ';
 
   @override
@@ -733,4 +721,332 @@ class AppLocalizationsSr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get today => 'Danas';
+
+  @override
+  String get thisWeek => 'Ova nedelja';
+
+  @override
+  String workoutsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count treninga',
+      few: '$count treninga',
+      one: '$count trening',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String workoutsOf(int done, int target) {
+    return '$done od $target treninga';
+  }
+
+  @override
+  String weekStreak(int count) {
+    return 'Niz nedelja: $count';
+  }
+
+  @override
+  String nextUp(String name) {
+    return 'Sledeće: $name';
+  }
+
+  @override
+  String get strength => 'Snaga';
+
+  @override
+  String get overallStrength => 'Ukupna snaga';
+
+  @override
+  String sinceDate(String date) {
+    return 'od $date';
+  }
+
+  @override
+  String get allExercisesEstimated => 'Sve vežbe, procena';
+
+  @override
+  String get strengthSoon => 'Pojavljuje se posle dve nedelje treninga.';
+
+  @override
+  String get bodyWeight => 'Težina';
+
+  @override
+  String get logWeight => 'Dodaj težinu';
+
+  @override
+  String get weightShort => '+ Težina';
+
+  @override
+  String get sevenDayAverage => 'Prosek 7 dana';
+
+  @override
+  String get average => 'prosek';
+
+  @override
+  String get noWeightTitle => 'Dodaj prvu težinu';
+
+  @override
+  String get noWeightBody => 'Prosek 7 dana ublažava dnevne oscilacije.';
+
+  @override
+  String get nothingInRange => 'Nema podataka za ovaj period';
+
+  @override
+  String inPeriod(String change) {
+    return '$change u ovom periodu';
+  }
+
+  @override
+  String valueBetween(String min, String max) {
+    return 'Unesi vrednost od $min do $max.';
+  }
+
+  @override
+  String get entryDeleted => 'Unos je obrisan';
+
+  @override
+  String get moreMeasurements => 'Još merenja';
+
+  @override
+  String get moreMeasurementsBody => 'Vrednosti sa pametne vage i obimi';
+
+  @override
+  String get addMeasurements => 'Dodaj merenja';
+
+  @override
+  String get fillWhatYouHave => 'Popuni samo ono što je izmereno.';
+
+  @override
+  String get bodyFat => 'Telesna mast';
+
+  @override
+  String get fatMass => 'Masa masti';
+
+  @override
+  String get muscleMass => 'Skeletni mišići';
+
+  @override
+  String get bodyWater => 'Voda u telu';
+
+  @override
+  String get metabolism => 'Bazalni metabolizam';
+
+  @override
+  String get waist => 'Struk';
+
+  @override
+  String get arm => 'Ruka';
+
+  @override
+  String get thigh => 'Butina';
+
+  @override
+  String get height => 'Visina';
+
+  @override
+  String get bmiFromHeight => 'BMI, iz visine i težine';
+
+  @override
+  String get newGoal => 'Novi cilj';
+
+  @override
+  String get editGoal => 'Izmeni cilj';
+
+  @override
+  String get goalDeleted => 'Cilj je obrisan';
+
+  @override
+  String get deleteGoal => 'Obriši cilj';
+
+  @override
+  String get noGoalsTitle => 'Postavi prvi cilj';
+
+  @override
+  String get noGoalsBody =>
+      'Kilaža na vežbi, telesna težina ili broj treninga nedeljno.';
+
+  @override
+  String get goalLift => 'Vežba';
+
+  @override
+  String get goalWeekly => 'Nedeljno';
+
+  @override
+  String goalWeight(String kg) {
+    return 'Težina $kg kg';
+  }
+
+  @override
+  String goalWorkouts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count treninga nedeljno',
+      few: '$count treninga nedeljno',
+      one: '$count trening nedeljno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goalReached => 'Ostvareno';
+
+  @override
+  String nowKg(String kg) {
+    return 'sada $kg kg';
+  }
+
+  @override
+  String repsOf(String done, String target) {
+    return '$done od $target pon.';
+  }
+
+  @override
+  String countOf(String done, String target) {
+    return '$done od $target';
+  }
+
+  @override
+  String oneRepMaxOf(String now, String target) {
+    return 'Procenjeni 1RM $now od $target kg';
+  }
+
+  @override
+  String get noSetsYet => 'Još nema serija za ovaj cilj';
+
+  @override
+  String projection(String date) {
+    return 'Projekcija ovim tempom: $date';
+  }
+
+  @override
+  String targetDay(String date) {
+    return 'Ciljni datum: $date';
+  }
+
+  @override
+  String get targetDateOptional => 'Ciljni datum (opciono)';
+
+  @override
+  String get clearDate => 'Ukloni datum';
+
+  @override
+  String get chooseExercise => 'Izaberi vežbu';
+
+  @override
+  String get noTimeGoals =>
+      'Vežbe na vreme još ne mogu imati cilj. Izaberi drugu.';
+
+  @override
+  String get anyType => 'Bilo koji';
+
+  @override
+  String get goalTypeHelp =>
+      'Snaga i Bilo koji porede procenjeni 1RM. Ostali tipovi i vežbe sa sopstvenom težinom broje najviše ponavljanja sa ovom ili većom kilažom.';
+
+  @override
+  String get targetWeight => 'Ciljna težina (kg)';
+
+  @override
+  String get currentWeight => 'Težina sada (kg)';
+
+  @override
+  String get workoutsPerWeek => 'Treninga nedeljno';
+
+  @override
+  String get kgField => 'Kilaža (kg)';
+
+  @override
+  String get addedKgField => 'Dodato kg (0 ako nema)';
+
+  @override
+  String get repsField => 'Ponavljanja';
+
+  @override
+  String get noChartsTitle => 'Još nema grafikona';
+
+  @override
+  String get noChartsBody => 'Popunjavaju se kako završavaš treninge.';
+
+  @override
+  String rangeMonths(int count) {
+    return '${count}M';
+  }
+
+  @override
+  String get rangeYear => '1G';
+
+  @override
+  String get rangeAll => 'Sve';
+
+  @override
+  String get allExercises => 'Sve vežbe';
+
+  @override
+  String get allTypes => 'Svi tipovi';
+
+  @override
+  String get exercisesBehind => 'Pogledaj po vežbama';
+
+  @override
+  String get strengthHow =>
+      'Prosečna promena procenjenog 1RM tvojih vežbi, iz nedelje u nedelju.';
+
+  @override
+  String get enduranceNoStrength =>
+      'Serije izdržljivosti se ne računaju u procenjenu snagu.';
+
+  @override
+  String get estimatedMax => 'Procenjeni 1RM, najbolja serija dana';
+
+  @override
+  String get mostReps => 'Najviše ponavljanja u seriji';
+
+  @override
+  String get longestSet => 'Najduža serija';
+
+  @override
+  String get perWeek => 'Nedeljno';
+
+  @override
+  String get workoutsMetric => 'Treninzi';
+
+  @override
+  String get repsMetric => 'Ponavljanja';
+
+  @override
+  String get volumeMetric => 'Obim (kg × pon.)';
+
+  @override
+  String get averageKg => 'Prosečna kilaža';
+
+  @override
+  String get trendNote => 'Isprekidana linija: trend bez tekuće nedelje';
+
+  @override
+  String get typeShare => 'Radne serije po tipu treninga';
+
+  @override
+  String get muscleSets => 'Serije po mišićnoj grupi, nedeljni prosek';
+
+  @override
+  String get exerciseChanges => 'Promena po vežbama';
+
+  @override
+  String chartSummary(String first, String last) {
+    return 'Grafikon: od $first do $last';
+  }
+
+  @override
+  String oneRepMaxChange(String first, String last) {
+    return '1RM $first kg, sada $last kg';
+  }
+
+  @override
+  String get trainingTypeLabel => 'Tip treninga';
 }

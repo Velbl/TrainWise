@@ -18,7 +18,7 @@ Docs, kept up to date in the same commit as the change:
 - `docs/google-setup.md`: Google Cloud project, signing key, publishing
 - `DESIGN_SYSTEM.md`: colors, sizes, components
 
-**Status:** phase 2 (training and sync). Build one phase at a time and stop after each, so the owner can try it on a phone. Tabs of later phases show "Coming in phase N".
+**Status:** phase 3 (progress and body). Build one phase at a time and stop after each, so the owner can try it on a phone. Tabs of later phases show "Coming in phase N".
 
 ## Commands
 
@@ -44,22 +44,25 @@ CI (Flutter 3.47.1, same as FinWise) runs format, analyze, tests, the web build,
 ```
 pages / widgets -> AppState -> TrainRepository (session, settings)  -> TwDatabase
                         |     TrainingRepository (training data)         (drift, SQLite)
+                        |     ProgressRepository (body, goals, charts)        |
                         |                                                     |
                         |                                                   Outbox
                         +-> SyncService <-------------------------------------+
                         +-> SheetSetupService -> SheetsGateway -> Google Sheets / Drive
 ```
 
-- **UI rule:** pages read and write only through the repositories and `AppState`. `LiveData` reloads a page's data after every change; `context.change` runs a write and shows an error when it wasn't stored. Nothing in the UI waits for the network, except the first sign-in.
+- **UI rule:** pages read and write only through the repositories and `AppState`. `LiveData` reloads a page's data after every change, but only while the page is visible, so logging a set never recalculates charts; `context.change` runs a write and shows an error when it wasn't stored. Nothing in the UI waits for the network, except the first sign-in.
 - **Start:** `main.dart` opens the database and reads the session. With a session the app opens directly; Google is not contacted. On the web the sign-in plugin itself requests a Google script at start; offline that fails, so `ensureGoogleScript()` runs before every Google call.
 - **Database:** `lib/data/`. Android: SQLite file, WAL, `synchronous = FULL`. Web: SQLite on IndexedDB; drift completes a write only after IndexedDB did. A schema change raises `schemaVersion` with a migration; never drop or recreate a table with user data. If the database can't be opened or isn't lasting, the app stops with a message and deletes nothing.
 - **`web/sqlite3.wasm` and `web/drift_worker.js`** come from the drift release of the same version as in `pubspec.lock`. Update all three together.
 - **Service worker:** `web/sw.js`, completed by `tool/build_web.dart` with a file list and version. A new version takes over only after the app was closed. Flutter's own worker only unregisters itself and isn't shipped.
 - **Writing:** always through `TwDatabase.upsert`. Drift's `insertOnConflictUpdate` skips null values, so a cleared field or an undone deletion would not be stored.
-- **Synced tables** use `SyncColumns`. Every write goes through a `_put...` method of `TrainingRepository`, which raises `updatedAt` and adds the record to `Outbox` in the same transaction. Deleting sets `deletedAt`. Planned sets (not done) aren't queued. A new synced table also goes into `syncTables()`.
+- **Synced tables** use `SyncColumns`. Every write goes through `SyncedStore.put` inside a transaction, which also adds the record to `Outbox`; take `updatedAt` from `stamp()`, so it always rises. Deleting sets `deletedAt`. Planned sets (not done) aren't queued. A new synced table also goes into `syncTables()`.
 - **Sync:** `SyncService` reads the ids in the sheet, then sends a batch as one `batchUpdate` that applies completely or not at all. An outbox row goes only after Google confirmed it, and only if the record wasn't changed meanwhile (`rev`). The latest `updatedAt` wins. A failure only changes the cloud icon.
 - **Google sign-in in the background** never opens a window: `GoogleAuthService.client()` throws `SignInExpired`, and the user reconnects from the cloud icon. On the web that is needed after every reload.
 - **Restore:** signing in with an existing sheet fills the database and saves the session in one transaction.
+- **Calculations** (strength trend, averages, streaks, forecasts, goals) are pure functions in `lib/utils/progress.dart` and `strength.dart`, with tests. They run over all sets ever done: keep them linear, and load only needed columns.
+- **Calendar dates** (`BodyLog.date`, goal dates) are stored as text `yyyy-mm-dd` (`dayKey`), so a time zone change never moves them.
 - **Exercise names:** `exerciseCatalog` holds both languages. Never change an `id`.
 - **First sign-in:** `SheetSetupService.ensureSpreadsheet()` searches Drive, and creates the sheet only after a search that succeeded and found nothing. The sheet is created in one request, so it is never half-made. The session is saved only after that.
 - **Sheet:** addressed only through named ranges from `SheetSchema`.

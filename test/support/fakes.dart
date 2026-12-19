@@ -4,6 +4,7 @@ import 'package:trainwise/data/database.dart';
 import 'package:trainwise/data/open_database.dart';
 import 'package:trainwise/providers/app_state.dart';
 import 'package:trainwise/services/google_auth_service.dart';
+import 'package:trainwise/services/progress_repository.dart';
 import 'package:trainwise/services/sheet_schema.dart';
 import 'package:trainwise/services/sheet_setup_service.dart';
 import 'package:trainwise/services/sheets_gateway.dart';
@@ -157,13 +158,15 @@ AppState appState(
   bool persistent = true,
 }) {
   final google = gateway ?? FakeGateway();
+  final training = TrainingRepository(db);
   return AppState(
     repository: TrainRepository(db),
     storage: StorageInfo('test', isPersistent: persistent),
     signInWithGoogle: signIn ?? () async => 'someone@example.com',
     signOutOfGoogle: signOut ?? () async {},
     setup: SheetSetupService(google),
-    training: TrainingRepository(db),
+    training: training,
+    progress: ProgressRepository(db, training),
     sync: syncService(db, google),
     deviceLanguage: deviceLanguage,
   );
