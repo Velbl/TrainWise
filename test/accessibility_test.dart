@@ -201,7 +201,10 @@ void main() {
         Future<void> filtered(String name, Widget widget, int chip) async {
           navigator.push(MaterialPageRoute<void>(builder: (_) => widget));
           await tester.pumpAndSettle();
-          await tester.tap(find.byType(ChoiceChip).at(chip));
+          final target = find.byType(ChoiceChip).at(chip);
+          await tester.ensureVisible(target);
+          await tester.pumpAndSettle();
+          await tester.tap(target);
           await tester.pumpAndSettle();
           await check(name);
           await back();

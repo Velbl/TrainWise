@@ -89,9 +89,8 @@ class _ExercisesPageState extends State<ExercisesPage> {
               searchKey(a).compareTo(searchKey(b));
           final ownIds = own.map((e) => e.catalogId).toSet();
           List<ExerciseRow> mineIn(MuscleGroup? only) =>
-              own.where((e) => matches(e, only)).toList()..sort(
-                (a, b) => byName(a.name(language), b.name(language)),
-              );
+              own.where((e) => matches(e, only)).toList()
+                ..sort((a, b) => byName(a.name(language), b.name(language)));
           List<CatalogExercise> listIn(MuscleGroup? only) =>
               exerciseCatalog
                   .where(
@@ -163,9 +162,7 @@ class _ExercisesPageState extends State<ExercisesPage> {
                   onTap: () => _open(
                     context.training
                         .newExercise(query, language)
-                        .copyWith(
-                          muscleGroup: category ?? MuscleGroup.chest,
-                        ),
+                        .copyWith(muscleGroup: category ?? MuscleGroup.chest),
                     isNew: true,
                   ),
                 ),
