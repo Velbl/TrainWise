@@ -197,6 +197,19 @@ void main() {
           await back();
         }
 
+        // A category chosen, as the chips and the filtered list must fit too.
+        Future<void> filtered(String name, Widget widget, int chip) async {
+          navigator.push(MaterialPageRoute<void>(builder: (_) => widget));
+          await tester.pumpAndSettle();
+          final target = find.byType(ChoiceChip).at(chip);
+          await tester.ensureVisible(target);
+          await tester.pumpAndSettle();
+          await tester.tap(target);
+          await tester.pumpAndSettle();
+          await check(name);
+          await back();
+        }
+
         Future<void> opened(String name, void Function() open) async {
           open();
           await check(name);
@@ -208,6 +221,8 @@ void main() {
         final meal = (await food.meals()).single;
         await page('add food', FoodsPage(day: now));
         await page('choose food', const FoodsPage());
+        await filtered('add food in a category', FoodsPage(day: now), 2);
+        await filtered('choose food in a category', const FoodsPage(), 2);
         await page('food', FoodEditPage(food: egg));
         await page(
           'new food',
@@ -216,6 +231,7 @@ void main() {
         await page('meal', MealEditPage(meal: meal));
         await page('food averages', const FoodTrendPage());
         await page('exercises', const ExercisesPage());
+        await filtered('exercises in a category', const ExercisesPage(), 1);
         await page('exercise', ExerciseEditPage(exercise: bench));
         await page('rep ranges', const RepRangesPage());
         await page('device check', const DeviceCheckPage());

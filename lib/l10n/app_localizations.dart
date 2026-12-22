@@ -2150,6 +2150,78 @@ abstract class AppLocalizations {
   /// **'From the list'**
   String get builtInFoods;
 
+  /// No description provided for @categoryAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get categoryAll;
+
+  /// No description provided for @searchInCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Search in {category}'**
+  String searchInCategory(String category);
+
+  /// No description provided for @searchInAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Search in all'**
+  String get searchInAll;
+
+  /// No description provided for @foodMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'My meals'**
+  String get foodMeals;
+
+  /// No description provided for @foodMeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Meat'**
+  String get foodMeat;
+
+  /// No description provided for @foodFish.
+  ///
+  /// In en, this message translates to:
+  /// **'Fish'**
+  String get foodFish;
+
+  /// No description provided for @foodEggsDairy.
+  ///
+  /// In en, this message translates to:
+  /// **'Eggs and dairy'**
+  String get foodEggsDairy;
+
+  /// No description provided for @foodGrains.
+  ///
+  /// In en, this message translates to:
+  /// **'Grains'**
+  String get foodGrains;
+
+  /// No description provided for @foodVegetables.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegetables'**
+  String get foodVegetables;
+
+  /// No description provided for @foodFruit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fruit'**
+  String get foodFruit;
+
+  /// No description provided for @foodLegumesNuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Legumes and nuts'**
+  String get foodLegumesNuts;
+
+  /// No description provided for @foodOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get foodOther;
+
   /// No description provided for @archivedFoods.
   ///
   /// In en, this message translates to:
