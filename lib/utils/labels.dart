@@ -1,3 +1,4 @@
+import '../data/food_catalog.dart';
 import '../l10n/app_localizations.dart';
 import '../models/food.dart';
 import '../models/progress.dart';
@@ -14,6 +15,18 @@ extension Labels on AppLocalizations {
     TrainingType.strength => typeStrength,
     TrainingType.hypertrophy => typeHypertrophy,
     TrainingType.endurance => typeEndurance,
+  };
+
+  String foodCategory(FoodCategory c) => switch (c) {
+    FoodCategory.meals => foodMeals,
+    FoodCategory.meat => foodMeat,
+    FoodCategory.fish => foodFish,
+    FoodCategory.eggsDairy => foodEggsDairy,
+    FoodCategory.grains => foodGrains,
+    FoodCategory.vegetables => foodVegetables,
+    FoodCategory.fruit => foodFruit,
+    FoodCategory.legumesNuts => foodLegumesNuts,
+    FoodCategory.other => foodOther,
   };
 
   String muscle(MuscleGroup m) => switch (m) {

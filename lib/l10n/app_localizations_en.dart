@@ -1220,6 +1220,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get builtInFoods => 'From the list';
 
   @override
+  String get categoryAll => 'All';
+
+  @override
+  String searchInCategory(String category) {
+    return 'Search in $category';
+  }
+
+  @override
+  String get searchInAll => 'Search in all';
+
+  @override
+  String get foodMeals => 'My meals';
+
+  @override
+  String get foodMeat => 'Meat';
+
+  @override
+  String get foodFish => 'Fish';
+
+  @override
+  String get foodEggsDairy => 'Eggs and dairy';
+
+  @override
+  String get foodGrains => 'Grains';
+
+  @override
+  String get foodVegetables => 'Vegetables';
+
+  @override
+  String get foodFruit => 'Fruit';
+
+  @override
+  String get foodLegumesNuts => 'Legumes and nuts';
+
+  @override
+  String get foodOther => 'Other';
+
+  @override
   String get archivedFoods => 'Archived';
 
   @override
