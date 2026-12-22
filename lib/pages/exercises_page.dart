@@ -9,6 +9,7 @@ import '../theme/tw_theme.dart';
 import '../utils/format.dart';
 import '../utils/labels.dart';
 import '../widgets/category_chips.dart';
+import '../widgets/exercise_picture.dart';
 import '../widgets/live_data.dart';
 import 'exercise_edit_page.dart';
 
@@ -169,6 +170,7 @@ class _ExercisesPageState extends State<ExercisesPage> {
               if (mine.isNotEmpty) _Header(t.myExercises),
               for (final e in mine)
                 ListTile(
+                  leading: ExercisePictureView(catalogId: e.catalogId),
                   title: Text(e.name(language)),
                   subtitle: Text(t.muscle(e.muscleGroup)),
                   trailing: widget.picking
@@ -188,6 +190,7 @@ class _ExercisesPageState extends State<ExercisesPage> {
               if (list.isNotEmpty) _Header(t.builtInExercises),
               for (final c in list)
                 ListTile(
+                  leading: ExercisePictureView(catalogId: c.id),
                   title: Text(language == 'sr' ? c.sr : c.en),
                   subtitle: Text(t.muscle(c.muscle)),
                   trailing: widget.picking

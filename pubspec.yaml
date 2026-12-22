@@ -4,7 +4,7 @@ publish_to: 'none'
 
 # Keep in step with lib/app_version.dart (a test checks it). Bump the build
 # number after + on every install.
-version: 0.5.0+5
+version: 0.5.0+6
 
 environment:
   sdk: ^3.13.1
@@ -42,6 +42,7 @@ flutter:
   assets:
     - images/t_logo.png
     - assets/foods.csv
+    - assets/exercises/
 
   # Bundled so the web app needs no font download to start offline.
   fonts:

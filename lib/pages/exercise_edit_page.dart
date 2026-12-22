@@ -2,12 +2,15 @@ import 'package:drift/drift.dart' show Value;
 import 'package:flutter/material.dart';
 
 import '../data/database.dart';
+import '../data/exercise_pictures.dart';
 import '../l10n/app_localizations.dart';
 import '../models/training.dart';
+import '../services/training_repository.dart';
 import '../theme/tw_theme.dart';
 import '../utils/format.dart';
 import '../utils/labels.dart';
 import '../widgets/choices.dart';
+import '../widgets/exercise_picture.dart';
 import '../widgets/live_data.dart';
 
 /// Creates or changes one exercise. Returns the saved row.
@@ -115,6 +118,15 @@ class _ExerciseEditPageState extends State<ExerciseEditPage> {
         child: ListView(
           padding: const EdgeInsets.all(TwSpace.m),
           children: [
+            if (ExercisePicture.of(_e.catalogId) case final picture?) ...[
+              _PictureHeader(
+                picture: picture,
+                catalogId: _e.catalogId,
+                description: t.exercisePictureOf(_e.name(context.language)),
+                credit: t.pictureCredit(picture.author, picture.license),
+              ),
+              gap,
+            ],
             for (final field
                 in context.language == 'sr' ? names.reversed : names) ...[
               field,
@@ -185,4 +197,35 @@ class _ExerciseEditPageState extends State<ExerciseEditPage> {
       ),
     );
   }
+}
+
+/// The larger picture with its credit, as the licenses require.
+class _PictureHeader extends StatelessWidget {
+  final ExercisePicture picture;
+  final String? catalogId;
+  final String description;
+  final String credit;
+  const _PictureHeader({
+    required this.picture,
+    required this.catalogId,
+    required this.description,
+    required this.credit,
+  });
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      ExercisePictureView(
+        catalogId: catalogId,
+        size: 280,
+        description: description,
+      ),
+      const SizedBox(height: TwSpace.s),
+      Text(
+        credit,
+        textAlign: TextAlign.center,
+        style: Theme.of(context).textTheme.bodySmall,
+      ),
+    ],
+  );
 }

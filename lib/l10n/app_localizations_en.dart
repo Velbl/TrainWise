@@ -366,6 +366,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String exercisePictureOf(String name) {
+    return 'Picture of $name';
+  }
+
+  @override
+  String pictureCredit(String author, String license) {
+    return 'Picture: $author, $license, via wger.de. Resized.';
+  }
+
+  @override
   String get newExercise => 'New exercise';
 
   @override

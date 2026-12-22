@@ -105,6 +105,8 @@
   "builtInExercises": "Sa spiska",
   "archivedExercises": "Arhivirane",
   "createExercise": "Napravi „{name}“",
+  "exercisePictureOf": "Slika vežbe „{name}“",
+  "pictureCredit": "Slika: {author}, {license}, preko wger.de. Smanjena.",
   "newExercise": "Nova vežba",
   "editExercise": "Izmeni vežbu",
   "nameEnglish": "Naziv na engleskom",
