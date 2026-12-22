@@ -728,6 +728,18 @@ abstract class AppLocalizations {
   /// **'Create \"{name}\"'**
   String createExercise(String name);
 
+  /// No description provided for @exercisePictureOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture of {name}'**
+  String exercisePictureOf(String name);
+
+  /// No description provided for @pictureCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture: {author}, {license}, via wger.de. Resized.'**
+  String pictureCredit(String author, String license);
+
   /// No description provided for @newExercise.
   ///
   /// In en, this message translates to:

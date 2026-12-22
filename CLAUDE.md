@@ -15,6 +15,7 @@ Docs, kept up to date in the same commit as the change:
 - `docs/REQUIREMENTS.md`: product, decisions and phases
 - `docs/sheet-schema.md`: the spreadsheet (describes `sheet_schema.dart`)
 - `docs/template-changelog.md`: versions of the generated sheet
+- `docs/picture-credits.md`: author and license of every built-in exercise picture
 - `docs/google-setup.md`: Google Cloud project, signing key, publishing
 - `DESIGN_SYSTEM.md`: colors, sizes, components
 
@@ -64,6 +65,7 @@ pages / widgets -> AppState -> TrainRepository (session, settings)  -> TwDatabas
 - **Restore:** signing in with an existing sheet fills the database and saves the session in one transaction.
 - **Calculations** (strength trend, averages, streaks, forecasts, goals) are pure functions in `lib/utils/progress.dart` and `strength.dart`, with tests. They run over all sets ever done: keep them linear, and load only needed columns.
 - **Calendar dates** (`BodyLog.date`, goal dates) are stored as text `yyyy-mm-dd` (`dayKey`), so a time zone change never moves them.
+- **Exercise pictures:** `lib/data/exercise_pictures.dart` maps a catalog id to a bundled WebP in `assets/exercises/` (wger, CC BY-SA). Shown through `ExercisePictureView`; the credit is shown on the exercise and listed in `docs/picture-credits.md`. Check every new picture by eye; skip AI-generated ones, watermarked ones and ones without a named author. Never fetch pictures at run time.
 - **Exercise names:** `exerciseCatalog` holds both languages. Never change an `id`.
 - **Built-in foods:** `assets/foods.csv`, per 100 g, names in both languages. Never change an `fdc_id`. Logging one copies it to the user's foods.
 - **Food log:** every entry keeps its own numbers, so changing a food never changes past days. Null means not known, not zero. Averages count only logged days and say how many.
