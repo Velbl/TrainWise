@@ -5,6 +5,7 @@ import '../data/database.dart';
 import '../data/exercise_pictures.dart';
 import '../l10n/app_localizations.dart';
 import '../models/training.dart';
+import '../services/training_repository.dart';
 import '../theme/tw_theme.dart';
 import '../utils/format.dart';
 import '../utils/labels.dart';
@@ -121,9 +122,7 @@ class _ExerciseEditPageState extends State<ExerciseEditPage> {
               _PictureHeader(
                 picture: picture,
                 catalogId: _e.catalogId,
-                description: t.exercisePictureOf(
-                  _e.name(context.language),
-                ),
+                description: t.exercisePictureOf(_e.name(context.language)),
                 credit: t.pictureCredit(picture.author, picture.license),
               ),
               gap,

@@ -49,10 +49,8 @@ class ExercisePictureView extends StatelessWidget {
                     .round(),
                 gaplessPlayback: true,
                 excludeFromSemantics: true,
-                errorBuilder: (_, _, _) => const Icon(
-                  Icons.fitness_center,
-                  color: TwColors.textMuted,
-                ),
+                errorBuilder: (_, _, _) =>
+                    const Icon(Icons.fitness_center, color: TwColors.textMuted),
               ),
             ),
           );
