@@ -1219,6 +1219,44 @@ class AppLocalizationsSr extends AppLocalizations {
   String get builtInFoods => 'Sa liste';
 
   @override
+  String get categoryAll => 'Sve';
+
+  @override
+  String searchInCategory(String category) {
+    return 'Traži: $category';
+  }
+
+  @override
+  String get searchInAll => 'Traži u svemu';
+
+  @override
+  String get foodMeals => 'Moji obroci';
+
+  @override
+  String get foodMeat => 'Meso';
+
+  @override
+  String get foodFish => 'Riba';
+
+  @override
+  String get foodEggsDairy => 'Jaja i mlečno';
+
+  @override
+  String get foodGrains => 'Žitarice';
+
+  @override
+  String get foodVegetables => 'Povrće';
+
+  @override
+  String get foodFruit => 'Voće';
+
+  @override
+  String get foodLegumesNuts => 'Mahunarke i orašasto';
+
+  @override
+  String get foodOther => 'Ostalo';
+
+  @override
   String get archivedFoods => 'Arhivirana hrana';
 
   @override

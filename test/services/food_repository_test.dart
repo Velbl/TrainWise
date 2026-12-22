@@ -36,6 +36,22 @@ void main() {
   Future<FoodView> add(String en, [FoodState? state]) =>
       repo.addFromCatalog(builtIn(en, state), 'en');
 
+  test('built-in foods get their category from foods.csv', () {
+    expect(builtIn('Egg, boiled').category, FoodCategory.eggsDairy);
+    expect(builtIn('Chicken breast, no skin').category, FoodCategory.meat);
+    expect(FoodCategory.fromGroup('nuts'), FoodCategory.legumesNuts);
+    expect(FoodCategory.fromGroup('legumes'), FoodCategory.legumesNuts);
+    expect(FoodCategory.fromGroup('fats'), FoodCategory.other);
+    expect(FoodCategory.fromGroup('sweets'), FoodCategory.other);
+    expect(FoodCategory.fromGroup(null), FoodCategory.other);
+    // Only the built-in "meals" category has no foods in the file.
+    final used = catalog.map((c) => c.category).toSet();
+    expect(
+      used,
+      containsAll(FoodCategory.values.toSet()..remove(FoodCategory.meals)),
+    );
+  });
+
   test('the built-in list is complete and plausible', () {
     expect(catalog, hasLength(158));
     expect({for (final c in catalog) c.fdcId}, hasLength(catalog.length));

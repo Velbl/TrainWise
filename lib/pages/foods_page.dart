@@ -11,6 +11,7 @@ import '../services/food_repository.dart';
 import '../theme/tw_theme.dart';
 import '../utils/format.dart';
 import '../utils/labels.dart';
+import '../widgets/category_chips.dart';
 import '../widgets/food_widgets.dart';
 import '../widgets/live_data.dart';
 
@@ -170,6 +171,9 @@ class FoodsPage extends StatefulWidget {
 class _FoodsPageState extends State<FoodsPage> {
   final _search = TextEditingController();
 
+  /// Narrows the lists; null shows all.
+  FoodCategory? _category;
+
   @override
   void dispose() {
     _search.dispose();
@@ -234,30 +238,50 @@ class _FoodsPageState extends State<FoodsPage> {
         builder: (context, data) {
           final (choices, archived, catalog) = data;
           final query = _search.text.trim();
+          final category = _category;
+          FoodCategory categoryOf(Object c) => switch (c) {
+            MealView() => FoodCategory.meals,
+            final FoodView f => f.catalog?.category ?? FoodCategory.other,
+            _ => FoodCategory.other,
+          };
           bool matches(Object c) => switch (c) {
             final FoodView f => f.matches(query),
             final MealView m => matchesSearch(m.row.name, query),
             _ => false,
           };
-          final mine = [
-            for (final c in choices)
-              if ((day != null || c is FoodView) &&
-                  (query.isEmpty || matches(c)))
-                c,
-          ];
           final own = {
             for (final c in choices)
               if (c is FoodView) c.row.fdcId,
           };
-          final builtIn = [
-            for (final c in catalog)
-              if (!own.contains(c.fdcId) && (query.isEmpty || c.matches(query)))
+          List<Object> mineIn(FoodCategory? only) => [
+            for (final c in choices)
+              if ((day != null || c is FoodView) &&
+                  (only == null || categoryOf(c) == only) &&
+                  (query.isEmpty || matches(c)))
                 c,
           ];
+          List<CatalogFood> builtInIn(FoodCategory? only) => [
+            for (final c in catalog)
+              if (!own.contains(c.fdcId) &&
+                  (only == null || c.category == only) &&
+                  (query.isEmpty || c.matches(query)))
+                c,
+          ];
+          final mine = mineIn(category);
+          final builtIn = builtInIn(category);
           final hidden = [
             for (final f in archived)
-              if (query.isEmpty || f.matches(query)) f,
+              if ((category == null || categoryOf(f) == category) &&
+                  (query.isEmpty || f.matches(query)))
+                f,
           ];
+          // Nothing here, but the search finds something in other categories.
+          final elsewhere =
+              category != null &&
+              query.isNotEmpty &&
+              mine.isEmpty &&
+              builtIn.isEmpty &&
+              (mineIn(null).isNotEmpty || builtInIn(null).isNotEmpty);
           return ListView(
             padding: const EdgeInsets.all(12),
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -266,7 +290,9 @@ class _FoodsPageState extends State<FoodsPage> {
                 controller: _search,
                 textCapitalization: TextCapitalization.sentences,
                 decoration: InputDecoration(
-                  hintText: t.searchExercises,
+                  hintText: category == null
+                      ? t.searchExercises
+                      : t.searchInCategory(t.foodCategory(category)),
                   prefixIcon: const Icon(Icons.search),
                   suffixIcon: query.isEmpty
                       ? null
@@ -277,6 +303,17 @@ class _FoodsPageState extends State<FoodsPage> {
                 ),
                 onChanged: (_) => setState(() {}),
               ),
+              CategoryChips<FoodCategory>(
+                categories: [
+                  for (final c in FoodCategory.values)
+                    if (day != null || c != FoodCategory.meals) c,
+                ],
+                selected: category,
+                label: t.foodCategory,
+                onChanged: (c) => setState(() => _category = c),
+              ),
+              if (elsewhere)
+                SearchInAll(onTap: () => setState(() => _category = null)),
               ListTile(
                 leading: const Icon(Icons.add, color: TwColors.accent),
                 title: Text(

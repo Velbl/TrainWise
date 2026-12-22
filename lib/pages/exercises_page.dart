@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import '../data/database.dart';
 import '../data/exercise_catalog.dart';
 import '../l10n/app_localizations.dart';
+import '../models/training.dart';
 import '../services/training_repository.dart';
 import '../theme/tw_theme.dart';
 import '../utils/format.dart';
 import '../utils/labels.dart';
+import '../widgets/category_chips.dart';
 import '../widgets/live_data.dart';
 import 'exercise_edit_page.dart';
 
@@ -30,6 +32,9 @@ class ExercisesPage extends StatefulWidget {
 
 class _ExercisesPageState extends State<ExercisesPage> {
   final _search = TextEditingController();
+
+  /// Narrows the lists; null shows all.
+  MuscleGroup? _category;
 
   @override
   void dispose() {
@@ -69,25 +74,30 @@ class _ExercisesPageState extends State<ExercisesPage> {
         builder: (context, data) {
           final (own, archived) = data;
           final query = _search.text.trim();
-          bool matches(ExerciseRow e) =>
-              query.isEmpty ||
-              [
-                e.nameEn,
-                e.nameSr,
-              ].nonNulls.any((n) => matchesSearch(n, query)) ||
-              exerciseCatalog.any(
-                (c) => c.id == e.catalogId && c.matches(query),
-              );
+          final category = _category;
+          bool matches(ExerciseRow e, MuscleGroup? only) =>
+              (only == null || e.muscleGroup == only) &&
+              (query.isEmpty ||
+                  [
+                    e.nameEn,
+                    e.nameSr,
+                  ].nonNulls.any((n) => matchesSearch(n, query)) ||
+                  exerciseCatalog.any(
+                    (c) => c.id == e.catalogId && c.matches(query),
+                  ));
           int byName(String a, String b) =>
               searchKey(a).compareTo(searchKey(b));
-          final mine = own.where(matches).toList()
-            ..sort((a, b) => byName(a.name(language), b.name(language)));
           final ownIds = own.map((e) => e.catalogId).toSet();
-          final list =
+          List<ExerciseRow> mineIn(MuscleGroup? only) =>
+              own.where((e) => matches(e, only)).toList()..sort(
+                (a, b) => byName(a.name(language), b.name(language)),
+              );
+          List<CatalogExercise> listIn(MuscleGroup? only) =>
               exerciseCatalog
                   .where(
                     (c) =>
                         !ownIds.contains(c.id) &&
+                        (only == null || c.muscle == only) &&
                         (query.isEmpty || c.matches(query)),
                   )
                   .toList()
@@ -96,7 +106,16 @@ class _ExercisesPageState extends State<ExercisesPage> {
                       ? byName(a.sr, b.sr)
                       : byName(a.en, b.en),
                 );
-          final hidden = archived.where(matches).toList();
+          final mine = mineIn(category);
+          final list = listIn(category);
+          // Nothing here, but the search finds something in other categories.
+          final elsewhere =
+              category != null &&
+              query.isNotEmpty &&
+              mine.isEmpty &&
+              list.isEmpty &&
+              (mineIn(null).isNotEmpty || listIn(null).isNotEmpty);
+          final hidden = archived.where((e) => matches(e, category)).toList();
           final known =
               CatalogExercise.byName(query) != null ||
               own.any(
@@ -113,7 +132,9 @@ class _ExercisesPageState extends State<ExercisesPage> {
                 controller: _search,
                 textCapitalization: TextCapitalization.sentences,
                 decoration: InputDecoration(
-                  hintText: t.searchExercises,
+                  hintText: category == null
+                      ? t.searchExercises
+                      : t.searchInCategory(t.muscle(category)),
                   prefixIcon: const Icon(Icons.search),
                   suffixIcon: query.isEmpty
                       ? null
@@ -124,6 +145,14 @@ class _ExercisesPageState extends State<ExercisesPage> {
                 ),
                 onChanged: (_) => setState(() {}),
               ),
+              CategoryChips<MuscleGroup>(
+                categories: MuscleGroup.values,
+                selected: category,
+                label: t.muscle,
+                onChanged: (c) => setState(() => _category = c),
+              ),
+              if (elsewhere)
+                SearchInAll(onTap: () => setState(() => _category = null)),
               if (!known)
                 ListTile(
                   leading: const Icon(Icons.add, color: TwColors.accent),
@@ -132,7 +161,11 @@ class _ExercisesPageState extends State<ExercisesPage> {
                     style: const TextStyle(color: TwColors.accent),
                   ),
                   onTap: () => _open(
-                    context.training.newExercise(query, language),
+                    context.training
+                        .newExercise(query, language)
+                        .copyWith(
+                          muscleGroup: category ?? MuscleGroup.chest,
+                        ),
                     isNew: true,
                   ),
                 ),

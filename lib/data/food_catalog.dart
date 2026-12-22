@@ -3,12 +3,39 @@ import 'package:flutter/services.dart' show rootBundle;
 import '../models/food.dart';
 import '../utils/format.dart';
 
+/// What the food list can be narrowed to. Not stored: built-in foods get it
+/// from `foods.csv`, everything else is [other].
+enum FoodCategory {
+  meals,
+  meat,
+  fish,
+  eggsDairy,
+  grains,
+  vegetables,
+  fruit,
+  legumesNuts,
+  other;
+
+  /// From the `group` column of `foods.csv`.
+  static FoodCategory fromGroup(String? group) => switch (group) {
+    'meat' => meat,
+    'fish' => fish,
+    'eggs' || 'dairy' => eggsDairy,
+    'grains' => grains,
+    'vegetables' => vegetables,
+    'fruit' => fruit,
+    'legumes' || 'nuts' => legumesNuts,
+    _ => other,
+  };
+}
+
 /// A plain food from the built-in list, per 100 g.
 class CatalogFood {
   /// Identifies the food in USDA FoodData Central; stored with the user's food.
   final int fdcId;
   final String en, sr;
   final FoodState state;
+  final FoodCategory category;
   final Nutrition per100;
   final double usualGrams;
   final double? pieceGrams;
@@ -17,6 +44,7 @@ class CatalogFood {
     required this.en,
     required this.sr,
     required this.state,
+    this.category = FoodCategory.other,
     required this.per100,
     required this.usualGrams,
     this.pieceGrams,
@@ -51,6 +79,7 @@ List<CatalogFood> parseFoodCatalog(String csv) {
             'cooked' => FoodState.cooked,
             _ => FoodState.ready,
           },
+          category: FoodCategory.fromGroup(row['group']),
           per100: Nutrition(
             protein: number('protein_100g'),
             kcal: number('kcal_100g'),

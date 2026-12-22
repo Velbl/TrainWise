@@ -57,6 +57,7 @@ It must look like FinWise's sibling: same publisher, same design language, same 
 ### 3.2 Food (MVP)
 
 - **Built-in plain foods:** `assets/foods.csv` ships with the app and works offline: generic foods only (chicken breast, wings, eggs, rice), no brands. Search covers both languages. Using one adds it to "My foods", where its values can be edited.
+- **Categories in the lists:** "Add exercise" and "Add food" have a row of chips under the search field (exercises: the 12 muscle groups; foods: my meals, meat, fish, eggs and dairy, grains, vegetables, fruit, legumes and nuts, other). One at a time, search works within it, "Search in all" shows when only other categories match. Nothing is stored: foods take the category from `foods.csv` (own foods from the built-in food they came from, otherwise "Other"). A stored category for own foods (new column, sheet upgrade) is not built yet.
 - **Raw or cooked:** always shown next to the name, because the same food differs a lot (100 g of raw rice has almost three times the kcal of cooked).
 - **My foods:** name, base amount and unit (100 g, 100 ml or 1 piece), protein and kcal per base amount, and a usual portion (e.g. 150 g). Carbs and fat exist in the data model but stay hidden until enabled in settings.
 - **Logging:** tap a food = its usual portion today; long press = type another amount in g, ml or pieces. Foods are sorted by recent and frequent use.
