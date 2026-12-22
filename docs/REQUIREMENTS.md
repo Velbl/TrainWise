@@ -93,6 +93,10 @@ It must look like FinWise's sibling: same publisher, same design language, same 
 - Endurance sets count in reps, sets and volume but not in estimated strength, where light sets with many reps would mislead.
 - Show a forecast date only with enough data, and label it as a projection.
 
+### 3.4a Exercise pictures (issue #7, step 1)
+
+31 built-in exercises show a picture from wger (CC BY-SA, one style of line drawing, about 330 KB in total). It is small in the list and larger on the exercise, with author and license. Exercises without a picture show a plain icon. Pictures are bundled, so they work offline. Decided: one picture per exercise, and no mixing of styles: exercises without a matching drawing stay without a picture. Not done yet: own photos (stored on the device, not in the backup) and backing them up to Drive.
+
 ### 3.5 Later, not in the MVP
 
 Open Food Facts search and barcode, supersets, progression suggestions, programs over several weeks, plate calculator, calories burned and daily surplus/deficit, progress photos (on the device only, never in the sheet), CSV export, Health Connect / Apple Health, sharing routines.
