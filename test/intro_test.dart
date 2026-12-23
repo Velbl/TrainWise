@@ -10,6 +10,7 @@ import 'package:trainwise/data/routine_templates.dart';
 import 'package:trainwise/services/train_repository.dart';
 import 'package:trainwise/services/training_repository.dart';
 import 'package:trainwise/theme/tw_theme.dart';
+import 'package:trainwise/pages/tour_page.dart';
 import 'package:trainwise/widgets/get_started_card.dart';
 
 import 'support/fakes.dart';
@@ -90,6 +91,40 @@ void main() {
     expect(find.text('Plan your first routine'), findsOneWidget);
     await TrainRepository(db).clearAccountData();
     expect(await TrainRepository(db).introClosed(), isFalse);
+  });
+
+  testWidgets('the tour opens once on first start and can be shown again', (
+    tester,
+  ) async {
+    tester.view
+      ..physicalSize = const Size(360, 640)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final state = appState(db, tour: true);
+    await state.load();
+    await tester.pumpWidget(TrainWiseApp(key: UniqueKey(), state: state));
+    await tester.pumpAndSettle();
+    expect(find.byType(TourPage), findsOneWidget);
+    expect(find.text('Train fast'), findsOneWidget);
+    for (var i = 0; i < 4; i++) {
+      await tap(tester, find.text('Next'));
+    }
+    expect(find.text('Progress and backup'), findsOneWidget);
+    await tap(tester, find.text('Get started'));
+    expect(find.byType(TourPage), findsNothing);
+    expect(await TrainRepository(db).tourSeen(), isTrue);
+
+    // Not again at the next start, but from the settings menu.
+    final again = appState(db, tour: true);
+    await again.load();
+    await tester.pumpWidget(TrainWiseApp(key: UniqueKey(), state: again));
+    await tester.pumpAndSettle();
+    expect(find.byType(TourPage), findsNothing);
+    await tap(tester, find.byTooltip('Settings'));
+    await tap(tester, find.text('Show intro'));
+    expect(find.byType(TourPage), findsOneWidget);
+    await tap(tester, find.text('Skip'));
+    expect(find.byType(TourPage), findsNothing);
   });
 
   test('ready routines use known exercises and keep existing ones', () async {

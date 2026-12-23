@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
+import '../providers/app_state.dart';
 import '../theme/tw_theme.dart';
 import '../data/database.dart';
 import '../utils/app_nav.dart';
@@ -17,6 +19,7 @@ import 'history_page.dart';
 import 'home_page.dart';
 import 'routines_page.dart';
 import 'segmented_domain_page.dart';
+import 'tour_page.dart';
 import 'workout_page.dart';
 
 /// The shell: five tabs with Home in the middle, as in FinWise. All tabs stay
@@ -40,6 +43,9 @@ class _MainNavigationState extends State<MainNavigation> {
     super.initState();
     AppNav.register(_goTo);
     _resumeAfterStart();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _showTourOnce();
+    });
   }
 
   @override
@@ -55,6 +61,13 @@ class _MainNavigationState extends State<MainNavigation> {
   Future<void> _resumeAfterStart() async {
     final active = await context.training.activeWorkout();
     if (active != null && mounted) await openWorkout(context, active.id);
+  }
+
+  /// The first time Home opens, the feature tour is shown once.
+  Future<void> _showTourOnce() async {
+    final app = context.read<AppState>();
+    if (!app.tourDue) return;
+    await openTour(context);
   }
 
   void _goTo(int tab, int? segment) {

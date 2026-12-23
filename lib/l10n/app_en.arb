@@ -441,5 +441,20 @@
   "introInstall": "Put TrainWise on your home screen",
   "introInstallBody": "Open the browser menu and choose “Add to Home screen” or “Install app”. TrainWise then opens like any other app, and the browser is less likely to delete its data.",
   "readyRoutines": "Ready routines",
-  "readyRoutinesBody": "Pick one to start from. You can change everything in it."
+  "readyRoutinesBody": "Pick one to start from. You can change everything in it.",
+  "showTour": "Show intro",
+  "tourNext": "Next",
+  "tourStart": "Get started",
+  "tourPage": "Page {current} of {total}",
+  "@tourPage": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "tourTrainTitle": "Train fast",
+  "tourTrainBody": "Build routines, log each set in a few taps with the number pad, and let the rest timer count for you.",
+  "tourExercisesTitle": "Exercises",
+  "tourExercisesBody": "A library with pictures for every move, and your own exercises when something is missing.",
+  "tourFoodTitle": "Food",
+  "tourFoodBody": "Built-in foods, your own meals and quick add. Protein and kcal rings show how far you are today.",
+  "tourBodyTitle": "Body and goals",
+  "tourBodyBody": "Log weight and measurements, set goals and see a forecast of when you will reach them.",
+  "tourProgressTitle": "Progress and backup",
+  "tourProgressBody": "Charts and a strength trend. Everything is saved on this device first, works offline and is backed up to a Google Sheet in your Drive."
 }

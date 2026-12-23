@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:drift/drift.dart' show Value, driftRuntimeOptions;
@@ -19,6 +20,7 @@ import 'package:trainwise/pages/login_page.dart';
 import 'package:trainwise/pages/main_navigation.dart';
 import 'package:trainwise/pages/routine_edit_page.dart';
 import 'package:trainwise/pages/routines_page.dart';
+import 'package:trainwise/pages/tour_page.dart';
 import 'package:trainwise/pages/workout_page.dart';
 import 'package:trainwise/services/food_repository.dart';
 import 'package:trainwise/services/progress_repository.dart';
@@ -118,6 +120,19 @@ void main() {
         for (final (name, tab, segment) in tabs) {
           AppNav.goTo(tab, segment);
           await check('empty $name');
+        }
+        final rootNavigator = tester.state<NavigatorState>(
+          find.byType(Navigator),
+        );
+        unawaited(
+          rootNavigator.push(
+            MaterialPageRoute<void>(builder: (_) => const TourPage()),
+          ),
+        );
+        await check('tour');
+        for (var i = 0; i < 4; i++) {
+          await tester.tap(find.byType(FilledButton));
+          await check('tour ${i + 2}');
         }
         await tester.pumpWidget(const SizedBox());
         await tester.pumpAndSettle();

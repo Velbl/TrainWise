@@ -1339,4 +1339,53 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get readyRoutinesBody =>
       'Pick one to start from. You can change everything in it.';
+
+  @override
+  String get showTour => 'Show intro';
+
+  @override
+  String get tourNext => 'Next';
+
+  @override
+  String get tourStart => 'Get started';
+
+  @override
+  String tourPage(int current, int total) {
+    return 'Page $current of $total';
+  }
+
+  @override
+  String get tourTrainTitle => 'Train fast';
+
+  @override
+  String get tourTrainBody =>
+      'Build routines, log each set in a few taps with the number pad, and let the rest timer count for you.';
+
+  @override
+  String get tourExercisesTitle => 'Exercises';
+
+  @override
+  String get tourExercisesBody =>
+      'A library with pictures for every move, and your own exercises when something is missing.';
+
+  @override
+  String get tourFoodTitle => 'Food';
+
+  @override
+  String get tourFoodBody =>
+      'Built-in foods, your own meals and quick add. Protein and kcal rings show how far you are today.';
+
+  @override
+  String get tourBodyTitle => 'Body and goals';
+
+  @override
+  String get tourBodyBody =>
+      'Log weight and measurements, set goals and see a forecast of when you will reach them.';
+
+  @override
+  String get tourProgressTitle => 'Progress and backup';
+
+  @override
+  String get tourProgressBody =>
+      'Charts and a strength trend. Everything is saved on this device first, works offline and is backed up to a Google Sheet in your Drive.';
 }

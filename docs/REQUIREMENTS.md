@@ -102,6 +102,10 @@ It must look like FinWise's sibling: same publisher, same design language, same 
 
 Open Food Facts search and barcode, supersets, progression suggestions, programs over several weeks, plate calculator, calories burned and daily surplus/deficit, progress photos (on the device only, never in the sheet), CSV export, Health Connect / Apple Health, sharing routines.
 
+### 3.6 Intro tour
+
+Five swipeable pages (train, exercises, food, body and goals, progress and backup) open once on the first start of Home after sign-in, and again from Settings, "Show intro". No data, no network. Whether it was seen is stored locally (`intro.tour`) and reset on sign-out. It is separate from the first-steps card.
+
 ## 4. Screens [decided]
 
 Five tabs with Home in the middle, as in FinWise:

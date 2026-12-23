@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../l10n/app_localizations.dart';
 import '../pages/device_check_page.dart';
 import '../pages/routine_edit_page.dart';
+import '../pages/tour_page.dart';
 import '../providers/app_state.dart';
 import '../theme/tw_theme.dart';
 
@@ -65,6 +66,7 @@ class SettingsButton extends StatelessWidget {
             ),
             child: Text(t.repRanges),
           ),
+        PopupMenuItem(value: () => openTour(context), child: Text(t.showTour)),
         PopupMenuItem(
           value: () => openDeviceCheck(context),
           child: Text(t.deviceCheck),

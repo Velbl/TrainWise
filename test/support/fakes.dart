@@ -157,6 +157,7 @@ AppState appState(
   Future<void> Function()? signOut,
   String deviceLanguage = 'en',
   bool persistent = true,
+  bool tour = false,
 }) {
   final google = gateway ?? FakeGateway();
   final training = TrainingRepository(db);
@@ -171,5 +172,6 @@ AppState appState(
     food: FoodRepository(db),
     sync: syncService(db, google),
     deviceLanguage: deviceLanguage,
+    tourOnFirstOpen: tour,
   );
 }
