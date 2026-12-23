@@ -2359,6 +2359,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick one to start from. You can change everything in it.'**
   String get readyRoutinesBody;
+
+  /// No description provided for @showTour.
+  ///
+  /// In en, this message translates to:
+  /// **'Show intro'**
+  String get showTour;
+
+  /// No description provided for @tourNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get tourNext;
+
+  /// No description provided for @tourStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get tourStart;
+
+  /// No description provided for @tourPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {current} of {total}'**
+  String tourPage(int current, int total);
+
+  /// No description provided for @tourTrainTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Train fast'**
+  String get tourTrainTitle;
+
+  /// No description provided for @tourTrainBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Build routines, log each set in a few taps with the number pad, and let the rest timer count for you.'**
+  String get tourTrainBody;
+
+  /// No description provided for @tourExercisesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises'**
+  String get tourExercisesTitle;
+
+  /// No description provided for @tourExercisesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A library with pictures for every move, and your own exercises when something is missing.'**
+  String get tourExercisesBody;
+
+  /// No description provided for @tourFoodTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get tourFoodTitle;
+
+  /// No description provided for @tourFoodBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in foods, your own meals and quick add. Protein and kcal rings show how far you are today.'**
+  String get tourFoodBody;
+
+  /// No description provided for @tourBodyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Body and goals'**
+  String get tourBodyTitle;
+
+  /// No description provided for @tourBodyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Log weight and measurements, set goals and see a forecast of when you will reach them.'**
+  String get tourBodyBody;
+
+  /// No description provided for @tourProgressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress and backup'**
+  String get tourProgressTitle;
+
+  /// No description provided for @tourProgressBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Charts and a strength trend. Everything is saved on this device first, works offline and is backed up to a Google Sheet in your Drive.'**
+  String get tourProgressBody;
 }
 
 class _AppLocalizationsDelegate

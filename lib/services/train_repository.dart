@@ -25,6 +25,7 @@ class TrainRepository {
   static const _language = 'settings.language';
   static const _macros = 'settings.macros';
   static const _intro = 'intro.closed';
+  static const _tour = 'intro.tour';
   static const _email = 'session.email';
   static const _spreadsheetId = 'session.spreadsheetId';
 
@@ -47,6 +48,10 @@ class TrainRepository {
   Future<bool> introClosed() async => await _read(_intro) == '1';
   Future<void> closeIntro() => _write(_intro, '1');
 
+  /// Whether the user has seen the feature tour.
+  Future<bool> tourSeen() async => await _read(_tour) == '1';
+  Future<void> markTourSeen() => _write(_tour, '1');
+
   Future<Session?> session() async {
     final email = await _read(_email);
     final id = await _read(_spreadsheetId);
@@ -67,6 +72,7 @@ class TrainRepository {
             _email,
             _spreadsheetId,
             _intro,
+            _tour,
             'sync.lastSuccess',
           ]),
         ))

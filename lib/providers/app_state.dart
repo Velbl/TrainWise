@@ -25,6 +25,7 @@ class AppState extends ChangeNotifier {
     required this.food,
     required this.sync,
     required String deviceLanguage,
+    this.tourOnFirstOpen = true,
   }) : _language = languages.containsKey(deviceLanguage)
            ? deviceLanguage
            : 'en';
@@ -36,6 +37,9 @@ class AppState extends ChangeNotifier {
   final ProgressRepository progress;
   final FoodRepository food;
   final SyncService sync;
+
+  /// Tests switch the tour off, so they open straight on Home.
+  final bool tourOnFirstOpen;
 
   /// Returns the account's email, or null when the user closed the window.
   final Future<String?> Function() signInWithGoogle;
@@ -62,6 +66,9 @@ class AppState extends ChangeNotifier {
   bool _introClosed = false;
   bool get introClosed => _introClosed;
 
+  bool _tourSeen = false;
+  bool get tourDue => tourOnFirstOpen && !_tourSeen && _session != null;
+
   Session? _session;
   Session? get session => _session;
 
@@ -79,6 +86,7 @@ class AppState extends ChangeNotifier {
     if (languages.containsKey(saved)) _language = saved!;
     _macros = await repository.macros();
     _introClosed = await repository.introClosed();
+    _tourSeen = await repository.tourSeen();
     _session = await repository.session();
     if (_session case final s?) await sync.start(s.spreadsheetId);
     notifyListeners();
@@ -101,6 +109,12 @@ class AppState extends ChangeNotifier {
     _introClosed = true;
     notifyListeners();
     await repository.closeIntro();
+  }
+
+  Future<void> markTourSeen() async {
+    _tourSeen = true;
+    notifyListeners();
+    await repository.markTourSeen();
   }
 
   void _set(SignInStep step, [SignInProblem? problem, Object? error]) {
@@ -187,6 +201,7 @@ class AppState extends ChangeNotifier {
     await repository.clearAccountData();
     _session = null;
     _introClosed = false;
+    _tourSeen = false;
     notifyListeners();
     try {
       await signOutOfGoogle();

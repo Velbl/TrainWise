@@ -377,5 +377,20 @@
   "introInstall": "Dodaj TrainWise na početni ekran",
   "introInstallBody": "Otvori meni pregledača i izaberi „Dodaj na početni ekran“ ili „Instaliraj aplikaciju“. TrainWise se tada otvara kao i svaka druga aplikacija, a manja je šansa da pregledač obriše podatke.",
   "readyRoutines": "Gotove rutine",
-  "readyRoutinesBody": "Izaberi jednu za početak. Sve u njoj možeš da promeniš."
+  "readyRoutinesBody": "Izaberi jednu za početak. Sve u njoj možeš da promeniš.",
+  "showTour": "Prikaži uvod",
+  "tourNext": "Dalje",
+  "tourStart": "Počni",
+  "tourPage": "Strana {current} od {total}",
+  "@tourPage": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "tourTrainTitle": "Brz trening",
+  "tourTrainBody": "Napravi rutine, upiši svaku seriju u nekoliko dodira i prepusti merenje pauze tajmeru.",
+  "tourExercisesTitle": "Vežbe",
+  "tourExercisesBody": "Biblioteka sa slikom za svaku vežbu, a kad nešto nedostaje, dodaj svoju.",
+  "tourFoodTitle": "Ishrana",
+  "tourFoodBody": "Ugrađene namirnice, sopstveni obroci i brzi unos. Krugovi za proteine i kcal pokazuju koliko je danas uneto.",
+  "tourBodyTitle": "Telo i ciljevi",
+  "tourBodyBody": "Beleži težinu i mere, postavi ciljeve i vidi prognozu kada ćeš ih dostići.",
+  "tourProgressTitle": "Napredak i rezervna kopija",
+  "tourProgressBody": "Grafikoni i trend snage. Sve se prvo čuva na ovom uređaju, radi bez interneta i kopira se u Google tabelu na tvom Drive-u."
 }

@@ -1338,4 +1338,53 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get readyRoutinesBody =>
       'Izaberi jednu za početak. Sve u njoj možeš da promeniš.';
+
+  @override
+  String get showTour => 'Prikaži uvod';
+
+  @override
+  String get tourNext => 'Dalje';
+
+  @override
+  String get tourStart => 'Počni';
+
+  @override
+  String tourPage(int current, int total) {
+    return 'Strana $current od $total';
+  }
+
+  @override
+  String get tourTrainTitle => 'Brz trening';
+
+  @override
+  String get tourTrainBody =>
+      'Napravi rutine, upiši svaku seriju u nekoliko dodira i prepusti merenje pauze tajmeru.';
+
+  @override
+  String get tourExercisesTitle => 'Vežbe';
+
+  @override
+  String get tourExercisesBody =>
+      'Biblioteka sa slikom za svaku vežbu, a kad nešto nedostaje, dodaj svoju.';
+
+  @override
+  String get tourFoodTitle => 'Ishrana';
+
+  @override
+  String get tourFoodBody =>
+      'Ugrađene namirnice, sopstveni obroci i brzi unos. Krugovi za proteine i kcal pokazuju koliko je danas uneto.';
+
+  @override
+  String get tourBodyTitle => 'Telo i ciljevi';
+
+  @override
+  String get tourBodyBody =>
+      'Beleži težinu i mere, postavi ciljeve i vidi prognozu kada ćeš ih dostići.';
+
+  @override
+  String get tourProgressTitle => 'Napredak i rezervna kopija';
+
+  @override
+  String get tourProgressBody =>
+      'Grafikoni i trend snage. Sve se prvo čuva na ovom uređaju, radi bez interneta i kopira se u Google tabelu na tvom Drive-u.';
 }
